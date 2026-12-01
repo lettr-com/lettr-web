@@ -25,15 +25,18 @@
 				</p>
 			</div>
 		</div>
-		<div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:w-[200px] lg:flex-col">
-			<Button href="/demo/" onclick={() => track('Talk to us', '/demo/', false)} class="flex-1">Talk to us</Button>
+		<!-- Large buttons like every section CTA; no flex-1, which in the stacked column overrode the
+		     button's fixed height and collapsed it to its text. -->
+		<div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+			<Button size="lg" href="/demo/" onclick={() => track('Talk to us', '/demo/', false)} class="lg:w-full">Talk to us</Button>
 			<Button
+				size="lg"
 				href="https://topol.io"
 				target="_blank"
 				rel="noopener noreferrer"
 				variant="outline"
 				onclick={() => track('Explore Topol', 'https://topol.io', true)}
-				class="flex-1"
+				class="lg:w-full"
 			>
 				Explore Topol
 			</Button>

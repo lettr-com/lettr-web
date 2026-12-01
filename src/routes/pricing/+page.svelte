@@ -33,14 +33,16 @@
 
 <!-- One calculator for both kinds of email (redesign, Dec 2026): two sliders add up to one monthly
      total with one call to action, then what each plan includes, on the homepage's rules. -->
-<section aria-labelledby="pricing-title" class="pt-page pb-10 md:pb-16">
+<!-- 40px from the head to the calculator, the system's heading-block-to-content gap. -->
+<section aria-labelledby="pricing-title" class="pt-page pb-10">
 	<div class="flex flex-col items-start gap-4">
 		<h1 id="pricing-title" class="m-0 flex flex-col items-start type-display text-surface">
 			Email API pricing
 			<span class="type-accent text-primary">that grows with you.</span>
 		</h1>
 		<p class="m-0 max-w-[534px] type-lead text-surface">
-			Pay per email for transactional and per contact for marketing, on one invoice.
+			Pay per email for transactional and per contact<br class="hidden sm:inline" />
+			for marketing, on one invoice.
 		</p>
 	</div>
 </section>
