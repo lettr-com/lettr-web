@@ -1,115 +1,87 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
 	import Seo from '$lib/components/Seo.svelte';
-	import CodeIcon from 'phosphor-svelte/lib/CodeIcon';
-	import LightningIcon from 'phosphor-svelte/lib/LightningIcon';
-	import ShieldCheckIcon from 'phosphor-svelte/lib/ShieldCheckIcon';
-	import ArrowsClockwiseIcon from 'phosphor-svelte/lib/ArrowsClockwiseIcon';
-	import LinkIcon from 'phosphor-svelte/lib/LinkIcon';
-	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
-	import UserPlusIcon from 'phosphor-svelte/lib/UserPlusIcon';
-	import LockKeyIcon from 'phosphor-svelte/lib/LockKeyIcon';
-	import BellIcon from 'phosphor-svelte/lib/BellIcon';
-	import HourglassHighIcon from 'phosphor-svelte/lib/HourglassHighIcon';
-	import PaperPlaneTiltIcon from 'phosphor-svelte/lib/PaperPlaneTiltIcon';
 	import Button from '$lib/components/Button.svelte';
-	import CodeSnippet from '$lib/components/CodeSnippet.svelte';
-	import TalkToExpert from '$lib/components/TalkToExpert.svelte';
-	import Pricing from '$lib/components/Pricing.svelte';
-	import FAQSection from '$lib/components/FAQSection.svelte';
-	import RelatedFeatures from '$lib/components/RelatedFeatures.svelte';
+	import CodeSwitcher from '$lib/components/home/CodeSwitcher.svelte';
+	import PointCards from '$lib/components/home/PointCards.svelte';
+	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
+	import FaqSection from '$lib/components/home/FaqSection.svelte';
+	import { apiFacts, deliverabilityItems, emailApiFaqs, idempotencyFacts, useCases, webhookEvents } from '$lib/data/emailApi';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
 	import type { PageProps } from './$types';
 
+	/*
+	 * /email-api/ on the redesign system (Dec 2026). Built to own "email API" and "transactional
+	 * email API" (docs/design/redesign/strategy/07a, intent map) and to answer what people and AI
+	 * agents ask first, with the growth session's ranked questions and search phrasings (1 Dec): the
+	 * lead says what it is, how you send and what it costs; the at-a-glance table lists the facts an
+	 * agent quotes; section heads are the questions, word for word where Lettr already shows up in
+	 * search ("idempotency keys", bounce tracking, deliverability); the FAQ answers stand on their own,
+	 * link to the docs that back them, and feed the FAQPage JSON-LD. Facts: $lib/data/emailApi.
+	 * Signup clicks keep the placement transactional_hero, which growth reports on.
+	 */
 	let { data }: PageProps = $props();
 
 	const metaDescription =
-		'Send transactional email from your SaaS via a clean REST API and SMTP relay — with sub-second delivery, automatic retries, webhooks, and searchable logs.';
+		'Send resets, receipts and alerts with one API call or SMTP. SDKs for Node, Python, PHP, Go, Rust and Java. Idempotency keys, webhooks and logs. Start free, no card.';
 
-	let registerHref: string = $state(registerUrl);
-
-	function trackHeroCta(label: string, href: string, variant: 'primary' | 'secondary') {
-		void capturePosthogEvent('cta_clicked', {
-			placement: 'transactional_hero',
-			label,
-			href,
-			variant,
-			destination_type: /^https?:\/\//.test(href) ? 'external' : 'internal'
-		});
-		if (label === 'Start sending') {
-			trackSignupClick('transactional_hero', href);
-		}
-	}
-
-	const features = [
-		{
-			icon: CodeIcon,
-			title: 'REST API + SMTP relay',
-			description:
-				'Send your first email with a single POST. Or point your existing SMTP credentials at Lettr and change nothing else — same code, better delivery.'
-		},
-		{
-			icon: LightningIcon,
-			title: 'SDKs for every language',
-			description:
-				'First-class Laravel package with a one-command install. Typed, documented SDKs for PHP, Node.js, Python, Go, Java, and Rust — plus a plain REST API for everything else.'
-		},
-		{
-			icon: ShieldCheckIcon,
-			title: 'Deliverability built in',
-			description:
-				'SPF, DKIM, DMARC, custom tracking domains, and dedicated IPs are first-class. A guided DNS wizard gets you authenticated in minutes — no CNAME guesswork.'
-		},
-		{
-			icon: ArrowsClockwiseIcon,
-			title: 'Reliable by design',
-			description:
-				'Sub-second sends with automatic retries and idempotency keys, so a flaky network never sends the same password reset or 2FA code twice.'
-		},
-		{
-			icon: LinkIcon,
-			title: 'Webhooks for every event',
-			description:
-				'Know the moment an email is delivered, opened, clicked, or bounced. Build automations, sync your database, or trigger in-app flows on signed, retried payloads.'
-		},
-		{
-			icon: MagnifyingGlassIcon,
-			title: 'Searchable logs',
-			description:
-				'Full-text search across every email you have ever sent. Filter by recipient, status, or tag and find exactly why that one email bounced — in seconds, not hours.'
-		}
-	];
-
-	const eventFeatures = [
-		'delivered, opened, clicked, bounced, and complained events',
-		'Basic Auth or OAuth 2.0 on each endpoint',
-		'Automatic retries with exponential backoff',
-		'Up to unlimited endpoints, filtered by event type',
-		'Every send searchable in the logs for up to 90 days'
-	];
-
-	const useCases = [
-		{ icon: UserPlusIcon, title: 'Welcome & email verification' },
-		{ icon: LockKeyIcon, title: 'Password resets & magic links' },
-		{ icon: ShieldCheckIcon, title: 'Security alerts & 2FA codes' },
-		{ icon: BellIcon, title: 'Receipts & billing notifications' },
-		{ icon: HourglassHighIcon, title: 'Usage & limit warnings' },
-		{ icon: PaperPlaneTiltIcon, title: 'Account & system updates' }
-	];
+	const docsHref = 'https://docs.lettr.com/introduction';
+	let registerHref = $state(registerUrl);
 
 	onMount(() => {
 		registerHref = buildRegisterUrl(new URL(window.location.href), document.cookie);
-
 	});
+
+	function trackCta(placement: string, label: string, href: string, variant: 'primary' | 'secondary') {
+		const external = /^https?:\/\//.test(href) && !href.startsWith('https://app.lettr.com');
+		void capturePosthogEvent('cta_clicked', { placement, label, href, variant, destination_type: external ? 'external' : 'internal' });
+		if (variant === 'primary') trackSignupClick(placement, href);
+	}
+
+	const features = [
+		{ art: 'card-plug', title: 'REST API and SMTP', body: 'One POST request, or point your SMTP settings at Lettr. Same logs either way.' },
+		{ art: 'card-document', title: 'Official SDKs', body: 'Node.js, PHP and Laravel, Python, Go, Rust and Java, typed and documented.' },
+		{ art: 'card-clock', title: 'No double sends', body: 'Retry with the same Idempotency-Key within 24 hours and get the first result back.' },
+		{ art: 'card-bell', title: 'Webhooks', body: '22 event types, from delivery to bounce, posted to your endpoint as they happen.' },
+		{ art: 'card-inbox', title: 'Searchable logs', body: 'Every send and event on one timeline, kept 7 to 90 days by plan.' },
+		{ art: 'card-cursor', title: 'Templates your team edits', body: 'Built in a drag-and-drop editor and sent by template ID, so copy changes need no deploy.', href: '/platform/templates/' }
+	];
+
+	const steps = [
+		{ title: 'Create a sandbox key', body: 'Every send goes to your own inbox from a pre-verified domain. No DNS, no cost.' },
+		{ title: 'Send a request', body: 'POST to /api/emails with an SDK, cURL or SMTP. You get a request ID back.' },
+		{ title: 'Verify your domain', body: 'Add the DNS records Lettr shows you, swap in a live key, and send to real users.' }
+	];
+
+	const related = [
+		{ href: '/smtp-relay/', title: 'SMTP relay', body: 'Send from any app or framework without code changes.' },
+		{ href: '/inbound-email-api/', title: 'Inbound email API', body: 'Receive email as JSON on your own endpoint.' },
+		{ href: '/free-email-api/', title: 'Free email API', body: 'What the free tier includes, and its limits.' },
+		{ href: '/platform/deliverability/', title: 'Deliverability', body: 'Authentication, suppressions and bounce handling.' },
+		{ href: '/platform/mcp/', title: 'MCP server', body: 'Send and check emails from Claude, ChatGPT or Cursor.' },
+		{ href: '/compare/resend/', title: 'Lettr vs Resend', body: 'How the two compare, feature by feature.' }
+	];
 </script>
 
+{#snippet factGrid(items: { title: string; body: string }[], columns: 3 | 4)}
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 {columns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}">
+		{#each items as item (item.title)}
+			<li class="flex flex-col gap-2 bg-white p-6 md:p-8">
+				<h3 class="type-h6 m-0 text-surface">{item.title}</h3>
+				<p class="m-0 text-base leading-[1.6] text-subtle">{item.body}</p>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <Seo
-	title="Transactional Email API – EU-hosted, 3,000 free/mo | Lettr"
+	title="Transactional Email API: REST, SMTP and 6 SDKs | Lettr"
 	description={metaDescription}
-	ogDescription="Send transactional email from your SaaS via a clean REST API and SMTP relay. Sub-second delivery, automatic retries, webhooks, and searchable logs."
+	ogDescription={metaDescription}
 />
 
 <svelte:head>
@@ -122,175 +94,197 @@
 	)}
 </svelte:head>
 
-<section class="pt-page pb-16 border-b border-border/30">
-	<div class="grid gap-12 lg:grid-cols-1">
-		<div class="flex flex-col">
-			<h1 class="type-display text-surface mb-4">
-				Transactional email<br />
-				<span class="text-primary">your product can rely on.</span>
-			</h1>
-
-			<p class="max-w-[650px] text-body text-muted mb-10">
-				Lettr is an <span class="font-semibold text-surface">EU-hosted</span> transactional email API
-				for developers — REST API and SMTP relay with tracking, templates, and webhooks, on every
-				plan. Fire password resets, receipts, and alerts with sub-second delivery, automatic retries,
-				and a drag-and-drop editor your team owns — no dev ticket to change a button.
-			</p>
-
-			<div class="flex flex-wrap items-center mb-3 gap-2">
-				<Button
-					size="lg"
-					variant="primary"
-					href={registerHref}
-					onclick={() => trackHeroCta('Start sending', registerHref, 'primary')}
-				>Start sending</Button>
-				<Button
-					size="lg"
-					variant="secondary"
-					href="https://docs.lettr.com/introduction"
-					target="_blank"
-					rel="noopener noreferrer"
-					onclick={() => trackHeroCta('See docs', 'https://docs.lettr.com/introduction', 'secondary')}
-				>See docs</Button>
-			</div>
-			<p class="max-w-md text-sm text-muted">
-				3,000 emails/month free. No credit card required. See the
-				<a class="text-primary underline underline-offset-2" href="/free-email-api/">free email API</a>.
-			</p>
-		</div>
-
-		<div class="min-w-0">
-			<CodeSnippet
-				tabs={data.sendTabs}
-				primaryTabIndices={[0, 1]}
-				moreTabIndices={[2, 3, 4]}
-			/>
-		</div>
-	</div>
-</section>
-
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			Built for transactional
-		</div>
-		<h2 class="mb-3 text-surface">
-			Everything your product's email needs.<br /><span class="text-primary">Nothing it doesn't.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			The emails that have to arrive — reset links, receipts, 2FA codes — deserve infrastructure
-			built for exactly that.
+<!-- The hero answers the three first questions: what it is, how you send, what it costs. -->
+<section aria-labelledby="email-api-title" class="pt-page pb-10">
+	<div class="flex flex-col items-start gap-6">
+		<h1 id="email-api-title" class="m-0 flex flex-col items-start type-display text-surface">
+			Transactional email API
+			<span class="type-accent text-primary">your product can rely on.</span>
+		</h1>
+		<p class="-mt-2 max-w-[560px] type-lead text-surface">
+			Lettr is the email sending API for developers: password resets, receipts and alerts go out by REST,
+			an SDK or SMTP, and every send shows up in the logs. Free for 3,000 emails a month.
 		</p>
-	</div>
-
-	<div class="grid gap-5 sm:grid-cols-2">
-		{#each features as feature}
-			<div class="flex items-start gap-5 border border-border/40 bg-white p-6">
-				<div class="flex h-10 w-10 shrink-0 items-center justify-center border border-border/50 bg-background">
-					<feature.icon size={20} class="text-primary" />
-				</div>
-				<div>
-					<h3 class="mb-1 text-base text-surface">{feature.title}</h3>
-					<p class="text-sm leading-relaxed text-muted">{feature.description}</p>
-				</div>
-			</div>
-		{/each}
+		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+			<Button size="lg" href={registerHref} onclick={() => trackCta('transactional_hero', 'Start free', registerHref, 'primary')}>Start free</Button>
+			<Button
+				size="lg"
+				variant="secondary"
+				href={docsHref}
+				target="_blank"
+				rel="noopener noreferrer"
+				onclick={() => trackCta('transactional_hero', 'Read the docs', docsHref, 'secondary')}
+			>
+				Read the docs
+			</Button>
+		</div>
+		<p class="m-0 text-sm text-muted">Test with a sandbox key before you touch DNS.</p>
 	</div>
 </section>
 
-<section class="section-y border-b border-border/30">
-	<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-		<div>
-			<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-				<span class="block w-6 h-px bg-primary/60"></span>
-				Events &amp; webhooks
+<!-- The request and the facts side by side, on 8px gutters like the homepage cards. -->
+<div class="grid gap-2 md:grid-cols-12">
+	<section aria-labelledby="request-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
+		<h2 id="request-heading" class="type-h3 m-0 text-white">One request.</h2>
+		<!-- Centred in the card, like the homepage dev card: the spacer under it matches the
+		     heading, so the code sits on the card's middle, not the middle of what's left. -->
+		<div class="flex min-w-0 flex-1 items-center">
+			<div class="w-full min-w-0">
+				<CodeSwitcher tabs={data.sendTabs} label="Send an email" />
 			</div>
-			<h2 class="mb-4 text-surface">
-				Know what happened<br /><span class="text-primary">to every email.</span>
-			</h2>
-			<p class="text-body text-muted mb-6 max-w-[52ch]">
-				Lettr fires a signed webhook the moment something changes — delivered, opened, clicked, or
-				bounced. React in real time and keep your own database in sync, without polling.
-			</p>
-			<ul class="space-y-3">
-				{#each eventFeatures as item}
-					<li class="flex items-start gap-3 text-sm text-muted">
-						<span class="mt-2 block h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
-						<span>{item}</span>
-					</li>
+		</div>
+		<span class="type-h3 invisible hidden md:block" aria-hidden="true" data-markdown="skip">One request.</span>
+	</section>
+	<section aria-labelledby="facts-heading" class="flex flex-col gap-6 bg-white p-6 md:col-span-5 md:p-8">
+		<h2 id="facts-heading" class="type-h3 m-0 text-surface">At a glance.</h2>
+		<!-- A table, not a list, so the Markdown twin keeps each fact on one quotable row. -->
+		<table class="w-full border-collapse text-left text-sm">
+			<tbody>
+				{#each apiFacts as fact (fact.term)}
+					<tr class="border-t border-hairline first:border-t-0">
+						<th scope="row" class="w-[104px] py-3 pr-4 align-top font-normal text-subtle">{fact.term}</th>
+						<td class="py-3 align-top text-surface">
+							{#if fact.code}<code class="font-code text-[0.8125rem] break-all">{fact.value}</code>{:else}{fact.value}{/if}
+						</td>
+					</tr>
 				{/each}
-			</ul>
-		</div>
-
-		<div class="border border-border/40 bg-white p-6">
-			<div class="mb-4 flex items-center gap-2">
-				<LinkIcon size={16} class="text-primary" />
-				<span class="font-code text-xs text-muted">POST your-app.com/webhooks/lettr</span>
-			</div>
-			<pre class="overflow-x-auto font-code text-caption leading-relaxed text-surface">{`[{
-  "msys": {
-    "message_event": {
-      "type": "delivery",
-      "event_id": "92356927693813856",
-      "rcpt_to": "alex@example.com",
-      "subject": "Your login code",
-      "timestamp": "1776504064"
-    }
-  }
-}]`}</pre>
-			<div class="mt-4 border-t border-border/30 pt-4">
-				<div class="text-[11px] uppercase tracking-wider text-muted/70 mb-2">
-					Events you can subscribe to
-				</div>
-				<div class="flex flex-wrap gap-2">
-					<span class="border border-border/40 bg-background px-2 py-0.5 text-xs text-surface">message.delivery</span>
-					<span class="border border-border/40 bg-background px-2 py-0.5 text-xs text-surface">engagement.open</span>
-					<span class="border border-border/40 bg-background px-2 py-0.5 text-xs text-surface">engagement.click</span>
-					<span class="border border-border/40 bg-background px-2 py-0.5 text-xs text-surface">message.bounce</span>
-					<span class="border border-border/40 bg-background px-2 py-0.5 text-xs text-surface">message.spam_complaint</span>
-				</div>
-			</div>
-		</div>
-	</div>
-</section>
-
-<section class="section-y border-b border-border/30">
-	<div class="mb-10">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			Use cases
-		</div>
-		<h2 class="mb-3 text-surface">
-			The emails your product<br /><span class="text-primary">already has to send.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			Every transactional email a SaaS sends, from the first verification link to the final invoice.
-		</p>
-	</div>
-
-	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-		{#each useCases as useCase}
-			<div class="flex items-center gap-4 border border-border/40 bg-white p-5">
-				<div class="flex h-10 w-10 shrink-0 items-center justify-center border border-border/50 bg-background">
-					<useCase.icon size={20} class="text-primary" />
-				</div>
-				<span class="text-sm font-medium text-surface">{useCase.title}</span>
-			</div>
-		{/each}
-	</div>
-</section>
-
-<div class="py-16">
-	<RelatedFeatures
-		links={[
-			{ href: '/smtp-relay/', label: 'SMTP Relay', description: 'Drop-in SMTP for any app, framework, or server.' },
-			{ href: '/platform/deliverability/', label: 'Deliverability', description: 'SPF, DKIM, DMARC, dedicated IPs, and DNS setup.' },
-			{ href: '/platform/analytics/', label: 'Analytics & Logs', description: 'Delivery metrics, searchable logs, and webhooks.' }
-		]}
-	/>
+			</tbody>
+		</table>
+	</section>
 </div>
 
-<TalkToExpert />
-<Pricing />
-<FAQSection />
+<section aria-labelledby="features-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="features-heading" class="type-h2 m-0 text-surface">What does the email API do?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">What every transactional email needs, from the first request to the last bounce.</p>
+	</div>
+	<PointCards cards={features} columns={3} label="Email API features" padded={false} />
+</section>
+
+<section aria-labelledby="start-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="start-heading" class="type-h2 m-0 text-surface">How do you get started?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Three steps from an empty account to production.</p>
+	</div>
+	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
+		{#each steps as step, i (step.title)}
+			<li class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<span class="type-h3 text-primary" aria-hidden="true">{i + 1}</span>
+				<div class="flex flex-col gap-2">
+					<h3 class="type-h5 m-0 text-surface">{step.title}</h3>
+					<p class="m-0 text-base leading-[1.6] text-subtle">{step.body}</p>
+				</div>
+			</li>
+		{/each}
+	</ol>
+	<a
+		href="https://docs.lettr.com/learn/api-keys/sandbox"
+		target="_blank"
+		rel="noopener noreferrer"
+		class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+	>
+		How sandbox keys work
+	</a>
+</section>
+
+<section aria-labelledby="idempotency-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="idempotency-heading" class="type-h2 m-0 text-surface">Does Lettr support idempotency keys?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			Yes. Send an Idempotency-Key header, and a retried request never sends the same password reset or 2FA code twice.
+		</p>
+	</div>
+	{@render factGrid(idempotencyFacts, 4)}
+	<a
+		href="https://docs.lettr.com/learn/sending/idempotency"
+		target="_blank"
+		rel="noopener noreferrer"
+		class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+	>
+		Idempotency in the docs
+	</a>
+</section>
+
+<section aria-labelledby="events-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="events-heading" class="type-h2 m-0 text-surface">How do you track delivery and bounces?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			With webhooks. Lettr posts each delivery, bounce and complaint to your endpoint, so your app knows without polling. Failed posts are retried 7 times over about 35 hours.
+		</p>
+	</div>
+	<div class="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+		{#each webhookEvents as group (group.group)}
+			<div class="flex flex-col gap-4 bg-white p-6 md:p-8">
+				<h3 class="type-h6 m-0 flex items-baseline justify-between gap-4 text-surface">
+					{group.group}
+					<span class="text-sm text-subtle">{group.events.length} events</span>
+				</h3>
+				<ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+					{#each group.events as event (event)}
+						<li><code class="block bg-background px-2 py-1 font-code text-xs text-surface">{event}</code></li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
+		<div class="flex flex-col justify-between gap-6 bg-surface p-6 md:p-8">
+			<p class="type-h5 m-0 text-white">22 event types, each one in your logs too.</p>
+			<a
+				href="https://docs.lettr.com/learn/webhooks/event-types"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="self-start text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+			>
+				Event payloads in the docs
+			</a>
+		</div>
+	</div>
+</section>
+
+<section aria-labelledby="deliverability-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="deliverability-heading" class="type-h2 m-0 text-surface">How does Lettr protect deliverability?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Authentication, clean lists and early warnings, set up for every sending domain.</p>
+	</div>
+	{@render factGrid(deliverabilityItems, 3)}
+	<a href="/platform/deliverability/" class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">
+		More on deliverability
+	</a>
+</section>
+
+<section aria-labelledby="use-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="use-heading" class="type-h2 m-0 text-surface">Which emails is it for?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			The ones your product sends on its own, the moment a user does something. Campaigns go through their own queue, so password resets don't line up behind them.
+		</p>
+	</div>
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+		{#each useCases as useCase (useCase)}
+			<li class="flex items-center gap-3 bg-white px-6 py-5 text-base text-surface md:px-8">
+				<span class="size-2 shrink-0 bg-primary" aria-hidden="true"></span>
+				{useCase}
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<InvoiceSection heading="How much does it cost?" />
+
+<section aria-labelledby="related-heading" class="section-y flex flex-col gap-10">
+	<h2 id="related-heading" class="type-h2 m-0 text-surface">More ways to send.</h2>
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+		{#each related as link (link.href)}
+			<li class="flex">
+				<a href={link.href} class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8">
+					<span class="type-h6 flex items-center justify-between gap-4 text-surface">
+						{link.title}
+						<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+					</span>
+					<span class="text-base leading-[1.6] text-subtle">{link.body}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<FaqSection items={emailApiFaqs} heading="Email API questions." placement="email_api" />

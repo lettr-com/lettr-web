@@ -32,7 +32,7 @@
 		{
 			id: 'webhooks',
 			title: 'Webhooks for every event',
-			description: 'Accepted, delivered, bounced or complained, sent to your app as it happens. Every call is signed.'
+			description: 'Accepted, delivered, bounced or complained, sent to your app as it happens, with Basic or OAuth 2.0 auth on your endpoint.'
 		}
 	];
 	const teamItems: AccordionItem[] = [

@@ -75,7 +75,7 @@
 		{
 			title: 'Developers integrate once.',
 			description:
-				'REST API, SMTP relay and SDKs for seven languages. Wire it up once and get back to your product.'
+				'REST API, SMTP relay and SDKs for six languages. Wire it up once and get back to your product.'
 		},
 		{
 			title: 'Everyone else gets an editor.',
