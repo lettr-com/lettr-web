@@ -105,6 +105,19 @@ const scenes = {
     palette: "plum",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
+  // /smtp-relay/ feature cards (Dec 2026): encrypted ports, open and click tracking.
+  "card-padlock": {
+    object: "padlock",
+    rotate: 6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-chart": {
+    object: "bar-chart",
+    rotate: -6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
   closing: {
     object: "envelope-sealed",
     rotate: 10,
