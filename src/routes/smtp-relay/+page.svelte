@@ -1,212 +1,87 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { slide } from 'svelte/transition';
+	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
 	import Seo from '$lib/components/Seo.svelte';
 	import Button from '$lib/components/Button.svelte';
-	import CodeSnippet from '$lib/components/CodeSnippet.svelte';
-	import TalkToExpert from '$lib/components/TalkToExpert.svelte';
-	import Pricing from '$lib/components/Pricing.svelte';
-	import RelatedFeatures from '$lib/components/RelatedFeatures.svelte';
-	import ArrowsClockwiseIcon from 'phosphor-svelte/lib/ArrowsClockwiseIcon';
-	import ShieldCheckIcon from 'phosphor-svelte/lib/ShieldCheckIcon';
-	import LockKeyIcon from 'phosphor-svelte/lib/LockKeyIcon';
-	import LightningIcon from 'phosphor-svelte/lib/LightningIcon';
-	import ChartLineUpIcon from 'phosphor-svelte/lib/ChartLineUpIcon';
-	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
-	import TrendUpIcon from 'phosphor-svelte/lib/TrendUpIcon';
-	import HardDrivesIcon from 'phosphor-svelte/lib/HardDrivesIcon';
-	import TerminalWindowIcon from 'phosphor-svelte/lib/TerminalWindowIcon';
-	import StackIcon from 'phosphor-svelte/lib/StackIcon';
-	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
-	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
+	import CodeSwitcher from '$lib/components/home/CodeSwitcher.svelte';
+	import PointCards from '$lib/components/home/PointCards.svelte';
+	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
+	import FaqSection from '$lib/components/home/FaqSection.svelte';
+	import { relayHops, smtpApps, smtpFacts, smtpFaqs, smtpGotchas, smtpOrApi } from '$lib/data/smtpRelay';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
 	import type { PageProps } from './$types';
 
+	/*
+	 * /smtp-relay/ on the redesign system (Dec 2026), built like /email-api/. Owns "SMTP relay
+	 * service" for apps that send email (page matrix; not the Office 365 or printer intent) and
+	 * answers what people and AI agents ask first: what an SMTP relay is, the settings, which port,
+	 * the free tier, which apps work, SMTP or API, and the honest limits (BCC, From, lockout).
+	 * Facts and sources: $lib/data/smtpRelay. Signup clicks keep the smtp_relay_hero placement.
+	 */
 	let { data }: PageProps = $props();
 
 	const metaDescription =
-		'A drop-in SMTP relay for your app: point it at smtp.lettr.com for better deliverability, encrypted ports, analytics, and a free tier.';
+		'Point any app at smtp.lettr.com and keep your code as it is. Ports 587 and 465, API key auth, the same logs and webhooks as the API. 3,000 emails a month free.';
 
-	const SMTP_DOCS_URL = 'https://docs.lettr.com/quickstart/smtp/introduction';
-
-	let registerHref: string = $state(registerUrl);
-	let openFaq: number | null = $state(null);
-
-	function trackCta(
-		placement: string,
-		label: string,
-		href: string,
-		variant: 'primary' | 'secondary'
-	) {
-		void capturePosthogEvent('cta_clicked', {
-			placement,
-			label,
-			href,
-			variant,
-			destination_type: /^https?:\/\//.test(href) ? 'external' : 'internal'
-		});
-		if (variant === 'primary' && /register/.test(href)) {
-			trackSignupClick(placement, href);
-		}
-	}
-
-	function toggleFaq(i: number) {
-		const wasOpen = openFaq === i;
-		openFaq = wasOpen ? null : i;
-		void capturePosthogEvent('faq_toggled', {
-			index: i,
-			question: faqs[i].question,
-			opened: !wasOpen
-		});
-	}
-
-	const features = [
-		{
-			icon: ArrowsClockwiseIcon,
-			title: 'Drop-in SMTP compatibility',
-			description:
-				'A fully standards-compliant relay. Point your existing host, port, and credentials at Lettr and send — no code changes, no rewrites, no new SDK to learn.'
-		},
-		{
-			icon: ShieldCheckIcon,
-			title: 'Deliverability built in',
-			description:
-				'SPF, DKIM, DMARC, and custom return-paths are first-class. A guided DNS wizard authenticates your domain in minutes so your mail lands in the inbox, not spam.'
-		},
-		{
-			icon: LockKeyIcon,
-			title: 'Encrypted on every port',
-			description:
-				'Implicit TLS on 465 and 2465, STARTTLS on 587 and 2587 — alternate ports for hosts behind restrictive firewalls. API-key authentication, so you can revoke a key anytime without touching a password.'
-		},
-		{
-			icon: LightningIcon,
-			title: 'Built to scale',
-			description:
-				'From the first transactional email to millions a month. Automatic queueing and retries absorb spikes, and dedicated IPs are available when you need to own your reputation.'
-		},
-		{
-			icon: ChartLineUpIcon,
-			title: 'Analytics on every send',
-			description:
-				'Opens, clicks, bounces, and complaints — the visibility a raw SMTP server never gives you. Watch delivery in real time and react to issues before they spread.'
-		},
-		{
-			icon: MagnifyingGlassIcon,
-			title: 'Searchable logs',
-			description:
-				'Full-text search across every message the relay has handled. Filter by recipient, status, or subject and find exactly why one email bounced — in seconds.'
-		}
-	];
-
-	const whenYouNeedIt = [
-		{
-			icon: TrendUpIcon,
-			title: 'High-volume sending',
-			description:
-				'Your own mail server chokes past a few thousand messages a day. A relay handles queueing, throttling, and retries so volume never becomes an outage.'
-		},
-		{
-			icon: ShieldCheckIcon,
-			title: 'Inbox placement matters',
-			description:
-				'Reset links, receipts, and alerts have to arrive. A relay brings authentication, reputation monitoring, and feedback loops that a self-hosted server lacks.'
-		},
-		{
-			icon: HardDrivesIcon,
-			title: 'Getting off shared IPs',
-			description:
-				"A neighbor's spam shouldn't tank your delivery. Move to a relay with managed pools — and a dedicated IP when you're ready to own your reputation outright."
-		},
-		{
-			icon: TerminalWindowIcon,
-			title: 'Apps & servers that only speak SMTP',
-			description:
-				'WordPress, legacy CRMs, ERPs, monitoring tools, and appliances expose only an SMTP screen. A relay is the only way to give them modern deliverability.'
-		},
-		{
-			icon: StackIcon,
-			title: 'One provider for a mixed stack',
-			description:
-				'A WordPress site on SMTP next to a Node service on the API — both routed through Lettr keep analytics, suppression lists, and reputation unified.'
-		},
-		{
-			icon: LightningIcon,
-			title: 'Serverless & container sending',
-			description:
-				"When holding an SMTP connection open is awkward, the relay's short-lived auth and our REST API give you a reliable path either way."
-		}
-	];
-
-	// Snippet-bait FAQ: plain answers that also fold in "gateway" and "best
-	// SMTP relay" terminology for search coverage.
-	const faqs = [
-		{
-			question: 'What is an SMTP relay?',
-			answer:
-				'An SMTP relay is a mail server that accepts email from your application or device over the SMTP protocol and forwards it to recipients on your behalf. Instead of running and maintaining your own mail server, you point your app at the relay (a host, port, username, and password) and it handles delivery, authentication, queueing, retries, and reputation management.'
-		},
-		{
-			question: 'What is the difference between an SMTP relay and an SMTP gateway?',
-			answer:
-				'The terms are often used interchangeably. An SMTP gateway typically describes a server that routes mail between networks or systems, while an SMTP relay specifically forwards outbound email from your application to external recipients. Lettr acts as an outbound SMTP relay (also called a smart host): your app authenticates and submits a message, and Lettr delivers it with full authentication and deliverability handling.'
-		},
-		{
-			question: 'How do I connect to the Lettr SMTP relay?',
-			answer:
-				'Use host smtp.lettr.com with port 465 (implicit TLS, recommended) or 587 (STARTTLS); 2465 and 2587 are alternate ports if a firewall blocks the standard ones. Set the username to the literal word "lettr" (lowercase) and the password to your Lettr API key, which starts with "lttr_". Most apps and frameworks accept these four values directly in their email settings — no code changes required.'
-		},
-		{
-			question: 'What makes the best SMTP relay service?',
-			answer:
-				'The best SMTP relay combines reliable deliverability (SPF, DKIM, DMARC, and reputation monitoring), strong security (encrypted ports and revocable API-key auth), the ability to scale with retries and dedicated IPs, and real visibility through analytics and searchable logs. Lettr provides all of these, plus a REST API so you can use the same provider for both SMTP and API sending.'
-		},
-		{
-			question: 'Is there a free SMTP relay tier?',
-			answer:
-				'Yes. Lettr includes a free plan with 3,000 emails per month and no credit card required, so you can test the relay in production before upgrading. Paid plans scale up volume, sending domains, and add dedicated IPs.'
-		},
-		{
-			question: 'Can I use the SMTP relay with WordPress or other apps?',
-			answer:
-				'Yes. Any tool with an SMTP configuration screen works — WordPress (via a plugin like WP Mail SMTP), Supabase Auth, legacy CRMs, ERPs, monitoring systems, and network appliances. Enter the Lettr host, port, username (lettr), and your API key as the password, and the tool sends through Lettr without any code changes.'
-		},
-		{
-			question: 'When should I use the SMTP relay instead of the REST API?',
-			answer:
-				"Use the SMTP relay when you can't change the sending code — off-the-shelf software, plugins, or appliances that only expose SMTP settings — or when migrating an existing SMTP integration with minimal risk. Use the REST API for new application code, where you get unambiguous responses, idempotency keys, and richer error handling. With Lettr you can mix both and keep one unified set of logs and analytics."
-		}
-	];
-
-	const comparison = {
-		smtp: [
-			'Existing apps, plugins, or appliances you can’t modify',
-			'Drop-in migration from another SMTP provider',
-			'Tools that only expose host / port / user / pass',
-			'WordPress, CRMs, ERPs, and monitoring systems'
-		],
-		api: [
-			'New application code you control',
-			'Unambiguous responses with a message ID',
-			'Idempotency keys to prevent duplicate sends',
-			'Webhooks, templates, and richer error handling'
-		]
-	};
+	const docsHref = 'https://docs.lettr.com/quickstart/smtp/introduction';
+	let registerHref = $state(registerUrl);
 
 	onMount(() => {
 		registerHref = buildRegisterUrl(new URL(window.location.href), document.cookie);
-
 	});
+
+	function trackCta(placement: string, label: string, href: string, variant: 'primary' | 'secondary') {
+		const external = /^https?:\/\//.test(href) && !href.startsWith('https://app.lettr.com');
+		void capturePosthogEvent('cta_clicked', { placement, label, href, variant, destination_type: external ? 'external' : 'internal' });
+		if (variant === 'primary') trackSignupClick(placement, href);
+	}
+
+	const features = [
+		{ art: 'card-plug', title: 'Drop-in setup', body: 'Swap four settings in your app. No new SDK, no code to rewrite.' },
+		{ art: 'card-padlock', title: 'Encrypted on every port', body: 'TLS on 465 and 2465, STARTTLS on 587, 2587 and 25. Your API key is the password.' },
+		{ art: 'card-inbox', title: 'Every message logged', body: 'Each SMTP send gets a timeline in the logs, kept 7 to 90 days by plan.' },
+		{ art: 'card-bell', title: 'Webhooks', body: 'Deliveries, bounces and complaints posted to your endpoint, like API sends.' },
+		{ art: 'card-shield', title: 'Deliverability built in', body: 'SPF, DKIM and DMARC set up with guided DNS, with bounces suppressed for you.', href: '/platform/deliverability/' },
+		{ art: 'card-chart', title: 'Opens and clicks', body: 'Tracked by default, and switched off per message with a header.' }
+	];
+
+	const steps = [
+		{ title: 'Create an API key', body: 'It doubles as your SMTP password. A sandbox key lets you test before any DNS.' },
+		{ title: 'Verify your domain', body: 'Add the DNS records Lettr shows you, so your From address can send.' },
+		{ title: 'Enter four settings', body: 'Host, port, username and password, in your app or its mail settings.' }
+	];
+
+	const related = [
+		{ href: '/email-api/', title: 'Email API', body: 'REST and SDKs for new code, on the same account.' },
+		{ href: '/inbound-email-api/', title: 'Inbound email API', body: 'Receive email as JSON on your own endpoint.' },
+		{ href: '/free-email-api/', title: 'Free email API', body: 'What the free tier includes, and its limits.' },
+		{ href: '/platform/deliverability/', title: 'Deliverability', body: 'Authentication, suppressions and bounce handling.' },
+		{ href: '/blog/smtp-relay/', title: 'What is an SMTP relay?', body: 'The longer guide: how relays work and when you need one.' },
+		{ href: '/compare/', title: 'Compare providers', body: 'Lettr next to SendGrid, Mailgun, Postmark and others.' }
+	];
 </script>
 
-<Seo
-	title="SMTP Relay Service – Drop-in SMTP for Any App | Lettr"
-	description={metaDescription}
-	ogDescription="A standards-compliant SMTP relay with built-in deliverability, encrypted ports, analytics, and searchable logs. Drop-in setup, free tier, no code changes."
-/>
+{#snippet factGrid(items: { title: string; body: string; href?: string }[], columns: 3 | 4)}
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 {columns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}">
+		{#each items as item (item.title)}
+			<li class="flex flex-col gap-2 bg-white p-6 md:p-8">
+				<h3 class="type-h6 m-0 text-surface">
+					{#if item.href}
+						<a href={item.href} class="underline decoration-border underline-offset-4 hover:decoration-surface">{item.title}</a>
+					{:else}
+						{item.title}
+					{/if}
+				</h3>
+				<p class="m-0 text-base leading-[1.6] text-subtle">{item.body}</p>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
+<Seo title="SMTP Relay Service for Apps and Frameworks | Lettr" description={metaDescription} ogDescription={metaDescription} />
 
 <svelte:head>
 	{@html jsonLdScript(
@@ -216,378 +91,172 @@
 			description: metaDescription
 		})
 	)}
-	{@html `<script type="application/ld+json">${JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'FAQPage',
-		mainEntity: faqs.map((faq) => ({
-			'@type': 'Question',
-			name: faq.question,
-			acceptedAnswer: { '@type': 'Answer', text: faq.answer }
-		}))
-	})}<\/script>`}
 </svelte:head>
 
-<!-- Hero -->
-<section class="pt-page pb-16 border-b border-border/30">
-	<div class="grid gap-12 lg:grid-cols-1">
-		<div class="flex flex-col">
-			<div
-				class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80"
-			>
-				<span class="block w-6 h-px bg-primary/60"></span>
-				SMTP relay
-			</div>
-			<h1 class="type-display text-surface mb-4">
-				The SMTP relay<br />
-				<span class="text-primary">your app can rely on.</span>
-			</h1>
-
-			<p class="max-w-[650px] text-body text-muted mb-10">
-				A drop-in replacement for your mail server or SMTP provider, <span
-					class="font-semibold text-surface">EU-hosted on every plan</span> — the same sending
-				infrastructure, logs, and webhooks as the API, reachable from any stack that speaks SMTP.
-				Point any app, framework, or server at
-				<span class="font-code text-surface">smtp.lettr.com</span> and get better deliverability,
-				encrypted ports, real-time analytics, and searchable logs — without changing a line of code.
-			</p>
-
-			<div class="flex flex-wrap items-center mb-3 gap-2">
-				<Button
-					size="lg"
-					variant="primary"
-					href={registerHref}
-					onclick={() => trackCta('smtp_relay_hero', 'Get SMTP credentials', registerHref, 'primary')}
-				>Get SMTP credentials</Button>
-				<Button
-					size="lg"
-					variant="secondary"
-					href={SMTP_DOCS_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					onclick={() => trackCta('smtp_relay_hero', 'See SMTP docs', SMTP_DOCS_URL, 'secondary')}
-				>See SMTP docs</Button>
-			</div>
-			<p class="max-w-md text-sm text-muted">
-				3,000 emails/month free. No credit card required.
-			</p>
-		</div>
-
-		<div class="min-w-0">
-			<CodeSnippet
-				tabs={data.smtpTabs}
-				primaryTabIndices={[0, 1]}
-				moreTabIndices={[2, 3, 4, 5]}
-				filename={undefined}
-			/>
-		</div>
-	</div>
-</section>
-
-<!-- What is an SMTP relay -->
-<section class="section-y border-b border-border/30">
-	<div class="grid gap-12 lg:grid-cols-2 lg:items-start">
-		<div>
-			<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-				<span class="block w-6 h-px bg-primary/60"></span>
-				The basics
-			</div>
-			<h2 class="mb-4 text-surface">
-				What is an<br /><span class="text-primary">SMTP relay?</span>
-			</h2>
-			<p class="text-body text-muted mb-4 max-w-[52ch]">
-				An <strong class="text-surface">SMTP relay</strong> is a mail server that accepts email from
-				your application over the SMTP protocol and forwards it to recipients on your behalf.
-			</p>
-			<p class="text-body text-muted max-w-[52ch]">
-				Instead of running your own mail server, you point your app at the relay — a host, port,
-				username, and password — and it handles delivery, authentication, queueing, retries, and
-				reputation so your mail reaches the inbox.
-			</p>
-		</div>
-
-		<div class="border border-border/40 bg-white p-6">
-			<div class="text-[11px] uppercase tracking-wider text-muted/70 mb-4">How the hops work</div>
-			<ol class="space-y-4">
-				<li class="flex items-start gap-3">
-					<span class="font-code text-xs text-primary mt-0.5">01</span>
-					<span class="text-sm text-muted"><span class="text-surface font-medium">Your app</span> submits a message to the relay over an authenticated SMTP connection.</span>
-				</li>
-				<li class="flex items-start gap-3">
-					<span class="font-code text-xs text-primary mt-0.5">02</span>
-					<span class="text-sm text-muted"><span class="text-surface font-medium">Lettr</span> signs it (SPF, DKIM, DMARC), queues it, and manages sending reputation.</span>
-				</li>
-				<li class="flex items-start gap-3">
-					<span class="font-code text-xs text-primary mt-0.5">03</span>
-					<span class="text-sm text-muted">The <span class="text-surface font-medium">recipient's mail server</span> accepts it — and every event flows back as analytics.</span>
-				</li>
-			</ol>
-			<div class="mt-5 border-t border-border/30 pt-4">
-				<p class="text-caption text-muted leading-relaxed">
-					A relay (or <em>smart host</em>) is sometimes called an <strong class="text-surface">SMTP gateway</strong>.
-					The job is the same: take outbound mail and deliver it reliably.
-				</p>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- When you need one -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			When you need one
-		</div>
-		<h2 class="mb-3 text-surface">
-			Signs you've outgrown<br /><span class="text-primary">your own mail server.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			If any of these sound familiar, a managed relay will save you hours of deliverability work — and
-			a lot of mail in spam folders.
+<section aria-labelledby="smtp-title" class="pt-page pb-10">
+	<div class="flex flex-col items-start gap-6">
+		<h1 id="smtp-title" class="m-0 flex flex-col items-start type-display text-surface">
+			SMTP relay service
+			<span class="type-accent text-primary">your app can rely on.</span>
+		</h1>
+		<p class="-mt-2 max-w-[560px] type-lead text-surface">
+			Point any app, framework or plugin at smtp.lettr.com and keep your code as it is. Same logs and
+			webhooks as the API. Free for 3,000 emails a month.
 		</p>
-	</div>
-
-	<div class="grid gap-5 sm:grid-cols-2">
-		{#each whenYouNeedIt as item}
-			<div class="flex items-start gap-5 border border-border/40 bg-white p-6">
-				<div class="flex h-10 w-10 shrink-0 items-center justify-center border border-border/50 bg-background">
-					<item.icon size={20} class="text-primary" />
-				</div>
-				<div>
-					<h3 class="mb-1 text-base text-surface">{item.title}</h3>
-					<p class="text-sm leading-relaxed text-muted">{item.description}</p>
-				</div>
-			</div>
-		{/each}
-	</div>
-</section>
-
-<!-- How Lettr's SMTP relay works -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			How it works
-		</div>
-		<h2 class="mb-3 text-surface">
-			Everything a raw mail server isn't.<br /><span class="text-primary">In one relay.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			The same SMTP protocol your code already speaks, backed by the deliverability, security, and
-			visibility a self-hosted server can't give you.
-		</p>
-	</div>
-
-	<div class="grid gap-5 sm:grid-cols-2">
-		{#each features as feature}
-			<div class="flex items-start gap-5 border border-border/40 bg-white p-6">
-				<div class="flex h-10 w-10 shrink-0 items-center justify-center border border-border/50 bg-background">
-					<feature.icon size={20} class="text-primary" />
-				</div>
-				<div>
-					<h3 class="mb-1 text-base text-surface">{feature.title}</h3>
-					<p class="text-sm leading-relaxed text-muted">{feature.description}</p>
-				</div>
-			</div>
-		{/each}
-	</div>
-</section>
-
-<!-- Setup — quick start -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			Quick start
-		</div>
-		<h2 class="mb-3 text-surface">
-			Sending in<br /><span class="text-primary">under five minutes.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			Three steps. Copy the credentials below into your app or your provider's SMTP settings and send
-			your first email.
-		</p>
-	</div>
-
-	<div class="grid gap-12 lg:grid-cols-2 lg:items-start">
-		<div class="flex flex-col gap-6">
-			<div class="flex items-start gap-4">
-				<span class="flex h-8 w-8 shrink-0 items-center justify-center border border-border/50 bg-background font-code text-sm text-primary">1</span>
-				<div>
-					<h3 class="mb-1 text-base text-surface">Create a free account</h3>
-					<p class="text-sm leading-relaxed text-muted">Sign up and generate an API key from the dashboard — it doubles as your SMTP password.</p>
-				</div>
-			</div>
-			<div class="flex items-start gap-4">
-				<span class="flex h-8 w-8 shrink-0 items-center justify-center border border-border/50 bg-background font-code text-sm text-primary">2</span>
-				<div>
-					<h3 class="mb-1 text-base text-surface">Authenticate your domain</h3>
-					<p class="text-sm leading-relaxed text-muted">The guided DNS wizard walks you through SPF, DKIM, and DMARC in a few minutes — no CNAME guesswork.</p>
-				</div>
-			</div>
-			<div class="flex items-start gap-4">
-				<span class="flex h-8 w-8 shrink-0 items-center justify-center border border-border/50 bg-background font-code text-sm text-primary">3</span>
-				<div>
-					<h3 class="mb-1 text-base text-surface">Point your app at the relay</h3>
-					<p class="text-sm leading-relaxed text-muted">Drop in the settings on the right. Any language, framework, or app with an SMTP screen works unchanged.</p>
-				</div>
-			</div>
-
-			<div class="mt-2 border border-border/40 bg-white p-5">
-				<div class="text-[11px] uppercase tracking-wider text-muted/70 mb-3">Connection settings</div>
-				<dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 font-code text-caption">
-					<dt class="text-muted">Host</dt>
-					<dd class="text-surface">smtp.lettr.com</dd>
-					<dt class="text-muted">Ports</dt>
-					<dd class="text-surface">465 / 2465 (TLS) · 587 / 2587 (STARTTLS)</dd>
-					<dt class="text-muted">Username</dt>
-					<dd class="text-surface">lettr</dd>
-					<dt class="text-muted">Password</dt>
-					<dd class="text-surface">your API key (lttr_…)</dd>
-				</dl>
-			</div>
-		</div>
-
-		<div class="min-w-0">
-			<CodeSnippet
-				tabs={data.smtpTabs}
-				primaryTabIndices={[0, 1]}
-				moreTabIndices={[2, 3, 4, 5]}
-				shadow={false}
-				filename={undefined}
-			/>
-		</div>
-	</div>
-</section>
-
-<!-- SMTP relay vs API -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			SMTP relay vs. API
-		</div>
-		<h2 class="mb-3 text-surface">
-			Two ways to send.<br /><span class="text-primary">One provider.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			Lettr speaks both SMTP and a REST API, so you never have to pick a provider by transport. Use
-			whichever fits each part of your stack — the logs, analytics, and suppression list stay unified.
-		</p>
-	</div>
-
-	<div class="grid gap-5 lg:grid-cols-2">
-		<div class="border border-border/40 bg-white p-6">
-			<div class="mb-4 flex items-center gap-2">
-				<ArrowsClockwiseIcon size={18} class="text-primary" />
-				<h3 class="text-base text-surface">Use the SMTP relay when…</h3>
-			</div>
-			<ul class="space-y-3">
-				{#each comparison.smtp as item}
-					<li class="flex items-start gap-3 text-sm text-muted">
-						<CheckIcon size={16} class="mt-0.5 shrink-0 text-primary" />
-						<span>{item}</span>
-					</li>
-				{/each}
-			</ul>
-		</div>
-
-		<div class="border border-border/40 bg-white p-6">
-			<div class="mb-4 flex items-center gap-2">
-				<TerminalWindowIcon size={18} class="text-primary" />
-				<h3 class="text-base text-surface">Use the REST API when…</h3>
-			</div>
-			<ul class="space-y-3">
-				{#each comparison.api as item}
-					<li class="flex items-start gap-3 text-sm text-muted">
-						<CheckIcon size={16} class="mt-0.5 shrink-0 text-primary" />
-						<span>{item}</span>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	</div>
-
-	<p class="mt-6 text-sm text-muted">
-		Need the full breakdown? Read
-		<a class="text-primary underline underline-offset-2" href="/blog/smtp-vs-rest-api-how-to-choose/">SMTP vs. REST API: how to choose</a>.
-	</p>
-</section>
-
-<TalkToExpert />
-<Pricing />
-
-<!-- FAQ -->
-<section class="py-16 border-b border-border/30">
-	<div class="mb-10">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			FAQ
-		</div>
-		<h2 class="mb-3 text-surface">SMTP relay <span class="text-primary">questions</span></h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			Everything developers ask before pointing their app at a relay.
-		</p>
-	</div>
-
-	<div class="space-y-0" data-markdown="faq">
-		{#each faqs as faq, i}
-			<div class="{i < faqs.length - 1 ? 'border-b border-border/20' : ''}">
-				<button
-					onclick={() => toggleFaq(i)}
-					class="flex w-full items-center justify-between py-5 text-left"
-				>
-					<h3 class="text-sm text-surface">{faq.question}</h3>
-					<CaretDownIcon
-						size={14}
-						class="shrink-0 ml-4 text-muted transition-transform duration-200 {openFaq === i ? 'rotate-180' : ''}"
-					/>
-				</button>
-				{#if openFaq === i}
-					<div transition:slide={{ duration: 200 }}>
-						<p class="text-caption text-muted leading-relaxed max-w-[65ch] pb-5">{faq.answer}</p>
-					</div>
-				{/if}
-			</div>
-		{/each}
-	</div>
-</section>
-
-<div class="py-16">
-	<RelatedFeatures
-		links={[
-			{ href: '/email-api/', label: 'Transactional Email', description: 'Send via REST API and SMTP, billed per email.' },
-			{ href: '/platform/deliverability/', label: 'Deliverability', description: 'SPF, DKIM, DMARC, dedicated IPs, and DNS setup.' },
-			{ href: '/channels/email/', label: 'Email Channel', description: 'Multi-region delivery infrastructure built for email.' }
-		]}
-	/>
-</div>
-
-<!-- Final CTA -->
-<section class="section-y">
-	<div class="flex flex-col items-center text-center">
-		<h2 class="mb-3 text-surface">
-			Point your app at <span class="text-primary">smtp.lettr.com.</span>
-		</h2>
-		<p class="mb-8 max-w-[46ch] text-body text-muted">
-			Get SMTP credentials in minutes and send your first 3,000 emails a month free — no credit card,
-			no code changes.
-		</p>
-		<div class="flex flex-wrap items-center justify-center gap-2">
-			<Button
-				size="lg"
-				variant="primary"
-				href={registerHref}
-				onclick={() => trackCta('smtp_relay_footer', 'Get SMTP credentials', registerHref, 'primary')}
-			>Get SMTP credentials</Button>
+		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+			<Button size="lg" href={registerHref} onclick={() => trackCta('smtp_relay_hero', 'Get SMTP credentials', registerHref, 'primary')}>
+				Get SMTP credentials
+			</Button>
 			<Button
 				size="lg"
 				variant="secondary"
-				href={SMTP_DOCS_URL}
+				href={docsHref}
 				target="_blank"
 				rel="noopener noreferrer"
-				onclick={() => trackCta('smtp_relay_footer', 'See SMTP docs', SMTP_DOCS_URL, 'secondary')}
-			>See SMTP docs</Button>
+				onclick={() => trackCta('smtp_relay_hero', 'See SMTP docs', docsHref, 'secondary')}
+			>
+				See SMTP docs
+			</Button>
 		</div>
+		<p class="m-0 text-sm text-muted">Test with a sandbox key before you verify a domain.</p>
 	</div>
 </section>
+
+<!-- The settings and the facts side by side, on 8px gutters like the email API page. -->
+<div class="grid gap-2 md:grid-cols-12">
+	<section aria-labelledby="settings-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
+		<h2 id="settings-heading" class="type-h3 m-0 text-white">Four settings.</h2>
+		<div class="flex min-w-0 flex-1 items-center">
+			<div class="w-full min-w-0">
+				<CodeSwitcher tabs={data.smtpTabs} label="SMTP settings" />
+			</div>
+		</div>
+		<span class="type-h3 invisible hidden md:block" aria-hidden="true" data-markdown="skip">Four settings.</span>
+	</section>
+	<section aria-labelledby="facts-heading" class="flex flex-col gap-6 bg-white p-6 md:col-span-5 md:p-8">
+		<h2 id="facts-heading" class="type-h3 m-0 text-surface">At a glance.</h2>
+		<table class="w-full border-collapse text-left text-sm">
+			<tbody>
+				{#each smtpFacts as fact (fact.term)}
+					<tr class="border-t border-hairline first:border-t-0">
+						<th scope="row" class="w-[104px] py-3 pr-4 align-top font-normal text-subtle">{fact.term}</th>
+						<td class="py-3 align-top text-surface">
+							{#if fact.code}<code class="font-code text-[0.8125rem] break-all">{fact.value}</code>{:else}{fact.value}{/if}
+						</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</section>
+</div>
+
+<section aria-labelledby="what-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="what-heading" class="type-h2 m-0 text-surface">What is an SMTP relay?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			A mail server that takes email from your app over SMTP and delivers it for you, so you don't run your own.
+		</p>
+	</div>
+	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
+		{#each relayHops as hop, i (hop.title)}
+			<li class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<span class="type-h3 text-primary" aria-hidden="true">{i + 1}</span>
+				<div class="flex flex-col gap-2">
+					<h3 class="type-h5 m-0 text-surface">{hop.title}</h3>
+					<p class="m-0 text-base leading-[1.6] text-subtle">{hop.body}</p>
+				</div>
+			</li>
+		{/each}
+	</ol>
+</section>
+
+<section aria-labelledby="features-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="features-heading" class="type-h2 m-0 text-surface">What do you get with Lettr's relay?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">The protocol your app already speaks, with the parts a mail server of your own doesn't have.</p>
+	</div>
+	<PointCards cards={features} columns={3} label="SMTP relay features" padded={false} />
+</section>
+
+<section aria-labelledby="setup-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="setup-heading" class="type-h2 m-0 text-surface">How do you set it up?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Three steps, and the last one takes a minute.</p>
+	</div>
+	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
+		{#each steps as step, i (step.title)}
+			<li class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<span class="type-h3 text-primary" aria-hidden="true">{i + 1}</span>
+				<div class="flex flex-col gap-2">
+					<h3 class="type-h5 m-0 text-surface">{step.title}</h3>
+					<p class="m-0 text-base leading-[1.6] text-subtle">{step.body}</p>
+				</div>
+			</li>
+		{/each}
+	</ol>
+</section>
+
+<section aria-labelledby="apps-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="apps-heading" class="type-h2 m-0 text-surface">Which apps can use it?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Anything that sends email over SMTP. These have their own guides.</p>
+	</div>
+	{@render factGrid(smtpApps, 3)}
+</section>
+
+<section aria-labelledby="choose-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="choose-heading" class="type-h2 m-0 text-surface">Should you use SMTP or the API?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Either, or both. They share one account, one quota and one set of logs.</p>
+	</div>
+	<div class="grid gap-2 md:grid-cols-2">
+		{#each [{ title: 'SMTP relay, for', items: smtpOrApi.smtp, tone: 'bg-primary' }, { title: 'REST API, for', items: smtpOrApi.api, tone: 'bg-surface' }] as side (side.title)}
+			<div class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<h3 class="type-h5 m-0 text-surface">{side.title}</h3>
+				<ul class="m-0 flex list-none flex-col gap-3 p-0">
+					{#each side.items as item (item)}
+						<li class="flex items-center gap-3 text-base text-surface">
+							<span class="size-2 shrink-0 {side.tone}" aria-hidden="true"></span>
+							{item}
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
+	</div>
+	<a
+		href="/blog/smtp-vs-rest-api-how-to-choose/"
+		class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+	>
+		SMTP vs REST API, in depth
+	</a>
+</section>
+
+<section aria-labelledby="know-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="know-heading" class="type-h2 m-0 text-surface">What should you know before switching?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Four details from the docs that save a support ticket.</p>
+	</div>
+	{@render factGrid(smtpGotchas, 4)}
+</section>
+
+<InvoiceSection heading="How much does it cost?" />
+
+<section aria-labelledby="related-heading" class="section-y flex flex-col gap-10">
+	<h2 id="related-heading" class="type-h2 m-0 text-surface">More ways to send.</h2>
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+		{#each related as link (link.href)}
+			<li class="flex">
+				<a href={link.href} class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8">
+					<span class="type-h6 flex items-center justify-between gap-4 text-surface">
+						{link.title}
+						<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+					</span>
+					<span class="text-base leading-[1.6] text-subtle">{link.body}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<FaqSection items={smtpFaqs} heading="SMTP relay questions." placement="smtp_relay" />
