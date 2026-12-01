@@ -1,4 +1,4 @@
-import { emailInfraYears, topolCompanies } from "$lib/data/company";
+import { topolCompanies } from "$lib/data/company";
 
 /**
  * The hero's orbit, in units of the square stage (1 = stage width, origin at its centre).
@@ -138,7 +138,7 @@ export const orbitBodies: OrbitBody[] = [
     id: "stamp",
     src: "/home/orbit/stamp.png",
     title: "Build every email in one editor",
-    story: `Drag, drop and send, in the editor ${topolCompanies} companies already use.`,
+    story: `Drag, drop and send. Built on the Topol editor, used by ${topolCompanies} companies.`,
     size: 0.21,
     a: 0.44,
     b: 0.17,
@@ -164,7 +164,7 @@ export const orbitBodies: OrbitBody[] = [
     id: "server",
     src: "/home/orbit/server.png",
     title: "Connect once, then move on",
-    story: `Plug in by REST API, SMTP or SDK. We've run the infrastructure for ${emailInfraYears} years.`,
+    story: "Plug in by REST API, SMTP or SDK. From the team behind Topol and Ecomail.",
     size: 0.17,
     a: 0.42,
     b: 0.2,
@@ -189,7 +189,7 @@ export const orbitBodies: OrbitBody[] = [
     id: "shield",
     src: "/home/orbit/shield.png",
     title: "Keep your data in the EU",
-    story: "Send from EU-hosted infrastructure, compliant with GDPR and CCPA.",
+    story: "Account data stored in the EU, and GDPR compliant.",
     size: 0.16,
     a: 0.45,
     b: 0.18,

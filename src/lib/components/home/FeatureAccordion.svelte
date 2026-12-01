@@ -9,25 +9,28 @@
 </script>
 
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import AccordionGraphic from './AccordionGraphic.svelte';
 
 	interface Props {
 		items: AccordionItem[];
 		/** Prefix that keeps aria ids unique when several accordions share a page. */
 		name: string;
+		/** Row open on first render; all closed when left out. */
+		initialOpen?: GraphicId;
 	}
 
-	let { items, name }: Props = $props();
+	let { items, name, initialOpen }: Props = $props();
 
-	// one row open at a time, all closed to start
-	let openId: GraphicId | null = $state(null);
+	// one row open at a time, all closed to start unless a page asks for one
+	let openId: GraphicId | null = $state(untrack(() => initialOpen ?? null));
 
 	function toggle(id: GraphicId) {
 		openId = openId === id ? null : id;
 	}
 </script>
 
-<ul class="flex flex-col gap-2 md:gap-4">
+<ul class="flex flex-col gap-2">
 	{#each items as item (item.id)}
 		{@const isOpen = openId === item.id}
 		<li class="group border-l-[3px] transition-colors {isOpen ? 'border-primary bg-white' : 'border-transparent bg-white hover:border-primary hover:bg-primary-soft'}">

@@ -7,7 +7,7 @@
 	import HeroTooltip, { heroHoverQuery } from '$lib/components/HeroTooltip.svelte';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
-	import { createOrbit, orbitBodies, poseAt, type OrbitBody } from './heroOrbit';
+	import { createOrbit, orbitBodies as bodies, poseAt, type OrbitBody } from './heroOrbit';
 
 	const maxFrameSeconds = 0.1;
 	const tooltipMargin = 16;
@@ -48,13 +48,15 @@
 		return pose.isBehind ? 1 : 3 + Math.round(pose.scale * 10);
 	}
 
+	// Only what is verified (redesign, Dec 2026): delivery runs through a US partner, so "EU-hosted"
+	// became account data in the EU, CCPA went, and the free tier carries the price.
 	const badges = [
-		{ label: 'EU-hosted', icon: GlobeHemisphereWest },
-		{ label: 'GDPR & CCPA compliant', icon: ShieldCheck },
-		{ label: 'No credit card required', icon: CreditCard }
+		{ label: 'Account data stored in the EU', icon: GlobeHemisphereWest },
+		{ label: 'GDPR compliant', icon: ShieldCheck },
+		{ label: 'Free up to 3,000 emails a month, no card. Then from $15.', icon: CreditCard }
 	];
 
-	const initial = createOrbit(orbitBodies).states;
+	const initial = createOrbit(bodies).states;
 
 	function openTooltip(index: number) {
 		if (window.matchMedia(heroHoverQuery).matches) activeIndex = index;
@@ -103,7 +105,7 @@
 		const sprites = stage ? Array.from(stage.querySelectorAll<HTMLElement>('[data-orbit-body]')) : [];
 		if (!sprites.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-		const orbit = createOrbit(orbitBodies);
+		const orbit = createOrbit(bodies);
 		let frame = 0;
 		let last = 0;
 
@@ -117,8 +119,8 @@
 					closeTooltip(i);
 					return;
 				}
-				sprite.style.transform = transformFor(orbitBodies[i], state.angle);
-				sprite.style.zIndex = String(layerFor(orbitBodies[i], state.angle));
+				sprite.style.transform = transformFor(bodies[i], state.angle);
+				sprite.style.zIndex = String(layerFor(bodies[i], state.angle));
 			});
 			placeTooltip();
 			frame = requestAnimationFrame(tick);
@@ -268,8 +270,9 @@
 	}
 
 	@media (min-width: 1200px) {
+		/* Capped at 760px so the globe stays 30px or more inside the page frame on tall screens. */
 		.orbit-hero {
-			--stage: clamp(560px, min(48vw, 84vh), 880px);
+			--stage: clamp(560px, min(48vw, 84vh), 760px);
 			min-height: calc(var(--stage) * 0.9 + 60px);
 		}
 
@@ -308,10 +311,11 @@
 			<span class="type-accent leading-[1.15] text-primary">built for SaaS</span>
 		</h1>
 
-		<p data-animate style="animation-delay:0.06s" class="max-w-[489px] type-lead text-pretty text-surface">
+		<!-- 16px under the heading (the column's 24px gap less 8). -->
+		<p data-animate style="animation-delay:0.06s" class="-mt-2 max-w-[489px] type-lead text-pretty text-surface">
 			Your team builds every email in one editor.<br class="hidden sm:inline" />
-			You send <span class="font-semibold">transactional</span> by API and <span class="font-semibold">marketing</span> by campaign.
-			<span class="whitespace-nowrap">One platform, one bill.</span>
+			You send transactional by API and marketing <span class="whitespace-nowrap">by campaign.</span>
+			<span class="font-semibold whitespace-nowrap">One platform, one bill.</span>
 		</p>
 
 		<div data-animate style="animation-delay:0.12s" class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -344,7 +348,7 @@
 	<div class="orbit-stage mt-4 min-[1200px]:mt-0" bind:this={stageFrame}>
 		<div class="orbit-square" data-markdown="skip" bind:this={stage}>
 			<img class="orbit-globe" src="/home/orbit/globe.png" alt="" width="384" height="384" fetchpriority="high" />
-			{#each orbitBodies as body, i (body.id)}
+			{#each bodies as body, i (body.id)}
 				<button
 					type="button"
 					data-orbit-body
@@ -366,7 +370,7 @@
 			{/each}
 		</div>
 
-		{#each orbitBodies as body, i (body.id)}
+		{#each bodies as body, i (body.id)}
 			<HeroTooltip
 				bind:ref={tooltips[i]}
 				id="orbit-tooltip-{body.id}"

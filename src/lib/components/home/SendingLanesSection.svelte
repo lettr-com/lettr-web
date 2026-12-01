@@ -3,21 +3,23 @@
 	import GetStartedButton from './GetStartedButton.svelte';
 	import FeatureAccordion, { type AccordionItem } from './FeatureAccordion.svelte';
 
+	// No automations before they launch (redesign, Dec 2026): onboarding sequences and trial nudges
+	// gave way to receipts and notifications, which the API sends today.
 	const transactionalItems: AccordionItem[] = [
-		{
-			id: 'onboarding',
-			title: 'Onboarding sequences',
-			description: 'Set up a welcome series once and it goes out as people sign up.'
-		},
 		{
 			id: 'security',
 			title: 'Password resets & security',
 			description: 'Resets and login alerts jump the queue, even mid-campaign.'
 		},
 		{
-			id: 'trial',
-			title: 'Trial expiry & upgrade nudges',
-			description: 'Remind people before a trial ends and nudge them to upgrade.'
+			id: 'receipts',
+			title: 'Receipts & invoices',
+			description: 'Send a receipt the moment a payment goes through, filled in from your API call.'
+		},
+		{
+			id: 'notifications',
+			title: 'Invites & notifications',
+			description: 'Team invites, comment alerts, usage warnings: whatever your app needs to tell people.'
 		}
 	];
 	const marketingItems: AccordionItem[] = [
@@ -39,29 +41,23 @@
 	];
 </script>
 
-<section aria-labelledby="lanes-heading" class="pt-14 pb-14 md:pt-24 md:pb-16">
-	<div class="mx-auto mb-10 flex max-w-[860px] flex-col items-center gap-4 text-center md:mb-14">
-		<h2
-			id="lanes-heading"
-			class="type-h2 text-balance text-surface"
-		>
+<!-- Left-aligned head with its intro 16px below in the muted tone, cards on the 8px gutter
+     (redesign, Dec 2026). -->
+<section aria-labelledby="lanes-heading" class="section-y">
+	<div class="mb-10 flex flex-col items-start gap-4">
+		<h2 id="lanes-heading" class="type-h2 m-0 text-surface">
 			One platform.<br />
-			Separate
-			<em class="block type-accent text-primary md:inline">sending lanes.</em>
+			Separate sending lanes.
 		</h2>
-		<p class="max-w-[480px] text-[1.0625rem] leading-[1.5] text-surface md:text-body">
-			A big campaign never holds up a password reset.
-		</p>
+		<p class="type-lead m-0 max-w-[480px] text-muted-light">A big campaign never holds up a password reset.</p>
 	</div>
 
-	<div class="mx-auto grid max-w-wide items-start gap-6 md:grid-cols-2 md:gap-4">
+	<div class="grid items-start gap-2 md:grid-cols-2">
 		<!-- Transactional -->
-		<div class="flex flex-col gap-6 md:gap-4">
-			<div class="relative flex h-[480px] flex-col justify-between overflow-hidden bg-[#23020b] p-6 md:h-[560px]">
+		<div class="flex flex-col gap-2">
+			<div class="relative flex h-[480px] flex-col justify-between overflow-hidden bg-[#23020b] p-6 md:h-[560px] md:p-8">
 				<DitherSide color="#ec104b" variant="ripple" width={20} />
-				<h3 class="relative font-heading text-[1.75rem] leading-[1.2] tracking-[-0.05em] text-white md:text-[2rem]">
-					Transactional.
-				</h3>
+				<h3 class="type-h3 relative m-0 text-white">Transactional.</h3>
 				<svg
 					viewBox="-133.5 -133 300 300"
 					class="absolute top-1/2 left-1/2 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 overflow-visible bg-primary shadow-[inset_0_0_32px_rgba(255,236,241,0.2)] md:h-[220px] md:w-[220px] lg:h-[300px] lg:w-[300px]"
@@ -83,7 +79,7 @@
 						/>
 					</g>
 				</svg>
-				<p class="relative max-w-[429px] text-[1.25rem] leading-[1.4] text-white md:text-2xl">
+				<p class="type-lead relative m-0 max-w-[429px] text-white">
 					The emails your app triggers, sent the moment something happens.
 				</p>
 			</div>
@@ -91,12 +87,10 @@
 		</div>
 
 		<!-- Marketing -->
-		<div class="flex flex-col gap-6 md:gap-4">
-			<div class="relative flex h-[480px] flex-col justify-between overflow-hidden bg-[#002010] p-6 md:h-[560px]">
+		<div class="flex flex-col gap-2">
+			<div class="relative flex h-[480px] flex-col justify-between overflow-hidden bg-[#002010] p-6 md:h-[560px] md:p-8">
 				<DitherSide color="#00c851" variant="noise" width={40} />
-				<h3 class="relative font-serif text-4xl leading-[1.2] tracking-[-0.04em] text-white md:text-[2.25rem]">
-					Marketing.
-				</h3>
+				<h3 class="type-h3 relative m-0 text-white">Marketing.</h3>
 				<svg
 					viewBox="-134 -134 300 300"
 					class="absolute top-1/2 left-1/2 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 overflow-visible bg-green shadow-[inset_0_0_4px_#06c767] md:h-[220px] md:w-[220px] lg:h-[300px] lg:w-[300px]"
@@ -118,7 +112,7 @@
 						/>
 					</g>
 				</svg>
-				<p class="relative max-w-[429px] text-[1.25rem] leading-[1.4] text-white md:text-2xl">
+				<p class="type-lead relative m-0 max-w-[429px] text-white">
 					Campaigns for your whole audience, sent from the same account.
 				</p>
 			</div>
@@ -126,7 +120,7 @@
 		</div>
 	</div>
 
-	<div class="mt-10 flex justify-center md:mt-14">
+	<div class="mt-10 flex justify-start">
 		<GetStartedButton placement="home_sending_lanes" />
 	</div>
 </section>
