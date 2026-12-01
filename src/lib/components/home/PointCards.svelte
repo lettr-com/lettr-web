@@ -1,17 +1,18 @@
 <script lang="ts">
 	import DitherSide from './DitherSide.svelte';
 
-	// Three cards under the hero in place of the 40,000+ / 12,000+ / 12 years figures (owner request,
-	// 1 Dec; those were Topol and Ecomail numbers). Built from the moment the owner liked in the record
-	// band: a plum panel, one dithered object, and the animated pixel strip on its edge. No outer frame
-	// and no float (moving pixel art by fractions of a pixel softened it); sprites are drawn at whole
-	// multiples (72px art at 144 or 216) so every dot stays sharp. The text sits right under
-	// the panel. The points recur across the wireframes and are in the strategy session's verified
-	// quick facts (discovery/hifi-homepage-copy.md §7).
+	/*
+	 * Illustrated point cards (redesign, Dec 2026): a dark panel with one dithered object, the title
+	 * and a short line under it. Sprites are drawn at whole multiples (72px art at 144 or 216) so
+	 * every dot stays sharp. Three under the homepage's dev/teams section (verified quick facts,
+	 * discovery/hifi-homepage-copy.md §7); /pricing/ uses two, marketing on forest and the EU on plum.
+	 */
 	interface PointCard {
 		art: string;
 		title: string;
 		body: string;
+		/** The panel's ground: plum (default) or forest, the marketing colour. */
+		tone?: 'plum' | 'forest';
 		/** Draws the animated pixel strip on the panel's edge. */
 		strip?: boolean;
 		/** Makes the title a link. */
@@ -20,6 +21,12 @@
 
 	interface Props {
 		cards?: PointCard[];
+		/** Cards per row from tablet up. Two cards get a wider, 16:9 panel. */
+		columns?: 2 | 3;
+		/** Accessible name of the group. */
+		label?: string;
+		/** Section padding; off when the cards sit inside another section. */
+		padded?: boolean;
 	}
 
 	const defaults: PointCard[] = [
@@ -28,14 +35,18 @@
 		{ art: 'card-badge', title: 'From the team behind Topol and Ecomail', body: 'Two email products, one team, now building Lettr.', strip: true }
 	];
 
-	let { cards = defaults }: Props = $props();
+	let { cards = defaults, columns = 3, label = 'Why Lettr', padded = true }: Props = $props();
+
+	const panel = { plum: 'bg-plum-raised', forest: 'bg-[#00301a]' };
+	const stripColor = { plum: '#ec104b', forest: '#00c851' };
 </script>
 
-<section aria-label="Why Lettr" class="section-y">
-	<ul class="m-0 grid list-none gap-x-2 gap-y-10 p-0 md:grid-cols-3">
+<section aria-label={label} class={padded ? 'section-y' : ''}>
+	<ul class="m-0 grid list-none gap-x-2 gap-y-10 p-0 {columns === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}">
 		{#each cards as card (card.art)}
+			{@const tone = card.tone ?? 'plum'}
 			<li class="flex flex-col gap-4">
-				<div class="relative aspect-[4/3] overflow-hidden bg-plum-raised" aria-hidden="true">
+				<div class="relative overflow-hidden {columns === 2 ? 'aspect-video' : 'aspect-[4/3]'} {panel[tone]}" aria-hidden="true">
 					<img
 						src="/home/art/{card.art}.png"
 						alt=""
@@ -44,10 +55,9 @@
 						loading="lazy"
 						class="absolute inset-0 m-auto size-36 [image-rendering:pixelated] lg:size-54"
 					/>
-					<!-- The pixel strip only on the last card (owner request 1 Dec). -->
 					{#if card.strip}
 						<div class="absolute inset-y-0 right-0">
-							<DitherSide color="#ec104b" width={30} />
+							<DitherSide color={stripColor[tone]} width={30} />
 						</div>
 					{/if}
 				</div>

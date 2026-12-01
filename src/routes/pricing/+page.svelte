@@ -2,14 +2,26 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import PriceCalculator from '$lib/components/pricing/PriceCalculator.svelte';
 	import CompareTable from '$lib/components/pricing/CompareTable.svelte';
-	import MarketingPlan from '$lib/components/pricing/MarketingPlan.svelte';
+	import PointCards from '$lib/components/home/PointCards.svelte';
 	import PricingTables from '$lib/components/pricing/PricingTables.svelte';
-	import EuNote from '$lib/components/pricing/EuNote.svelte';
 	import TopolBundle from '$lib/components/pricing/TopolBundle.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
 	import { faqs } from '$lib/data/faqs';
+	import { marketingSteps } from '$lib/data/pricing';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
+
+	// Marketing and data as the homepage's illustrated cards: marketing on forest, the EU on plum.
+	const [freeContacts, firstContacts] = marketingSteps;
+	const cards = [
+		{
+			art: 'card-megaphone',
+			tone: 'forest' as const,
+			title: 'Marketing',
+			body: `${freeContacts.volume} contacts free, then from ${firstContacts.price}. Unlimited campaigns.`
+		},
+		{ art: 'card-eu', tone: 'plum' as const, title: 'Data in the EU', body: 'Account data in the EU on every plan, GDPR compliant.' }
+	];
 
 	const metaDescription =
 		'Transparent Lettr pricing: transactional bills per email, marketing per contact, with a free tier of 3,000 transactional emails a month.';
@@ -53,8 +65,9 @@
 	<h2 id="plans-heading" class="type-h2 m-0 text-surface">What each plan includes.</h2>
 	<div class="flex flex-col gap-2">
 		<CompareTable />
-		<MarketingPlan />
-		<EuNote />
+		<div class="py-8">
+			<PointCards {cards} columns={2} label="Marketing and data" padded={false} />
+		</div>
 		<TopolBundle />
 	</div>
 </section>
