@@ -255,7 +255,7 @@
 	<div class="flex flex-col gap-4">
 		<h2 id="use-heading" class="type-h2 m-0 text-surface">Which emails is it for?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
-			The ones your product sends on its own, the moment a user does something.
+			The ones your product sends on its own, the moment a user does something. Campaigns go through their own queue, so password resets don't line up behind them.
 		</p>
 	</div>
 	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
