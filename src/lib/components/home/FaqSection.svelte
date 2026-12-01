@@ -35,7 +35,7 @@
 		{
 			question: 'Do I need a developer?',
 			answer:
-				'For the first connection, yes: one API call or your SMTP settings. After that, your team edits templates and sends campaigns without code changes.'
+				'For the first connection, yes: one API call. After that your team edits templates and sends campaigns without code changes. (SMTP works too, but editor templates need the API.)'
 		},
 		{
 			question: 'Do you have automations?',

@@ -9,6 +9,7 @@
   "/email-api/mcp/": "/platform/mcp/",
   "/email-api/sync/": "/",
   "/email-marketing/es-marketing/": "/email-marketing/",
+  "/integrations/smtp-relay/": "/smtp-relay/",
   "/legal/": "/terms/",
   "/migrate/": "/compare/",
   "/migrate/mailgun/": "/compare/mailgun/",

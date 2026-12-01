@@ -13,9 +13,9 @@ export function findIntegration(slug: string): Integration | undefined {
   return liveIntegrations().find((entry) => entry.slug === slug);
 }
 
-/** Every live entry has its own page at `/integrations/{slug}/`. */
+/** Every live entry has its own page at `/integrations/{slug}/`, unless a product page covers it. */
 export function detailIntegrations(): Integration[] {
-  return liveIntegrations();
+  return liveIntegrations().filter((entry) => !entry.page);
 }
 
 export function detailPath(slug: string): string {
@@ -23,11 +23,11 @@ export function detailPath(slug: string): string {
 }
 
 /**
- * Where a card leads: always the entry's own page. Outside links (docs,
+ * Where a card leads: the entry's own page, or the product page that covers it. Outside links (docs,
  * listings, source) and lettr.com product pages are linked from there only.
  */
 export function integrationHref(entry: Integration): string {
-  return detailPath(entry.slug);
+  return entry.page ?? detailPath(entry.slug);
 }
 
 export function isExternal(href: string): boolean {

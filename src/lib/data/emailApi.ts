@@ -246,7 +246,7 @@ export const emailApiFaqs: {
   {
     question: "Can I send with both SMTP and the API?",
     answer:
-      "Yes, on the same account. Use the REST API or an SDK from code, or point any app at smtp.lettr.com on port 465, or 587 with STARTTLS, with lettr as the username and your API key as the password. Templates, webhooks and logs work the same either way.",
+      "Yes, on the same account. Use the REST API or an SDK from code, or point any app at smtp.lettr.com on port 465, or 587 with STARTTLS, with lettr as the username and your API key as the password. Logs and webhooks work the same either way; editor templates are sent through the API.",
     links: [{ label: "SMTP relay", href: "/smtp-relay/" }],
   },
   {
