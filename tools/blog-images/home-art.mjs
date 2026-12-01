@@ -118,6 +118,25 @@ const scenes = {
     palette: "plum",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
+  // /inbound-email-api/ use-case cards (Dec 2026): support inbox, replies, attachments.
+  "card-mailbox": {
+    object: "mailbox",
+    rotate: -6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-envelope": {
+    object: "envelope-open",
+    rotate: 8,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-folder": {
+    object: "folder",
+    rotate: -6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
   closing: {
     object: "envelope-sealed",
     rotate: 10,
