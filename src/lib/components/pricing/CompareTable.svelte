@@ -8,7 +8,7 @@
 
 <section aria-labelledby="compare-heading" class="bg-white p-6 md:p-8">
 	<div class="mb-6 flex items-baseline justify-between gap-3">
-		<h2 id="compare-heading" class="m-0 type-h3 text-surface">Compare plans</h2>
+		<h3 id="compare-heading" class="type-h3 m-0 text-surface">Transactional</h3>
 		<span class="text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</span>
 	</div>
 
