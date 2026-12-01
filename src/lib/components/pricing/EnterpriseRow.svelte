@@ -25,15 +25,15 @@
 </script>
 
 <div
-	class="flex flex-col gap-5 px-5 py-6 transition-colors duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8 sm:py-7 {selected
+	class="flex flex-col gap-6 p-6 transition-colors duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-8 md:p-8 {selected
 		? tone === 'primary'
-			? 'bg-[#23020b]'
+			? 'bg-plum'
 			: 'bg-[#002010]'
 		: 'bg-white'}"
 >
-	<div class="flex flex-col gap-1.5">
-		<h3 class="m-0 font-heading text-base leading-5 {selected ? 'text-white' : 'text-surface'}">Enterprise</h3>
-		<p class="m-0 text-body-sm leading-[22px] {selected ? 'text-white/80' : 'text-muted'}">{description}</p>
+	<div class="flex flex-col gap-2">
+		<h3 class="type-h5 m-0 {selected ? 'text-white' : 'text-surface'}">Enterprise</h3>
+		<p class="m-0 text-sm {selected ? 'text-white/70' : 'text-subtle'}">{description}</p>
 	</div>
 	<Button
 		href="/demo/"

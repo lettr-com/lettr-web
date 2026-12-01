@@ -8,7 +8,8 @@
 	import PricingTables from '$lib/components/pricing/PricingTables.svelte';
 	import EuNote from '$lib/components/pricing/EuNote.svelte';
 	import TopolBundle from '$lib/components/pricing/TopolBundle.svelte';
-	import PricingFaq from '$lib/components/pricing/PricingFaq.svelte';
+	import FaqSection from '$lib/components/home/FaqSection.svelte';
+	import { faqs } from '$lib/data/faqs';
 	import type { Mode } from '$lib/data/pricing';
 	import { capturePosthogEvent } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
@@ -46,44 +47,32 @@
 	)}
 </svelte:head>
 
-<section class="pt-page pb-10 md:pb-14">
-	<div class="mx-auto flex max-w-[700px] flex-col items-center gap-5 text-center md:gap-6">
-		<h1 class="m-0 flex flex-col items-center type-display text-surface">
+<!-- The homepage's rules (redesign, Dec 2026): a left-aligned hero with its lead 16px below, then
+     one stack of cards on the 8px gutter, 64px section rhythm, and the homepage's FAQ rows. -->
+<section class="pt-page pb-10 md:pb-16">
+	<div class="flex flex-col items-start gap-4">
+		<h1 class="m-0 flex flex-col items-start type-display text-surface">
 			Email API pricing
-			<em class="type-accent leading-[1.15] whitespace-nowrap text-primary">that grows with you.</em>
+			<span class="type-accent text-primary">that grows with you.</span>
 		</h1>
-		<p class="m-0 max-w-[534px] type-lead text-muted">
-			Pay per email for transactional. Pay per contact for marketing.
-		</p>
+		<p class="m-0 max-w-[534px] type-lead text-surface">Pay per email for transactional. Pay per contact for marketing.</p>
 	</div>
 </section>
 
-<div class="mx-auto max-w-wide">
+<div class="flex flex-col gap-2">
 	<ModeTabs bind:value={mode} onChange={handleModeChange} />
-</div>
 
-<div class="mt-4">
 	{#if mode === 'transactional'}
 		<TransactionalPricing />
+		<CompareTable />
 	{:else}
 		<MarketingPricing />
 	{/if}
-</div>
 
-{#if mode === 'transactional'}
-	<CompareTable />
-{/if}
-
-<PricingTables />
-
-<div class="mx-auto mt-10 max-w-[340px] md:max-w-wide">
 	<EuNote />
-</div>
-
-<div class="mt-16 md:mt-20">
 	<TopolBundle />
 </div>
 
-<div class="mt-20 pb-20 md:mt-24 md:pb-[120px]">
-	<PricingFaq />
-</div>
+<PricingTables />
+
+<FaqSection items={faqs} heading="Frequently asked questions." placement="pricing" />

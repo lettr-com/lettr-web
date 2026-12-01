@@ -27,7 +27,7 @@
 	}
 </script>
 
-<div role="tablist" aria-label="Pricing mode" class="grid grid-cols-2 gap-2 sm:gap-4">
+<div role="tablist" aria-label="Pricing mode" class="grid grid-cols-2 gap-2">
 	{#each modes as mode, index}
 		{@const isActive = value === mode}
 		{@const isTransactional = mode === 'transactional'}
@@ -39,9 +39,9 @@
 			tabindex={isActive ? 0 : -1}
 			onclick={() => select(mode)}
 			onkeydown={(event) => onKeydown(event, index)}
-			class="relative flex cursor-pointer flex-col items-start gap-3 overflow-hidden border-2 px-4 pt-4 pb-6 text-left transition-colors sm:flex-row sm:items-center sm:gap-5 sm:px-6 sm:py-6 {isActive
+			class="relative flex cursor-pointer flex-col items-start gap-3 overflow-hidden border-2 px-4 pt-4 pb-6 text-left transition-colors sm:flex-row sm:items-center sm:gap-5 sm:p-6 md:p-8 {isActive
 				? isTransactional
-					? 'border-primary bg-[#23020b]'
+					? 'border-primary bg-plum'
 					: 'border-green bg-[#002010]'
 				: `border-white bg-white ${isTransactional ? 'hover:border-primary-outline' : 'hover:border-[#7ee2a8]'}`}"
 		>
@@ -75,17 +75,13 @@
 				/>
 			{/if}
 			<span class="relative flex min-w-0 flex-col gap-1">
-				<span
-					class="leading-[26px] {isTransactional
-						? 'font-heading text-xl tracking-[-0.03em] sm:text-[1.375rem]'
-						: 'font-serif text-[1.375rem] font-medium tracking-[-0.03em] sm:text-2xl'} {isActive ? 'text-white' : 'text-surface'}"
-				>
+				<span class="type-h4 {isActive ? 'text-white' : 'text-surface'}">
 					{isTransactional ? 'Transactional' : 'Marketing'}
 				</span>
 				<span
-					class="text-caption leading-[18px] sm:text-body-sm sm:leading-[22px] {isActive ? (isTransactional ? 'text-primary-outline' : 'text-[#aaffd5]') : 'text-muted'}"
+					class="text-sm text-balance {isActive ? (isTransactional ? 'text-primary-outline' : 'text-[#aaffd5]') : 'text-muted'}"
 				>
-					{isTransactional ? 'Automated, event-triggered emails.' : 'Campaigns to promote your SaaS.'}
+					{isTransactional ? 'Automated emails your app triggers.' : 'Campaigns to promote your SaaS.'}
 				</span>
 			</span>
 		</button>

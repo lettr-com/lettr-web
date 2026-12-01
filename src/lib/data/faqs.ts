@@ -31,8 +31,8 @@ export const faqs: { question: string; answer: string }[] = [
       "Yes. Lettr authenticates every sending domain with SPF, DKIM, and DMARC to protect deliverability and prevent spoofing. It is built by the team behind DMARCeye, a dedicated DMARC monitoring and reporting platform, so domain authentication and email security are first-class parts of the product.",
   },
   {
-    question: "Is Lettr EU-hosted and GDPR-compliant?",
-    answer: `Yes. Lettr runs on EU-hosted infrastructure, with primary infrastructure in the EU, so your email and data stay under EU jurisdiction. This applies on every plan, including the free tier. Data residency is not gated behind an enterprise upgrade, as it is with some US providers. Lettr is GDPR-compliant by default and is built by the Big Good group, a European company operating email infrastructure since ${emailInfraSince}.`,
+    question: "Where is my data stored, and is Lettr GDPR-compliant?",
+    answer: `Account data is stored in the EU on every plan, including the free tier; where your account data lives is not gated behind an enterprise upgrade. Lettr is GDPR-compliant by default and is built by the Big Good group, a European company operating email infrastructure since ${emailInfraSince}.`,
   },
   {
     question: "Can I send both transactional and marketing emails with Lettr?",

@@ -12,18 +12,15 @@
 	}
 </script>
 
-<section aria-labelledby="bundle-heading" class="mx-auto max-w-wide">
-	<div class="flex flex-col gap-8 border border-primary-outline bg-white p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+<section aria-labelledby="bundle-heading">
+	<div class="flex flex-col gap-8 bg-white p-6 md:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
 		<div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
 			<span class="flex h-12 w-12 shrink-0 items-center justify-center border border-primary-outline bg-primary-soft" aria-hidden="true">
 				<img src="/images/logos/topol-icon.svg" alt="" width="24" height="24" class="h-6 w-6" />
 			</span>
-			<div class="flex flex-col gap-3">
-				<h2 id="bundle-heading" class="m-0 flex flex-wrap items-baseline gap-x-3 type-h3 text-surface">
-					Bundle
-					<em class="type-accent text-primary">with Topol.</em>
-				</h2>
-				<p class="m-0 max-w-[520px] text-[1.0625rem] leading-[27px] text-muted">
+			<div class="flex flex-col gap-4">
+				<h2 id="bundle-heading" class="type-h3 m-0 text-surface">Bundle with Topol.</h2>
+				<p class="m-0 max-w-[520px] text-base leading-[1.6] text-subtle">
 					Topol Plugin is our drag-and-drop email editor, built to embed in your own app. Users design emails inside your product, and Lettr sends them.
 				</p>
 			</div>

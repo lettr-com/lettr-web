@@ -3,7 +3,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import VolumeCard from './VolumeCard.svelte';
 	import EnterpriseRow from './EnterpriseRow.svelte';
-	import { marketingQuestion, transactionalPlans, transactionalQuestion, transactionalSteps, transactionalZones, type PlanKey } from '$lib/data/pricing';
+	import { transactionalPlans, transactionalQuestion, transactionalSteps, transactionalZones, type PlanKey } from '$lib/data/pricing';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { createChangeTracker } from '$lib/analytics/changeTracker';
@@ -15,6 +15,12 @@
 	const current = $derived(transactionalSteps[step]);
 	const plans = $derived(transactionalPlans(step));
 	const highlighted: PlanKey = $derived(current.plan);
+	// What the readout says the plan includes at this volume.
+	const detail = $derived(
+		highlighted === 'enterprise'
+			? 'Unlimited emails, dedicated IPs and an SLA'
+			: plans.find((plan) => plan.key === highlighted)?.blurb
+	);
 	// on phones only the plan that matches the slider is shown
 	const mobilePlan: PlanKey = $derived(highlighted === 'enterprise' ? 'business' : highlighted);
 
@@ -50,16 +56,16 @@
 	});
 </script>
 
-<div class="mx-auto flex max-w-wide flex-col gap-4">
+<div class="flex flex-col gap-2">
 	<h2 class="sr-only">Transactional plans</h2>
 	<VolumeCard
 		question={transactionalQuestion}
-		sizingQuestion={marketingQuestion}
 		labels={transactionalSteps.map((s) => s.label)}
 		volume={current.volume}
 		planName={current.name}
 		price={current.price}
 		showPeriod={current.plan !== 'enterprise'}
+		{detail}
 		accent="primary"
 		bind:value={step}
 		valueText="{current.volume} emails per month, {current.name} plan"
@@ -67,41 +73,35 @@
 		activePlan={highlighted}
 	/>
 
-	<div class="grid order-2 gap-4 md:grid-cols-3">
+	<div class="order-2 grid gap-2 md:grid-cols-3">
 		{#each plans as plan}
 			{@const selected = highlighted === plan.key}
 			<div
-				class="flex-col gap-6 p-6 transition-colors duration-300 sm:p-8 {mobilePlan === plan.key ? 'flex' : 'hidden md:flex'} {selected
-					? 'bg-[#23020b]'
+				class="flex-col gap-6 p-6 transition-colors duration-300 md:p-8 {mobilePlan === plan.key ? 'flex' : 'hidden md:flex'} {selected
+					? 'bg-plum'
 					: 'bg-white'}"
 			>
-				<div class="flex flex-col gap-2.5">
-					<div class="flex h-[22px] items-center justify-between">
-						<h3 class="m-0 font-heading text-base leading-5 {selected ? 'text-primary-outline' : 'text-muted'}">{plan.name}</h3>
+				<div class="flex flex-col gap-2">
+					<div class="flex items-center justify-between gap-3">
+						<h3 class="type-h5 m-0 {selected ? 'text-primary-outline' : 'text-surface'}">{plan.name}</h3>
 						{#if selected}
 							<span data-markdown="skip" class="bg-primary px-2 py-[3px] text-xs leading-4 font-semibold text-white">Your volume</span>
 						{/if}
 					</div>
 					<p class="m-0 flex items-baseline gap-1.5">
-						<span class="font-heading text-5xl leading-[52px] tracking-[-0.025em] {selected ? 'text-white' : 'text-surface'}">{plan.price}</span>
-						<span class="text-base leading-6 {selected ? 'text-white/70' : 'text-muted'}">/mo</span>
+						<span class="type-h1 {selected ? 'text-white' : 'text-surface'}">{plan.price}</span>
+						<span class="text-base {selected ? 'text-white/70' : 'text-subtle'}">a month</span>
 					</p>
-					<p class="m-0 text-sm leading-5 {selected ? 'text-white/70' : 'text-muted'}">{plan.blurb}</p>
+					<p class="m-0 text-sm {selected ? 'text-white/70' : 'text-subtle'}">{plan.blurb}</p>
 				</div>
 
-				<ul class="m-0 flex flex-1 list-none flex-col border-t p-0 {selected ? 'border-white/15' : 'border-border/60'}">
-					{#each plan.features as feature, i}
-						<li
-							class="flex items-center gap-3 py-[11px] text-body-sm leading-[22px] {i < plan.features.length - 1
-								? selected
-									? 'border-b border-white/10'
-									: 'border-b border-[#f0eaec]'
-								: ''} {feature.excluded ? 'text-[#9ca3af]' : selected ? 'text-white/85' : 'text-surface'}"
-						>
+				<ul class="m-0 flex flex-1 list-none flex-col gap-3 border-t p-0 pt-6 {selected ? 'border-white/15' : 'border-hairline'}">
+					{#each plan.features as feature (feature.text)}
+						<li class="flex items-center gap-3 text-sm {feature.excluded ? 'text-subtle' : selected ? 'text-white/85' : 'text-surface'}">
 							{#if feature.excluded}
-								<span class="flex h-[7px] w-[7px] shrink-0 items-center" aria-hidden="true"><span class="h-0.5 w-[7px] bg-border"></span></span>
+								<span class="flex size-2 shrink-0 items-center" aria-hidden="true"><span class="h-0.5 w-2 bg-border"></span></span>
 							{:else}
-								<span class="h-[7px] w-[7px] shrink-0 {selected ? 'bg-primary' : 'bg-border'}" aria-hidden="true"></span>
+								<span class="size-2 shrink-0 {selected ? 'bg-primary' : 'bg-border'}" aria-hidden="true"></span>
 							{/if}
 							{feature.text}
 						</li>

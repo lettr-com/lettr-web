@@ -6,28 +6,28 @@
 	const heads = ['Free', 'Pro', 'Business', 'Enterprise'];
 </script>
 
-<section aria-labelledby="compare-heading" class="mx-auto mt-8 max-w-wide bg-white p-5 sm:p-8">
-	<div class="mb-5 flex items-baseline justify-between gap-3">
+<section aria-labelledby="compare-heading" class="bg-white p-6 md:p-8">
+	<div class="mb-6 flex items-baseline justify-between gap-3">
 		<h2 id="compare-heading" class="m-0 type-h3 text-surface">Compare plans</h2>
-		<span class="text-xs text-muted lg:hidden" data-markdown="skip">Swipe to compare</span>
+		<span class="text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</span>
 	</div>
 
-	<div class="-mx-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8">
+	<div class="-mx-6 overflow-x-auto px-6 md:-mx-8 md:px-8">
 		<table aria-label="Plan comparison" class="w-full min-w-[640px] border-collapse text-left">
 			<thead>
 				<tr>
-					<th scope="col" class="w-[24%] pb-3.5 text-sm leading-5 font-normal text-muted">Feature</th>
+					<th scope="col" class="w-[24%] pb-3.5 text-sm font-normal text-subtle">Feature</th>
 					{#each heads as head}
-						<th scope="col" class="pb-3.5 text-center text-sm leading-5 {head === 'Pro' ? 'font-bold text-primary' : 'font-normal text-muted'}">{head}</th>
+						<th scope="col" class="pb-3.5 text-center text-sm leading-5 {head === 'Pro' ? 'font-bold text-primary' : 'font-normal text-subtle'}">{head}</th>
 					{/each}
 				</tr>
 			</thead>
 			<tbody>
 				{#each comparisonRows as row}
-					<tr class="border-t border-border/60">
-						<th scope="row" class="py-3.5 pr-4 text-body-sm leading-[22px] font-semibold text-surface">{row.feature}</th>
+					<tr class="border-t border-hairline">
+						<th scope="row" class="py-3.5 pr-4 text-sm font-semibold text-surface">{row.feature}</th>
 						{#each row.values as value}
-							<td class="py-3.5 text-center text-body-sm leading-[22px] text-muted">
+							<td class="py-3.5 text-center text-sm text-subtle">
 								{#if value === true}
 									<CheckIcon size={16} weight="bold" class="inline text-primary" aria-label="Included" />
 								{:else if value === false}
