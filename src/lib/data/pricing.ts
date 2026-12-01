@@ -190,3 +190,60 @@ export const marketingFeatures = [
   "Lists & segments",
   "Advanced analytics",
 ];
+
+// ---- What each plan includes (/pricing/) ----
+
+type CompareRow = (typeof comparisonRows)[number];
+
+export interface ComparisonGroup {
+  id: "emails" | "campaigns" | "team";
+  title: string;
+  /** How the group is billed, under its title. */
+  note?: string;
+  rows: CompareRow[];
+}
+
+const teamFeatures = ["Team members", "Dedicated IPs", "Priority support", "SLA guarantee"];
+const row = (feature: string): CompareRow => {
+  const found = comparisonRows.find((r) => r.feature === feature);
+  if (!found) throw new Error(`No comparison row for ${feature}`);
+  return found;
+};
+
+/**
+ * The /pricing/ plan table: every account gets transactional email and marketing campaigns from
+ * the free tier up, so the table lists both, then the team and support features, by tier.
+ */
+export const comparisonGroups: ComparisonGroup[] = [
+  {
+    id: "emails",
+    title: "Transactional",
+    note: "Priced per email",
+    rows: comparisonRows.filter((r) => !teamFeatures.includes(r.feature)),
+  },
+  {
+    id: "campaigns",
+    title: "Marketing",
+    note: "Priced per contact",
+    rows: [
+      { feature: "Marketing contacts", values: ["500", "Up to 40,000", "Up to 40,000", "40,000+"] },
+      { feature: "Campaigns", values: ["Unlimited", "Unlimited", "Unlimited", "Unlimited"] },
+      { feature: "Drag-and-drop editor", values: [true, true, true, true] },
+      { feature: "Lists & segments", values: [true, true, true, true] },
+      { feature: "Analytics", values: ["Advanced", "Advanced", "Advanced", "Advanced"] },
+    ],
+  },
+  {
+    id: "team",
+    title: "Team and support",
+    rows: [
+      row("Team members"),
+      row("Dedicated IPs"),
+      row("Priority support"),
+      { feature: "Dedicated account manager", values: [false, false, true, true] },
+      { feature: "Deliverability consultation", values: [false, false, true, true] },
+      { feature: "SSO / SAML", values: [false, false, false, true] },
+      row("SLA guarantee"),
+    ],
+  },
+];
