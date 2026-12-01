@@ -342,7 +342,8 @@
 	<Heading level={3}>Mailtrap</Heading>
 
 	<Paragraph>
-		Mailtrap pairs a sending platform with its email testing tool, Email Sandbox. The free plan
+		Mailtrap pairs its sending product, Live Sending, with its email testing tool, Email Sandbox.
+		The free plan
 		includes <strong>4,000 emails a month</strong> with no credit card, capped at 150 a day, with one
 		domain and 3 days of email logs. The testing side has its own free plan of 50 test emails; the
 		limit to plan around is the 3 days of logs on the sending side.
