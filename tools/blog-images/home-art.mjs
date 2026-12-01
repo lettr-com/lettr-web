@@ -62,6 +62,43 @@ const scenes = {
     palette: "green",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
+  // /email-api/ feature cards (Dec 2026): API and SMTP, SDKs, idempotency, webhooks, logs, deliverability.
+  "card-plug": {
+    object: "plug",
+    rotate: -8,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-document": {
+    object: "document",
+    rotate: 6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-clock": {
+    object: "clock",
+    rotate: -6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-bell": {
+    object: "bell",
+    rotate: 8,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-inbox": {
+    object: "inbox-tray",
+    rotate: -6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-shield": {
+    object: "shield",
+    rotate: 0,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
   closing: {
     object: "envelope-sealed",
     rotate: 10,
