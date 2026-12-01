@@ -24,7 +24,7 @@
 	let { data }: PageProps = $props();
 
 	const metaDescription =
-		'Receive email in your app as JSON. Point a domain at Lettr and every message is posted to your webhook with sender, bodies, headers and attachments. On Pro and up.';
+		"Point a subdomain's MX at Lettr and every email is POSTed to your URL as JSON: sender, subject, text, HTML, headers and raw MIME. Send and receive in one place.";
 
 	const docsHref = 'https://docs.lettr.com/learn/inbound/introduction';
 	let registerHref = $state(registerUrl);
@@ -69,7 +69,7 @@
 	</ul>
 {/snippet}
 
-<Seo title="Inbound Email API: Receive Email as JSON Webhooks | Lettr" description={metaDescription} ogDescription={metaDescription} />
+<Seo title="Inbound Email API: Receive and Parse Email as JSON | Lettr" description={metaDescription} ogDescription={metaDescription} />
 
 <svelte:head>
 	{@html jsonLdScript(
@@ -88,12 +88,12 @@
 			<span class="type-accent text-primary">for the email your app receives.</span>
 		</h1>
 		<p class="-mt-2 max-w-[560px] type-lead text-surface">
-			Point a domain at Lettr and every email sent to it reaches your endpoint as JSON: sender, bodies,
-			headers and attachments. Email to webhook, with no mail server to run.
+			Receive incoming email in your app as parsed JSON. Point a subdomain at Lettr and every message is
+			posted to your URL: inbound email to webhook, with no mail server to run.
 		</p>
 		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-			<Button size="lg" href={registerHref} onclick={() => trackCta('inbound_api_hero', 'Get started free', registerHref, 'primary')}>
-				Get started free
+			<Button size="lg" href={registerHref} onclick={() => trackCta('inbound_api_hero', 'Try the sandbox inbox', registerHref, 'primary')}>
+				Try the sandbox inbox
 			</Button>
 			<Button
 				size="lg"
@@ -106,7 +106,7 @@
 				Read inbound docs
 			</Button>
 		</div>
-		<p class="m-0 text-sm text-muted">Inbound is on Pro and up. Look at incoming mail in the sandbox inbox first, no DNS needed.</p>
+		<p class="m-0 text-sm text-muted">The sandbox inbox is free and needs no DNS. Inbound domains start on Pro, $15 a month.</p>
 	</div>
 </section>
 
@@ -127,7 +127,7 @@
 				{#each inboundFacts as fact (fact.term)}
 					<tr class="border-t border-hairline first:border-t-0">
 						<th scope="row" class="w-[104px] py-3 pr-4 align-top font-normal text-subtle">{fact.term}</th>
-						<td class="py-3 align-top text-surface">
+						<td class="py-3 align-top text-surface [overflow-wrap:anywhere]">
 							{#if fact.code}<code class="font-code text-[0.8125rem] break-all">{fact.value}</code>{:else}{fact.value}{/if}
 						</td>
 					</tr>
@@ -139,8 +139,10 @@
 
 <section aria-labelledby="how-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-4">
-		<h2 id="how-heading" class="type-h2 m-0 text-surface">How do you receive email by API?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">Four steps, set up once. After that, every email to the domain is a POST to your app.</p>
+		<h2 id="how-heading" class="type-h2 m-0 text-surface">How do you process inbound emails programmatically with an API?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			Four steps, set up once. After that, every email to the domain is a POST to your app, and your code does the routing.
+		</p>
 	</div>
 	<ol class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-4">
 		{#each inboundSteps as step, i (step.title)}
@@ -157,8 +159,10 @@
 
 <section aria-labelledby="payload-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-4">
-		<h2 id="payload-heading" class="type-h2 m-0 text-surface">What does the payload look like?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">A JSON array of events. Each one is an email, with the fields you read most and the raw message for the rest.</p>
+		<h2 id="payload-heading" class="type-h2 m-0 text-surface">What does a parsed email look like?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			A JSON array of events. Each one is an email, with the fields you read most and the raw message for the rest.
+		</p>
 	</div>
 	<div class="grid grid-cols-1 gap-2 lg:grid-cols-12">
 		<div class="flex min-w-0 flex-col justify-center bg-surface py-6 pl-6 md:py-8 md:pl-8 lg:col-span-7">

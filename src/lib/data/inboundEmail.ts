@@ -139,11 +139,11 @@ export const inboundFacts: { term: string; value: string; code?: boolean }[] = [
   { term: "Setup", value: "Three MX records on a domain or subdomain" },
   { term: "Addresses", value: "Every address on the domain, plus addressing included" },
   { term: "Delivery", value: "A JSON POST to your forwarding URL" },
-  { term: "Auth", value: "X-MessageSystems-Webhook-Token", code: true },
+  { term: "Auth", value: "An optional token in X-MessageSystems-Webhook-Token" },
   { term: "Attachments", value: "Inside the raw MIME message" },
   { term: "Spam", value: "Not filtered, so check it in your handler" },
-  { term: "Storage", value: "None: Lettr keeps no copy" },
-  { term: "Plans", value: "Pro 1 inbound domain, Business 10" },
+  { term: "Storage", value: "None: the payload is your only copy" },
+  { term: "Plans", value: "Pro 1 inbound domain (a route on the pricing page), Business 10" },
   { term: "Test", value: "Sandbox inbox, no DNS needed" },
 ];
 
@@ -187,7 +187,7 @@ export const inboundGotchas = [
   },
   {
     title: "Nothing is kept",
-    body: "Lettr stores no inbound mail or attachments. Save what you need when it arrives.",
+    body: "Lettr stores no inbound mail or attachments, so store the raw body before you process it.",
   },
   {
     title: "Anyone can write in",
@@ -207,9 +207,9 @@ export const inboundFaqs: {
       "A way for your app to receive email without running a mail server or polling IMAP. You point a domain at the provider with MX records, and each incoming email is posted to your endpoint as JSON: sender, recipients, subject, text and HTML bodies, headers and the raw message.",
   },
   {
-    question: "How do I receive email in my app with Lettr?",
+    question: "How do I process inbound emails programmatically with an API?",
     answer:
-      "Build an endpoint that accepts a POST and returns 2xx, add an inbound domain in the Lettr dashboard with that forwarding URL, and add the three MX records it shows you. From then on, mail sent to any address on that domain arrives at your endpoint as JSON.",
+      "Create an inbound domain in the Lettr dashboard, ideally on a subdomain, with the forwarding URL of an endpoint that accepts a POST and returns 2xx. Add the three MX records it shows you and verify them. From then on, every email sent to any address on that domain is posted to your URL as JSON.",
     links: [{ label: "Inbound setup", href: "https://docs.lettr.com/learn/inbound/setup" }],
   },
   {
@@ -231,7 +231,7 @@ export const inboundFaqs: {
   {
     question: "How do I verify a request came from Lettr?",
     answer:
-      "Set an auth token on the inbound domain. Lettr sends it in the X-MessageSystems-Webhook-Token header of every request; compare it with your copy and reject anything that doesn't match. Don't rely on IP allowlists, because the sending IPs aren't fixed.",
+      "Set an auth token on the inbound domain. Lettr then sends it in the X-MessageSystems-Webhook-Token header of every request; compare it with your copy in constant time and reject anything that doesn't match. It's a shared token, not an HMAC signature. Don't rely on IP allowlists, because the sending IPs aren't fixed.",
     links: [{ label: "Inbound security", href: "https://docs.lettr.com/learn/inbound/security" }],
   },
   {
@@ -245,7 +245,7 @@ export const inboundFaqs: {
   {
     question: "Does Lettr filter spam on inbound email?",
     answer:
-      "No. Every accepted email is posted to your forwarding URL, spam included, with no spam score in the payload. Filter it in your handler, and still answer 2xx for messages you drop.",
+      "No. Every accepted email is posted to your forwarding URL, spam included, with no spam score in the payload. Filter it in your handler, for example on the authentication results headers, and still answer 2xx for messages you drop.",
     links: [
       { label: "Spam filtering", href: "https://docs.lettr.com/learn/inbound/spam-filtering" },
     ],
@@ -259,7 +259,7 @@ export const inboundFaqs: {
   {
     question: "Does Lettr store the emails I receive?",
     answer:
-      "No. Inbound mail and attachments go to your endpoint and aren't kept by Lettr, so save what you need while you handle each request. The same email can be delivered more than once, so deduplicate on its Message-ID.",
+      "No. Lettr doesn't store inbound messages or their attachments, so the payload is your only copy: store the raw body before you process it. The same email can be delivered more than once, so deduplicate on its Message-ID. The sandbox inbox is the exception: it keeps test emails for 60 days, without attachments.",
   },
   {
     question: "Can I use a subdomain so my normal inbox keeps working?",
@@ -269,17 +269,23 @@ export const inboundFaqs: {
   {
     question: "Which plans include inbound email?",
     answer:
-      "Inbound is on paid plans: Pro includes 1 inbound domain, Business 10 and Enterprise unlimited. Each one forwards every address on that domain to its own URL.",
+      "Inbound is on paid plans, not Free: Pro ($15 a month) includes 1 inbound domain, Business 10 and Enterprise unlimited. The pricing page calls them inbound routes. The sandbox inbox is free on every plan.",
     links: [{ label: "Compare plans", href: "/pricing/" }],
   },
   {
-    question: "Can I send and receive on the same account?",
+    question: "Which email API supports both sending and parsing in one integration?",
     answer:
-      "Yes. The account that sends by API or SMTP also receives on inbound domains, so a support flow that takes in a question and sends the answer runs in one place, on one bill.",
+      "Lettr does. The account that sends by API or SMTP also receives and parses email on inbound domains, with the same domains and logs, so a support flow that takes in a question and sends the answer runs in one place.",
     links: [
       { label: "Email API", href: "/email-api/" },
       { label: "SMTP relay", href: "/smtp-relay/" },
     ],
+  },
+  {
+    question: "Can I route different addresses to different endpoints?",
+    answer:
+      "Not in Lettr. There are no routing rules: every address on an inbound domain is posted to that domain's one forwarding URL, and your handler decides what to do, for example by reading rcpt_to or a reply+42@ address. Use a second inbound domain if you need a second URL.",
+    links: [{ label: "Routing in the docs", href: "https://docs.lettr.com/learn/inbound/routing" }],
   },
   {
     question: "Can I manage inbound domains through the API?",
