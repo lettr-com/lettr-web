@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+/*
+ * Art for the homepage (redesign, Dec 2026).
+ *
+ * Same dither code and sprites as the blog art. Each scene is written to
+ * static/home/art/<id>.png at one pixel per cell with a clear ground, so the
+ * page paints the ground and shows the art with image-rendering: pixelated.
+ * "frame" scenes are one object centred with space around it; "scale" scenes
+ * are one object cropped by the block's edges. The Zaptime mark is dithered
+ * from its SVG (tools/blog-images/sources/zaptime-mark.svg).
+ *
+ *   vp run home:art
+ */
+
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+import { palettes } from "../../src/lib/blog/art.ts";
+import { dither, lightField } from "./dither.mjs";
+
+const here = fileURLToPath(new URL(".", import.meta.url));
+const OUT = join(here, "../../static/home/art");
+
+const zaptimeMark = join(here, "sources/zaptime-mark.svg");
+
+const scenes = {
+  record: {
+    object: "inbox-tray",
+    rotate: -6,
+    palette: "plum",
+    layout: { cols: 96, rows: 96, x: 0.5, y: 0.5, scale: 0.62 },
+  },
+  "accordion-editor": {
+    object: "cursor",
+    rotate: -8,
+    palette: "plum",
+    layout: { cols: 108, rows: 90, x: 0.58, y: 0.58, scale: 1.3 },
+  },
+  "card-stamp": {
+    object: "stamp",
+    rotate: -8,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-eu": {
+    object: "eu-stars",
+    rotate: 0,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-badge": {
+    object: "name-badge",
+    rotate: 6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  closing: {
+    object: "envelope-sealed",
+    rotate: 10,
+    palette: "plum",
+    layout: { cols: 120, rows: 96, x: 0.66, y: 0.66, scale: 1.25 },
+  },
+  "zaptime-dither": {
+    file: zaptimeMark,
+    rotate: 0,
+    palette: "plum",
+    layout: { cols: 32, rows: 32, x: 0.5, y: 0.5, scale: 1 },
+  },
+};
+
+mkdirSync(OUT, { recursive: true });
+for (const [id, { object, file, rotate, palette: name, layout }] of Object.entries(scenes)) {
+  const palette = palettes[name];
+  const pixels = dither(
+    await lightField({ object, file, rotate }, palette, layout),
+    palette,
+    layout.cols,
+    layout.rows,
+    {
+      transparent: true,
+    },
+  );
+  await sharp(pixels, { raw: { width: layout.cols, height: layout.rows, channels: 4 } })
+    .png({ palette: true, colors: 8, compressionLevel: 9 })
+    .toFile(join(OUT, `${id}.png`));
+  console.log(id);
+}
