@@ -87,3 +87,35 @@ $lettr->emails()->send(
   }'`,
   },
 ];
+
+/** The homepage closing's first send (a receipt), in the same switcher as the dev card's sample. */
+export const closingCodeTabs: SwitcherTab[] = [
+  {
+    id: "laravel",
+    label: "Laravel",
+    lang: "php",
+    code: `use IlluminateSupportFacadesMail;
+
+Mail::lettr()
+    ->to('ana@example.com')
+    ->sendTemplate('receipt', substitutionData: [
+        'plan' => 'Pro',
+        'amount' => '$49',
+    ]);`,
+  },
+  {
+    id: "node",
+    label: "Node.js",
+    lang: "typescript",
+    code: `import { Lettr } from "lettr";
+
+const client = new Lettr(process.env.LETTR_API_KEY!);
+
+await client.emails.send({
+  from: "billing@yourapp.com",
+  to: ["ana@example.com"],
+  template_slug: "receipt",
+  substitution_data: { plan: "Pro", amount: "$49" },
+});`,
+  },
+];

@@ -17,9 +17,24 @@
 	import CodeIcon from 'phosphor-svelte/lib/CodeIcon';
 	import RepeatIcon from 'phosphor-svelte/lib/RepeatIcon';
 
+	interface Props {
+		/**
+		 * The homepage's simpler editor: no Preview or Create mutation buttons and no {{store_name}}
+		 * header block, so it sits at about the code sample's height; the email is a white sheet
+		 * that runs off the canvas's bottom edge.
+		 */
+		simple?: boolean;
+	}
+
+	let { simple = false }: Props = $props();
+
 	const HEADING = 'Your trial is live!';
 	const BODY_PREFIX = 'Hi ';
-	const BODY_SUFFIX = ', thanks for signing up. You have 14 days to explore everything.';
+	// The simpler editor is cropped by its card's right edge, so its line breaks before "signing".
+	// svelte-ignore state_referenced_locally
+	const BODY_SUFFIX = simple
+		? ', thanks for\nsigning up. You have 14 days\nto explore everything.'
+		: ', thanks for signing up. You have 14 days to explore everything.';
 
 	let headingText = $state(HEADING);
 	let bodyPrefix = $state(BODY_PREFIX);
@@ -74,6 +89,7 @@
 				blocksRevealed = true;
 				await wait(600);
 
+
 				await typeChars((v) => (headingText = v), HEADING, 45);
 				await wait(350);
 
@@ -104,7 +120,7 @@
 	});
 </script>
 
-<div data-markdown="skip" class="w-full overflow-hidden border border-border/40 bg-white shadow-[0_0_60px_-15px_rgba(236,16,75,0.12)]">
+<div data-markdown="skip" class="w-full overflow-hidden border border-border/40 bg-white {simple ? '' : 'shadow-[0_0_60px_-15px_rgba(236,16,75,0.12)]'}">
 	<!-- Top bar -->
 	<div class="flex items-center justify-between border-b border-border/30 bg-white px-3 py-2">
 		<div class="flex min-w-0 items-center gap-2">
@@ -118,14 +134,16 @@
 				<span class="h-4 w-px bg-border/40"></span>
 				<span class="flex h-6 w-6 items-center justify-center text-muted"><ArrowClockwiseIcon aria-hidden="true" size={11} /></span>
 			</div>
-			<div class="hidden items-center gap-1 border border-border/30 bg-gray-50 px-2 py-1 text-[10px] font-medium text-surface sm:flex">
-				<EyeIcon aria-hidden="true" size={11} />
-				<span>Preview</span>
-			</div>
-			<div class="hidden items-center gap-1 border border-border/30 bg-gray-50 px-2 py-1 text-[10px] font-medium text-surface md:flex">
-				<span>Create mutation</span>
-				<CaretDownIcon aria-hidden="true" size={10} />
-			</div>
+			{#if !simple}
+				<div class="hidden items-center gap-1 border border-border/30 bg-gray-50 px-2 py-1 text-[10px] font-medium text-surface sm:flex">
+					<EyeIcon aria-hidden="true" size={11} />
+					<span>Preview</span>
+				</div>
+				<div class="hidden items-center gap-1 border border-border/30 bg-gray-50 px-2 py-1 text-[10px] font-medium text-surface md:flex">
+					<span>Create mutation</span>
+					<CaretDownIcon aria-hidden="true" size={10} />
+				</div>
+			{/if}
 			<div class="flex items-center gap-0.5 border border-border/30 bg-gray-50">
 				<span class="flex h-6 w-6 items-center justify-center text-muted"><DeviceMobileIcon aria-hidden="true" size={11} /></span>
 				<span class="flex h-6 w-6 items-center justify-center border border-primary/60 bg-primary/5 text-primary"><MonitorIcon aria-hidden="true" size={11} /></span>
@@ -172,21 +190,25 @@
 		</div>
 
 		<!-- Canvas -->
-		<div class="relative flex-1 overflow-hidden bg-gray-50 p-4 sm:p-8">
-			<div class="mx-auto max-w-[420px]">
-				<!-- Store name header block (selected-variable look) -->
-				<div class="border border-dashed border-primary/40 px-3 py-3">
-					<p class="font-code text-caption font-semibold text-surface">{'{{store_name}}'}</p>
-					<p class="mt-0.5 text-[10px] text-muted/80">One quick step, then you're all set.</p>
-				</div>
+		<div class="relative flex-1 overflow-hidden bg-gray-50 {simple ? 'flex flex-col px-4 pt-4 sm:px-5 sm:pt-5' : 'p-4 sm:p-8'}">
+			<!-- In the simpler editor the email sits on its own white sheet, like a real email. The sheet
+			     runs off the canvas's bottom edge, open at the bottom, so the email reads as continuing. -->
+			<div class="mx-auto max-w-[420px] {simple ? 'w-full flex-1 border border-b-0 border-border/40 bg-white p-5 pb-10' : ''}">
+				{#if !simple}
+					<!-- Store name header block (selected-variable look) -->
+					<div class="border border-dashed border-primary/40 px-3 py-3">
+						<p class="font-code text-caption font-semibold text-surface">{'{{store_name}}'}</p>
+						<p class="mt-0.5 text-[10px] text-muted/80">One quick step, then you're all set.</p>
+					</div>
+				{/if}
 
 				<!-- Heading -->
-				<p class="m-0 mt-6 font-heading text-[20px] font-semibold text-surface leading-tight min-h-[24px]">
+				<p class="m-0 font-heading text-[20px] font-semibold text-surface leading-tight min-h-[24px] {simple ? '' : 'mt-6'}">
 					{headingText}{#if cursorTarget === 'heading'}<span class="typing-cursor"></span>{/if}
 				</p>
 
 				<!-- Body -->
-				<p class="mt-3 text-xs leading-relaxed text-muted min-h-[44px]">
+				<p class="mt-3 text-xs leading-relaxed text-muted min-h-[44px] {simple ? 'whitespace-pre-line' : ''}">
 					{bodyPrefix}{#if showVariable}<span class="inline-flex items-center border border-dashed border-primary/50 bg-primary/[0.04] px-1 font-code text-[11px] text-[#c70d3f] variable-pop">{'{{first_name}}'}</span>{/if}{bodySuffix}{#if cursorTarget === 'body'}<span class="typing-cursor"></span>{/if}
 				</p>
 

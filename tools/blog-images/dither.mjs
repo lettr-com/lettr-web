@@ -30,11 +30,13 @@ const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export async function lightField(art, palette, { cols, rows, x, y, scale }) {
   const size = Math.round(rows * SS * scale);
   const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
-  const file = SPRITE_DIRS.map((dir) => join(dir, `${art.object}.png`)).find((path) =>
-    existsSync(path),
-  );
+  // `art.file` dithers any image (a logo, an SVG) in place of a named sprite.
+  const file =
+    art.file ??
+    SPRITE_DIRS.map((dir) => join(dir, `${art.object}.png`)).find((path) => existsSync(path));
   if (!file) throw new Error(`No sprite for ${art.object}`);
-  const sprite = await sharp(file)
+  // SVGs are rasterised large first, so the resize below samples a sharp source.
+  const sprite = await sharp(file, file.endsWith(".svg") ? { density: 1200 } : {})
     .ensureAlpha()
     .resize(size, size, { fit: "contain", background: transparent })
     .rotate(art.rotate, { background: transparent })

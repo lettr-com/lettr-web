@@ -7,6 +7,11 @@
 	import type { SwitcherTab } from '$lib/home/codeSamples';
 	import type { HighlightedTab } from '$lib/utils/shiki';
 
+	/*
+	 * Developers and teams, side by side (redesign, Dec 2026): left-aligned head, the heading's
+	 * intro 16px below it in the muted light tone, two 592px cards on the 8px gutter with the code
+	 * and the simpler editor centred between each card's title and line, and the accordions below.
+	 */
 	interface Props {
 		codeTabs: (SwitcherTab & HighlightedTab)[];
 	}
@@ -16,21 +21,26 @@
 	const devItems: AccordionItem[] = [
 		{
 			id: 'rest-smtp',
-			title: 'Clean REST API + SMTP',
-			description: "Send with one API call, or point your existing app at our SMTP. Either way, you're live in minutes."
+			title: 'REST API and SMTP',
+			description: 'Send with one API call, or point your existing SMTP settings at Lettr.'
 		},
 		{
 			id: 'sdks',
-			title: 'SDKs for every language',
-			description: "Skip the hand-rolled HTTP calls. Drop in the SDK for your language and send in a few lines."
+			title: 'SDKs for your stack',
+			description: 'Node.js, PHP and Laravel, Python, Go, Rust and Java. Laravel gets typed templates.'
 		},
 		{
 			id: 'webhooks',
 			title: 'Webhooks for every event',
-			description: 'Know the moment an email is delivered, opened or clicked, and react in your app. Every call is signed, so you can trust it.'
+			description: 'Accepted, delivered, bounced or complained, sent to your app as it happens. Every call is signed.'
 		}
 	];
 	const teamItems: AccordionItem[] = [
+		{
+			id: 'editor',
+			title: 'Drag-and-drop editor',
+			description: 'Build every template from blocks: text, images, buttons and placeholders. No HTML, no developer.'
+		},
 		{
 			id: 'synced',
 			title: 'Synced sections',
@@ -40,43 +50,31 @@
 			id: 'multilingual',
 			title: 'Multilingual templates',
 			description: 'One template, every language. Fix a typo once, not in five copies.'
-		},
-		{
-			id: 'placeholders',
-			title: 'Dynamic placeholders',
-			description: 'Names, plans, dates: drop them in and each email fills itself in.'
 		}
 	];
 </script>
 
-<section id="features" aria-labelledby="dev-teams-heading" class="pt-14 pb-14 md:pt-24 md:pb-16">
-	<div class="mx-auto mb-10 flex max-w-[860px] flex-col items-center gap-4 text-center md:mb-14">
-		<h2
-			id="dev-teams-heading"
-			class="type-h2 text-balance text-surface"
-		>
-			Make <em class="type-accent text-primary">all</em>
-			your emails<br class="hidden md:block" />
-			<TooltipWord tip="Everyone on your team can edit, send, and track all emails.">accessible</TooltipWord> to
-			<em class="block type-accent text-primary md:inline">everyone</em>
+<section id="features" aria-labelledby="dev-teams-heading" class="section-y min-[1200px]:pt-0">
+	<div class="dev-head mb-10 flex flex-col items-start gap-4">
+		<h2 id="dev-teams-heading" class="type-h2 m-0 text-surface">
+			Make all your emails<br class="hidden md:block" />
+			<TooltipWord tip="Everyone on your team can edit, send, and track all emails.">accessible</TooltipWord> to everyone.
 		</h2>
-		<p class="max-w-[364px] text-[1.0625rem] leading-[1.5] text-surface md:text-body">
+		<p class="type-lead m-0 max-w-[364px] text-muted-light">
 			Your devs connect sending once. After that, your team owns the emails.
 		</p>
 	</div>
 
-	<div class="mx-auto grid max-w-wide items-start gap-6 lg:grid-cols-2 lg:gap-4">
+	<div class="grid items-start gap-2 lg:grid-cols-2">
 		<!-- Developers -->
-		<div class="flex min-w-0 flex-col gap-6 md:gap-4">
-			<div class="relative flex flex-col gap-6 overflow-hidden bg-surface p-6 lg:block lg:h-[560px]">
-				<h3 class="relative font-heading text-[1.75rem] leading-[1.2] tracking-[-0.05em] text-white md:text-[2rem]">
-					Dev integrate.
-				</h3>
-				<!-- Centred in the card; the switcher holds its tallest sample's height, so switching never moves it. -->
-				<div class="w-full lg:absolute lg:top-1/2 lg:right-0 lg:left-[72px] lg:w-auto lg:-translate-y-1/2">
+		<div class="flex min-w-0 flex-col gap-2">
+			<div class="relative flex flex-col gap-6 overflow-hidden bg-surface p-6 md:p-8 lg:block lg:h-[592px]">
+				<h3 class="type-h3 relative m-0 text-white">Devs integrate.</h3>
+				<!-- Centred between the title and the line; the switcher holds its tallest sample's height. -->
+				<div class="w-full lg:absolute lg:top-[calc(50%-0.75rem)] lg:right-0 lg:left-[72px] lg:w-auto lg:-translate-y-1/2">
 					<CodeSwitcher tabs={codeTabs} label="Send an email" />
 				</div>
-				<p class="m-0 text-[1.25rem] leading-[1.3] text-white sm:text-[1.375rem] lg:absolute lg:bottom-6 lg:left-6 lg:text-2xl lg:leading-[1.4]">
+				<p class="type-lead m-0 text-white lg:absolute lg:bottom-8 lg:left-8">
 					Hook it up once,<br />
 					then get back to your product.
 				</p>
@@ -85,25 +83,31 @@
 		</div>
 
 		<!-- Teams -->
-		<div class="flex min-w-0 flex-col gap-6 md:gap-4">
-			<div class="relative flex flex-col gap-6 overflow-hidden bg-primary p-6 lg:block lg:h-[560px]">
-				<h3 class="relative font-serif text-4xl leading-[1.2] tracking-[-0.04em] text-white md:text-[2.5rem]">
-					Teams create.
-				</h3>
-				<div class="w-full max-w-[560px] lg:absolute lg:top-[calc(50%-14px)] lg:left-[91px] lg:w-[529px] lg:max-w-none lg:-translate-y-1/2">
+		<div class="flex min-w-0 flex-col gap-2">
+			<div class="relative flex flex-col gap-6 overflow-hidden bg-primary p-6 md:p-8 lg:block lg:h-[592px]">
+				<h3 class="type-h3 relative m-0 text-white">Teams create.</h3>
+				<div class="w-full max-w-[560px] select-none lg:absolute lg:top-[calc(50%-0.75rem)] lg:left-[91px] lg:w-[529px] lg:max-w-none lg:-translate-y-1/2">
 					<div role="img" aria-label="Preview of the Lettr visual email editor">
-						<EditorPreview />
+						<EditorPreview simple />
 					</div>
 				</div>
-				<p class="m-0 max-w-[320px] text-[1.375rem] leading-[1.3] text-white lg:absolute lg:bottom-6 lg:left-6 lg:w-[429px] lg:max-w-none lg:text-2xl lg:leading-[1.4]">
-					Change copy, swap images, hit send. No developer needed.
+				<p class="type-lead m-0 text-white lg:absolute lg:bottom-8 lg:left-8">
+					One drag-and-drop editor for every email.<br />
+					No developer needed.
 				</p>
 			</div>
 			<FeatureAccordion items={teamItems} name="teams" />
 		</div>
 	</div>
 
-	<div class="mt-10 flex justify-center md:mt-14">
+	<div class="mt-10 flex justify-start">
 		<GetStartedButton placement="home_dev_teams" />
 	</div>
 </section>
+
+<style>
+	/* The tooltip word keeps its dotted underline so the tooltip stays discoverable, in a neutral tone. */
+	.dev-head :global([class*='decoration-dotted']) {
+		text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+	}
+</style>
