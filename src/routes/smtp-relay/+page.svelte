@@ -24,7 +24,7 @@
 	let { data }: PageProps = $props();
 
 	const metaDescription =
-		'Point any app at smtp.lettr.com and keep your code as it is. Ports 587 and 465, API key auth, the same logs and webhooks as the API. 3,000 emails a month free.';
+		'Point your app at smtp.lettr.com: port 465 or 587 with TLS, your API key as the password. Same logs, webhooks and suppression as the API. Start free, no card.';
 
 	const docsHref = 'https://docs.lettr.com/quickstart/smtp/introduction';
 	let registerHref = $state(registerUrl);
@@ -40,8 +40,8 @@
 	}
 
 	const features = [
-		{ art: 'card-plug', title: 'Drop-in setup', body: 'Swap four settings in your app. No new SDK, no code to rewrite.' },
-		{ art: 'card-padlock', title: 'Encrypted on every port', body: 'TLS on 465 and 2465, STARTTLS on 587, 2587 and 25. Your API key is the password.' },
+		{ art: 'card-plug', title: 'Drop-in setup', body: 'Change the host, port and credentials in your app. No code to rewrite.' },
+		{ art: 'card-padlock', title: 'Encrypted on every port', body: 'TLS on 465 and 2465, STARTTLS on 587 and 2587. Your API key is the password.' },
 		{ art: 'card-inbox', title: 'Every message logged', body: 'Each SMTP send gets a timeline in the logs, kept 7 to 90 days by plan.' },
 		{ art: 'card-bell', title: 'Webhooks', body: 'Deliveries, bounces and complaints posted to your endpoint, like API sends.' },
 		{ art: 'card-shield', title: 'Deliverability built in', body: 'SPF, DKIM and DMARC set up with guided DNS, with bounces suppressed for you.', href: '/platform/deliverability/' },
@@ -81,7 +81,7 @@
 	</ul>
 {/snippet}
 
-<Seo title="SMTP Relay Service for Apps and Frameworks | Lettr" description={metaDescription} ogDescription={metaDescription} />
+<Seo title="SMTP Relay Service: Drop-in SMTP for Your App | Lettr" description={metaDescription} ogDescription={metaDescription} />
 
 <svelte:head>
 	{@html jsonLdScript(
@@ -123,15 +123,14 @@
 </section>
 
 <!-- The settings and the facts side by side, on 8px gutters like the email API page. -->
-<div class="grid gap-2 md:grid-cols-12">
+<div class="grid grid-cols-1 gap-2 md:grid-cols-12">
 	<section aria-labelledby="settings-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
-		<h2 id="settings-heading" class="type-h3 m-0 text-white">Four settings.</h2>
+		<h2 id="settings-heading" class="type-h3 m-0 text-white">Point your app at Lettr.</h2>
 		<div class="flex min-w-0 flex-1 items-center">
 			<div class="w-full min-w-0">
 				<CodeSwitcher tabs={data.smtpTabs} label="SMTP settings" />
 			</div>
 		</div>
-		<span class="type-h3 invisible hidden md:block" aria-hidden="true" data-markdown="skip">Four settings.</span>
 	</section>
 	<section aria-labelledby="facts-heading" class="flex flex-col gap-6 bg-white p-6 md:col-span-5 md:p-8">
 		<h2 id="facts-heading" class="type-h3 m-0 text-surface">At a glance.</h2>
@@ -152,9 +151,10 @@
 
 <section aria-labelledby="what-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-4">
-		<h2 id="what-heading" class="type-h2 m-0 text-surface">What is an SMTP relay?</h2>
+		<h2 id="what-heading" class="type-h2 m-0 text-surface">How does Lettr's SMTP relay work?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
-			A mail server that takes email from your app over SMTP and delivers it for you, so you don't run your own.
+			An SMTP relay takes email from your app and delivers it, so you don't run a mail server of your own.
+			Here is what happens to each message.
 		</p>
 	</div>
 	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
@@ -199,7 +199,7 @@
 <section aria-labelledby="apps-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-4">
 		<h2 id="apps-heading" class="type-h2 m-0 text-surface">Which apps can use it?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">Anything that sends email over SMTP. These have their own guides.</p>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Anything that sends email over SMTP, for your app rather than your inbox.</p>
 	</div>
 	{@render factGrid(smtpApps, 3)}
 </section>

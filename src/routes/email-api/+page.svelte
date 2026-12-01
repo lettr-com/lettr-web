@@ -123,17 +123,15 @@
 </section>
 
 <!-- The request and the facts side by side, on 8px gutters like the homepage cards. -->
-<div class="grid gap-2 md:grid-cols-12">
+<div class="grid grid-cols-1 gap-2 md:grid-cols-12">
 	<section aria-labelledby="request-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
 		<h2 id="request-heading" class="type-h3 m-0 text-white">One request.</h2>
-		<!-- Centred in the card, like the homepage dev card: the spacer under it matches the
-		     heading, so the code sits on the card's middle, not the middle of what's left. -->
+		<!-- Centred in the space under the heading, so it reads as the middle of the card. -->
 		<div class="flex min-w-0 flex-1 items-center">
 			<div class="w-full min-w-0">
 				<CodeSwitcher tabs={data.sendTabs} label="Send an email" />
 			</div>
 		</div>
-		<span class="type-h3 invisible hidden md:block" aria-hidden="true" data-markdown="skip">One request.</span>
 	</section>
 	<section aria-labelledby="facts-heading" class="flex flex-col gap-6 bg-white p-6 md:col-span-5 md:p-8">
 		<h2 id="facts-heading" class="type-h3 m-0 text-surface">At a glance.</h2>
