@@ -13,7 +13,7 @@
 // alone. Idempotent, so it can re-run as content appears.
 
 const skip = 'pre, code, script, style, textarea, [contenteditable], [data-markdown="skip"]';
-const blocks = "p, li, dd, dt, h1, h2, h3, h4, h5, h6, summary, figcaption, blockquote";
+const blocks = "p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, summary, figcaption, blockquote";
 /** The element a run of text belongs to; joins never cross from one of these into the next. */
 const container = `${blocks}, button, a, div, section, ul, ol, td, th, label`;
 const nbsp = " ";
