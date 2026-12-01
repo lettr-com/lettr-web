@@ -94,7 +94,7 @@ export const apiFacts: { term: string; value: string; code?: boolean }[] = [
   { term: "Endpoint", value: "POST https://app.lettr.com/api/emails", code: true },
   { term: "Auth", value: "Bearer API key" },
   { term: "SDKs", value: "Node.js, PHP, Laravel, Python, Go, Rust, Java" },
-  { term: "SMTP", value: "smtp.lettr.com, port 587, STARTTLS" },
+  { term: "SMTP", value: "smtp.lettr.com, port 465 or 587 (STARTTLS)" },
   { term: "Per request", value: "Up to 50 recipients" },
   { term: "Webhooks", value: "22 event types, retried for about 35 hours" },
   { term: "Logs", value: "Kept 7 to 90 days, by plan" },
@@ -156,9 +156,60 @@ export const useCases = [
   "Account and system updates",
 ];
 
+const docs = "https://docs.lettr.com";
+
+/** "Does Lettr support idempotency keys?": the exact phrase growth found Lettr ranking for. */
+export const idempotencyFacts = [
+  {
+    title: "24 hours",
+    body: "A retry with the same key, payload and API key inside 24 hours returns the original result.",
+  },
+  {
+    title: "Replays are free",
+    body: "A replayed request sends nothing and doesn't count toward your quota.",
+  },
+  {
+    title: "Conflicts are caught",
+    body: "The same key with a different payload returns 409 instead of a second email.",
+  },
+  {
+    title: "Sends and campaigns",
+    body: "Works on POST /emails and POST /campaigns. Scheduled sends ignore it.",
+  },
+];
+
+/** "How does Lettr protect deliverability?" Checked against docs.lettr.com, 1 Dec 2026. */
+export const deliverabilityItems = [
+  {
+    title: "SPF, DKIM, DMARC and BIMI",
+    body: "Authentication set up with guided DNS records, and your logo in Gmail and Yahoo with BIMI.",
+  },
+  {
+    title: "One-click DNS",
+    body: "Domain Connect adds every record through Cloudflare, with no copying and pasting.",
+  },
+  {
+    title: "Your own domains",
+    body: "Custom return-path and tracking domains, so SPF and links align with your brand.",
+  },
+  {
+    title: "Bounce tracking",
+    body: "Bounces, delays and complaints arrive as webhooks. Soft bounces retry with backoff.",
+  },
+  {
+    title: "Automatic suppression",
+    body: "Hard bounces, complaints and unsubscribes are suppressed before they hurt your reputation.",
+  },
+  {
+    title: "Alerts and status",
+    body: "Alerts for DNS problems and API failures, and a public status page.",
+  },
+];
+
 /**
- * The questions people and AI agents ask about an email API, answered first and in full,
- * so each answer stands on its own when quoted. Also the page's FAQPage JSON-LD.
+ * The questions people and AI agents ask about an email API, ranked by the growth session's
+ * evidence (AI benchmark, GSC and Bing queries, 1 Dec 2026), answered first and in full so
+ * each answer stands on its own when quoted. Also the page's FAQPage JSON-LD.
  */
 export const emailApiFaqs: {
   question: string;
@@ -166,57 +217,81 @@ export const emailApiFaqs: {
   links?: { label: string; href: string }[];
 }[] = [
   {
-    question: "What is the Lettr email API?",
+    question: "How do I send my first email with the Lettr API?",
     answer:
-      "A transactional email API for SaaS products. Your app sends password resets, receipts, invites and alerts with one POST request to https://app.lettr.com/api/emails, an official SDK, or SMTP. Every send and delivery event is logged, and your team edits the templates in a drag-and-drop editor.",
+      "Create an API key and send a POST request to https://app.lettr.com/api/emails with a Bearer token and a JSON body with from, to, subject and html or text, or make the same call from an SDK. The response returns a request_id. With a sandbox key you can do this before you set up any DNS.",
+    links: [{ label: "Sending quickstart", href: `${docs}/learn/sending/introduction` }],
   },
   {
-    question: "How do I send an email with the Lettr API?",
+    question: "Can I test the API before setting up DNS?",
     answer:
-      "Create an API key, then send a POST request to https://app.lettr.com/api/emails with a Bearer token and a JSON body with from, to, subject and html or text. The response returns a request_id. A sandbox key lets you try it before you verify a domain.",
+      "Yes. A sandbox API key sends every email to your own inbox from a pre-verified sandbox domain, so you can make real requests without verifying a domain. Sandbox sends are free and don't count toward your quota.",
+    links: [{ label: "Sandbox keys", href: `${docs}/learn/api-keys/sandbox` }],
   },
   {
-    question: "Can I test the API without verifying a domain?",
+    question: "Does Lettr support idempotency keys?",
     answer:
-      "Yes. A sandbox API key sends every email to your own inbox from a pre-verified sandbox domain, so you can make real requests before any DNS setup. Sandbox sends are free and don't count toward your quota.",
-    links: [
-      { label: "Sandbox keys in the docs", href: "https://docs.lettr.com/learn/api-keys/sandbox" },
-    ],
+      "Yes. Send an Idempotency-Key header with POST /emails. Retrying with the same key, payload and API key within 24 hours returns the original result instead of sending a second email, and replays don't count toward your quota. Scheduled sends ignore the header.",
+    links: [{ label: "Idempotency in the docs", href: `${docs}/learn/sending/idempotency` }],
   },
   {
-    question: "Is there a free tier?",
+    question: "Is there a free tier, and what does it cost after that?",
     answer:
-      "Yes. 3,000 emails a month (up to 100 a day) are free, with no credit card. Paid plans start at $15 a month for 50,000 emails, and marketing contacts are billed separately on the same invoice.",
+      "Free covers 3,000 emails a month (up to 100 a day) on one sending domain, with no credit card. Pro is $15 a month for 50,000 emails or $30 for 100,000, and extra emails cost $0.80 per 1,000.",
     links: [
       { label: "Compare plans", href: "/pricing/" },
       { label: "Free email API", href: "/free-email-api/" },
     ],
   },
   {
-    question: "Which languages have an official SDK?",
+    question: "Can I send with both SMTP and the API?",
     answer:
-      "Node.js and TypeScript, PHP, Laravel, Python, Go, Rust and Java. The docs also have guides for Next.js, Nuxt, Flask, FastAPI, Django, AWS Lambda, Vercel and Cloudflare Workers. There is no Ruby or .NET SDK yet; those apps can call the REST API or use SMTP.",
+      "Yes, on the same account. Use the REST API or an SDK from code, or point any app at smtp.lettr.com on port 465, or 587 with STARTTLS, with lettr as the username and your API key as the password. Templates, webhooks and logs work the same either way.",
+    links: [{ label: "SMTP relay", href: "/smtp-relay/" }],
   },
   {
-    question: "Can I send through SMTP instead of the API?",
+    question: "Which languages have an official SDK?",
     answer:
-      "Yes. Point your app at smtp.lettr.com on port 587 with STARTTLS, use lettr as the username and your API key as the password. SMTP sends get the same logs, webhooks and suppressions as API sends.",
-    links: [{ label: "SMTP relay", href: "/smtp-relay/" }],
+      "Node.js and TypeScript, PHP with a Laravel package, Python, Go, Rust and Java. The docs also have guides for Next.js, Nuxt, Django, Flask, FastAPI, AWS Lambda, Vercel Functions and Cloudflare Workers. For anything else, including Ruby and .NET, use the plain REST API or SMTP.",
+    links: [{ label: "SDKs in the docs", href: `${docs}/resources/sdks` }],
   },
   {
     question: "What are the API rate limits?",
     answer:
-      "3 requests a second per team, shared across your live API keys, and up to 50 recipients per request. Going over returns 429 with a Retry-After header. Sandbox keys have their own, separate limits.",
+      "3 requests a second per team, shared across your live API keys, with up to 50 recipients per request. Going over returns 429 with a Retry-After header, and every response carries X-RateLimit headers. Sandbox keys have their own limits (20 a second, 120 a minute, 2,000 a day). Enterprise limits are custom.",
+    links: [{ label: "Rate limits in the docs", href: `${docs}/api-reference/rate-limit` }],
   },
   {
-    question: "How do I avoid sending the same email twice?",
+    question: "How do I know an email was delivered or bounced?",
     answer:
-      "Send an Idempotency-Key header with the request. Retrying with the same key, payload and API key within 24 hours returns the original result instead of sending a second email, and replays don't count toward your quota.",
+      "Lettr posts 22 webhook event types, including delivery, bounce, delay and spam complaint, to your endpoint with no auth, Basic Auth or OAuth 2.0. Failed webhook deliveries are retried 7 times over about 35 hours, and soft bounces are retried automatically. Each message also has a timeline in the logs.",
+    links: [
+      { label: "Webhook events", href: `${docs}/learn/webhooks/event-types` },
+      { label: "Webhook retries", href: `${docs}/learn/webhooks/retries` },
+    ],
   },
   {
-    question: "Which webhook events does Lettr send?",
+    question: "How does Lettr protect deliverability?",
     answer:
-      "22 event types in five groups: message (delivery, bounce, delay, spam complaint and more), engagement (opens and clicks), generation failures, unsubscribes, and inbound relay. Endpoints can use Basic Auth or OAuth 2.0, and failed deliveries are retried 7 times over about 35 hours.",
+      "SPF, DKIM, DMARC and BIMI with guided DNS, one-click setup through Cloudflare's Domain Connect, custom return-path and tracking domains, automatic suppression of bounces, complaints and unsubscribes, and alerts for DNS problems and API failures. Live status is on status.lettr.com.",
+    links: [
+      { label: "Deliverability", href: "/platform/deliverability/" },
+      { label: "Status page", href: "https://status.lettr.com" },
+    ],
+  },
+  {
+    question: "Can non-developers change an email without a code deploy?",
+    answer:
+      "Yes. Templates are built in a drag-and-drop editor and your code sends them by template ID with merge tags, so the team changes copy and layout without a deploy. New template versions can be scheduled to go live later.",
+    links: [{ label: "Templates", href: "/platform/templates/" }],
+  },
+  {
+    question: "Can I schedule or batch sends?",
+    answer:
+      "Yes. You can schedule a send, list scheduled sends and cancel them through the API. One request takes up to 50 recipients, and AMP content is supported.",
+    links: [
+      { label: "Scheduling in the docs", href: `${docs}/api-reference/emails/schedule-email` },
+    ],
   },
   {
     question: "Where is my data stored?",
@@ -228,8 +303,7 @@ export const emailApiFaqs: {
       "All of them send transactional email by API. Lettr adds a drag-and-drop editor your non-technical teammates can use for the same templates, and marketing campaigns in the same account on one invoice. The comparison pages go through each one.",
     links: [
       { label: "Lettr vs Resend", href: "/compare/resend/" },
-      { label: "Lettr vs Postmark", href: "/compare/postmark/" },
-      { label: "Lettr vs SendGrid", href: "/compare/sendgrid/" },
+      { label: "All comparisons", href: "/compare/" },
     ],
   },
 ];

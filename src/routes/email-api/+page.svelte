@@ -7,7 +7,7 @@
 	import PointCards from '$lib/components/home/PointCards.svelte';
 	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
-	import { apiFacts, emailApiFaqs, useCases, webhookEvents } from '$lib/data/emailApi';
+	import { apiFacts, deliverabilityItems, emailApiFaqs, idempotencyFacts, useCases, webhookEvents } from '$lib/data/emailApi';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
@@ -17,14 +17,17 @@
 	/*
 	 * /email-api/ on the redesign system (Dec 2026). Built to own "email API" and "transactional
 	 * email API" (docs/design/redesign/strategy/07a, intent map) and to answer what people and AI
-	 * agents ask first: the lead says what it is, how you send and what it costs; the at-a-glance
-	 * card lists the facts an agent quotes; section heads are the questions; the FAQ answers stand
-	 * on their own and feed the FAQPage JSON-LD. Facts and sources: $lib/data/emailApi.
+	 * agents ask first, with the growth session's ranked questions and search phrasings (1 Dec): the
+	 * lead says what it is, how you send and what it costs; the at-a-glance table lists the facts an
+	 * agent quotes; section heads are the questions, word for word where Lettr already shows up in
+	 * search ("idempotency keys", bounce tracking, deliverability); the FAQ answers stand on their own,
+	 * link to the docs that back them, and feed the FAQPage JSON-LD. Facts: $lib/data/emailApi.
+	 * Signup clicks keep the placement transactional_hero, which growth reports on.
 	 */
 	let { data }: PageProps = $props();
 
 	const metaDescription =
-		"Send password resets, receipts and alerts from your app with Lettr's transactional email API: REST, SDKs and SMTP, webhooks and logs. 3,000 emails a month free.";
+		'Send resets, receipts and alerts with one API call or SMTP. SDKs for Node, Python, PHP, Go, Rust and Java. Idempotency keys, webhooks and logs. Start free, no card.';
 
 	const docsHref = 'https://docs.lettr.com/introduction';
 	let registerHref = $state(registerUrl);
@@ -45,7 +48,7 @@
 		{ art: 'card-clock', title: 'No double sends', body: 'Retry with the same Idempotency-Key within 24 hours and get the first result back.' },
 		{ art: 'card-bell', title: 'Webhooks', body: '22 event types, from delivery to bounce, posted to your endpoint as they happen.' },
 		{ art: 'card-inbox', title: 'Searchable logs', body: 'Every send and event on one timeline, kept 7 to 90 days by plan.' },
-		{ art: 'card-shield', title: 'Deliverability built in', body: 'Guided SPF, DKIM and DMARC setup, with bounces and complaints suppressed for you.', href: '/platform/deliverability/' }
+		{ art: 'card-cursor', title: 'Templates your team edits', body: 'Built in a drag-and-drop editor and sent by template ID, so copy changes need no deploy.', href: '/platform/templates/' }
 	];
 
 	const steps = [
@@ -58,16 +61,27 @@
 		{ href: '/smtp-relay/', title: 'SMTP relay', body: 'Send from any app or framework without code changes.' },
 		{ href: '/inbound-email-api/', title: 'Inbound email API', body: 'Receive email as JSON on your own endpoint.' },
 		{ href: '/free-email-api/', title: 'Free email API', body: 'What the free tier includes, and its limits.' },
-		{ href: '/platform/deliverability/', title: 'Deliverability', body: 'Authentication, suppressions and dedicated IPs.' },
+		{ href: '/platform/deliverability/', title: 'Deliverability', body: 'Authentication, suppressions and bounce handling.' },
 		{ href: '/platform/mcp/', title: 'MCP server', body: 'Send and check emails from Claude, ChatGPT or Cursor.' },
 		{ href: '/compare/resend/', title: 'Lettr vs Resend', body: 'How the two compare, feature by feature.' }
 	];
 </script>
 
+{#snippet factGrid(items: { title: string; body: string }[], columns: 3 | 4)}
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 {columns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}">
+		{#each items as item (item.title)}
+			<li class="flex flex-col gap-2 bg-white p-6 md:p-8">
+				<h3 class="type-h6 m-0 text-surface">{item.title}</h3>
+				<p class="m-0 text-base leading-[1.6] text-subtle">{item.body}</p>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <Seo
-	title="Transactional Email API for Developers | Lettr"
+	title="Transactional Email API: REST, SMTP and 6 SDKs | Lettr"
 	description={metaDescription}
-	ogDescription="One API for your app's transactional email: REST, SDKs and SMTP, webhooks, logs and templates your team can edit."
+	ogDescription={metaDescription}
 />
 
 <svelte:head>
@@ -88,18 +102,18 @@
 			<span class="type-accent text-primary">your product can rely on.</span>
 		</h1>
 		<p class="-mt-2 max-w-[560px] type-lead text-surface">
-			Lettr sends your app's password resets, receipts and alerts. Use the REST API, an SDK or SMTP,
-			and see every send in the logs. Free for 3,000 emails a month.
+			Lettr is the email sending API for developers: password resets, receipts and alerts go out by REST,
+			an SDK or SMTP, and every send shows up in the logs. Free for 3,000 emails a month.
 		</p>
 		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-			<Button size="lg" href={registerHref} onclick={() => trackCta('email_api_hero', 'Start free', registerHref, 'primary')}>Start free</Button>
+			<Button size="lg" href={registerHref} onclick={() => trackCta('transactional_hero', 'Start free', registerHref, 'primary')}>Start free</Button>
 			<Button
 				size="lg"
 				variant="secondary"
 				href={docsHref}
 				target="_blank"
 				rel="noopener noreferrer"
-				onclick={() => trackCta('email_api_hero', 'Read the docs', docsHref, 'secondary')}
+				onclick={() => trackCta('transactional_hero', 'Read the docs', docsHref, 'secondary')}
 			>
 				Read the docs
 			</Button>
@@ -166,11 +180,29 @@
 	</a>
 </section>
 
+<section aria-labelledby="idempotency-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="idempotency-heading" class="type-h2 m-0 text-surface">Does Lettr support idempotency keys?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			Yes. Send an Idempotency-Key header, and a retried request never sends the same password reset or 2FA code twice.
+		</p>
+	</div>
+	{@render factGrid(idempotencyFacts, 4)}
+	<a
+		href="https://docs.lettr.com/learn/sending/idempotency"
+		target="_blank"
+		rel="noopener noreferrer"
+		class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+	>
+		Idempotency in the docs
+	</a>
+</section>
+
 <section aria-labelledby="events-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-4">
-		<h2 id="events-heading" class="type-h2 m-0 text-surface">What happens after you send?</h2>
+		<h2 id="events-heading" class="type-h2 m-0 text-surface">How do you track delivery and bounces?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
-			Lettr posts each delivery event to your endpoint, so your app knows without polling. Failed posts are retried 7 times over about 35 hours.
+			With webhooks. Lettr posts each delivery, bounce and complaint to your endpoint, so your app knows without polling. Failed posts are retried 7 times over about 35 hours.
 		</p>
 	</div>
 	<div class="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
@@ -201,11 +233,22 @@
 	</div>
 </section>
 
+<section aria-labelledby="deliverability-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="deliverability-heading" class="type-h2 m-0 text-surface">How does Lettr protect deliverability?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Authentication, clean lists and early warnings, set up for every sending domain.</p>
+	</div>
+	{@render factGrid(deliverabilityItems, 3)}
+	<a href="/platform/deliverability/" class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">
+		More on deliverability
+	</a>
+</section>
+
 <section aria-labelledby="use-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-4">
 		<h2 id="use-heading" class="type-h2 m-0 text-surface">Which emails is it for?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
-			The ones your product sends on its own. Campaigns run on a separate queue, so a big send never holds up a password reset.
+			The ones your product sends on its own, the moment a user does something.
 		</p>
 	</div>
 	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">

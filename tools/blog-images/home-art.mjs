@@ -62,7 +62,7 @@ const scenes = {
     palette: "green",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
-  // /email-api/ feature cards (Dec 2026): API and SMTP, SDKs, idempotency, webhooks, logs, deliverability.
+  // /email-api/ feature cards (Dec 2026): API and SMTP, SDKs, idempotency, webhooks, logs, templates (cursor).
   "card-plug": {
     object: "plug",
     rotate: -8,
@@ -90,6 +90,12 @@ const scenes = {
   "card-inbox": {
     object: "inbox-tray",
     rotate: -6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-cursor": {
+    object: "cursor",
+    rotate: -8,
     palette: "plum",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
