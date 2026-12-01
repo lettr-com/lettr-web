@@ -193,7 +193,7 @@
 
 <!-- Hero -->
 <section class="pt-page pb-16 border-b border-border/30">
-	<div class="grid gap-12 lg:grid-cols-1">
+	<div class="grid gap-12 lg:grid-cols-1 [&>*]:min-w-0">
 		<div class="flex flex-col">
 			<div
 				class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80"
@@ -247,7 +247,7 @@
 
 <!-- Quick start -->
 <section class="section-y border-b border-border/30">
-	<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+	<div class="grid gap-12 lg:grid-cols-2 lg:items-center [&>*]:min-w-0">
 		<div>
 			<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
 				<span class="block w-6 h-px bg-primary/60"></span>

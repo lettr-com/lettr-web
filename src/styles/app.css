@@ -1219,3 +1219,9 @@ header.fixed {
   right: 8px;
   left: 8px;
 }
+
+/* No sideways scrolling: anything that overruns the frame is clipped at the window, not
+   scrollable. clip (not hidden) keeps sticky and fixed positioning working. */
+html {
+  overflow-x: clip;
+}
