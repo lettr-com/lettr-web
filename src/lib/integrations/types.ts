@@ -64,6 +64,11 @@ export interface Integration {
   status: IntegrationStatus;
   /** ISO date the listing was last opened and read. Shown on the page. */
   lastChecked: string;
+  /**
+   * A lettr.com product page that covers this entry, so it has no detail page of its own: the
+   * card links there and /integrations/{slug}/ redirects to it (terraform/redirects.json).
+   */
+  page?: string;
   /** Root-relative path to a one-colour SVG glyph, tinted to the tile; entries without one get a lettermark. */
   logo?: string;
   /** Text drawn in place of the first-letter lettermark when the entry has no glyph (".md"). */

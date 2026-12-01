@@ -1079,6 +1079,7 @@ async fn main() -> lettr::Result<()> {
   {
     name: "SMTP relay",
     slug: "smtp-relay",
+    page: "/smtp-relay/",
     type: "Protocol",
     category: "everything",
     builtBy: "Lettr",

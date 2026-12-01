@@ -224,7 +224,7 @@
 				</p>
 				<ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
 					<li>
-						<a href="/integrations/smtp-relay/" class="text-surface underline decoration-border underline-offset-4 transition-colors hover:text-primary">SMTP relay</a>
+						<a href="/smtp-relay/" class="text-surface underline decoration-border underline-offset-4 transition-colors hover:text-primary">SMTP relay</a>
 					</li>
 					<li>
 						<a href="/integrations/rest-api/" class="text-surface underline decoration-border underline-offset-4 transition-colors hover:text-primary">REST API</a>

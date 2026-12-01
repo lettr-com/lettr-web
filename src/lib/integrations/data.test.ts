@@ -30,18 +30,24 @@ describe("integration records", () => {
       for (const slug of entry.related ?? []) expect(liveSlugs).toContain(slug);
   });
 
-  test("every card leads to the entry's own page, never off the site", () => {
-    for (const entry of live) expect(integrationHref(entry)).toBe(`/integrations/${entry.slug}/`);
+  test("every card leads to the entry's own page or its product page, never off the site", () => {
+    for (const entry of live)
+      expect(integrationHref(entry)).toBe(entry.page ?? `/integrations/${entry.slug}/`);
   });
 });
 
 describe("detail pages", () => {
   const details = detailIntegrations();
 
-  test("every live entry has a page", () => {
+  test("every live entry has a page, its own or the product page that covers it", () => {
     expect(details.map((entry) => entry.slug).sort()).toEqual(
-      live.map((entry) => entry.slug).sort(),
+      live
+        .filter((entry) => !entry.page)
+        .map((entry) => entry.slug)
+        .sort(),
     );
+    for (const entry of live.filter((entry) => entry.page))
+      expect(entry.page).toMatch(/^\/[a-z0-9-]+\/$/);
   });
 
   test.each(details.map((entry) => [entry.slug, entry] as const))(
