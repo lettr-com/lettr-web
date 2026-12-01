@@ -275,7 +275,7 @@ export const inboundFaqs: {
   {
     question: "Which email API supports both sending and parsing in one integration?",
     answer:
-      "Lettr does. The account that sends by API or SMTP also receives and parses email on inbound domains, with the same domains and logs, so a support flow that takes in a question and sends the answer runs in one place.",
+      "Lettr does. The account that sends by API or SMTP also receives and parses email on inbound domains, with the same domains and logs, so a support flow that takes in a question and sends the answer runs in one place, on one invoice.",
     links: [
       { label: "Email API", href: "/email-api/" },
       { label: "SMTP relay", href: "/smtp-relay/" },
