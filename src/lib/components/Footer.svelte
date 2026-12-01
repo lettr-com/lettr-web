@@ -199,7 +199,7 @@
 	<!-- The wordmark is made of the dither (redesign, 1 Dec): an even field, the same density top to
 	     bottom, in crimson, slow, in 10px cells (6 on phones), masked to the letter shapes
 	     (static/home/lettr-wordmark.svg). The invisible SVG sizes it. -->
-	<div class="relative overflow-hidden pb-6 md:pb-10" aria-hidden="true">
+	<div class="relative overflow-hidden" aria-hidden="true">
 		<div class="mx-auto max-w-page px-6">
 			<div class="relative">
 				<svg class="invisible block h-auto w-full" viewBox="26 3.4 64 12.1" fill="none" xmlns="http://www.w3.org/2000/svg">
