@@ -67,7 +67,7 @@
 			icon: TicketIcon,
 			title: 'Email-to-ticket support',
 			description:
-				'Route support@ to Lettr and turn every inbound message into a ticket in your help desk — sender, subject, body, and attachments already parsed into JSON.'
+				'Route support@ to Lettr and turn every inbound message into a ticket in your help desk — sender, subject, and body already parsed into JSON.'
 		},
 		{
 			icon: ArrowBendUpLeftIcon,
@@ -83,15 +83,15 @@
 		},
 		{
 			icon: PaperclipIcon,
-			title: 'Parse attachments & data',
+			title: 'Attachments & data',
 			description:
-				'Receipts, CSVs, signed PDFs, screenshots. Attachments arrive parsed with filename, content type, and size, plus a secure URL to download and store them.'
+				'Receipts, CSVs, signed PDFs, screenshots. Every attachment arrives with the email, inside the raw MIME message in the payload. Read the files with a MIME library and store them wherever you like.'
 		},
 		{
 			icon: DatabaseIcon,
 			title: 'Ticket & CRM sync',
 			description:
-				'Pipe inbound replies straight into your CRM or database. The structured payload maps cleanly to a contact, deal, or case without writing a MIME parser.'
+				'Pipe inbound replies straight into your CRM or database. The structured payload maps cleanly to a contact, deal, or case.'
 		},
 		{
 			icon: TrayIcon,
@@ -102,11 +102,11 @@
 	];
 
 	const setupProof = [
-		'Parsed JSON — from, to, subject, text, HTML, and headers, no MIME parsing',
-		'Credential-verified webhooks so you know each POST came from Lettr',
-		'Attachments extracted with filename, type, size, and a secure download URL',
+		'Parsed JSON — sender, recipients, subject, text, HTML, and headers as fields',
+		'An auth token on every POST so you know it came from Lettr',
+		'The complete raw MIME message, so every attachment and inline image is included',
 		'Message-ID and In-Reply-To headers for reliable conversation threading',
-		'Every received message searchable in your logs alongside your sends'
+		'No copy kept by Lettr — inbound mail goes to your endpoint and stays in your systems'
 	];
 
 	// Snippet-bait FAQ: plain answers that also fold in "email webhook" and
@@ -115,7 +115,7 @@
 		{
 			question: 'What is an inbound email API?',
 			answer:
-				'An inbound email API lets your application receive and process incoming email programmatically. Instead of polling an IMAP mailbox and parsing raw MIME, you point a domain or subdomain at the provider via MX records; when mail arrives, the provider parses it and delivers a structured JSON payload — sender, recipients, subject, plain-text and HTML bodies, headers, and attachments — to a webhook endpoint in your app. Lettr handles the receiving, parsing, and delivery so you only handle the data.'
+				'An inbound email API lets your application receive and process incoming email programmatically. Instead of polling an IMAP mailbox and parsing raw MIME, you point a domain or subdomain at the provider via MX records; when mail arrives, the provider parses it and delivers a structured JSON payload — sender, recipients, subject, plain-text and HTML bodies, and headers — to a webhook endpoint in your app. With Lettr the payload also carries the complete raw message, which is where attachments live. Lettr handles the receiving, parsing, and delivery so you only handle the data.'
 		},
 		{
 			question: 'How do I route inbound email to my app?',
@@ -130,12 +130,12 @@
 		{
 			question: 'Does the inbound API parse attachments?',
 			answer:
-				'Yes. Attachments are extracted automatically and included in the payload with their filename, content type, and size, plus a secure URL you can use to download the file. Because those URLs are time-limited, download and store any attachments you need to keep as soon as you process the webhook.'
+				'Attachments are delivered with the email, but not as separate files or download links. Every payload carries the complete raw MIME message in content.email_rfc822, base64-encoded when email_rfc822_is_base64 is true, and each attachment and inline image is inside it. Parse that field with a MIME library such as mailparser for Node.js, the email module in Python, or zbateson/mail-mime-parser for PHP. Lettr does not store inbound mail, so save the files you need while you handle the webhook, and make sure your endpoint accepts request bodies as large as the biggest email you expect.'
 		},
 		{
 			question: 'How do I verify a webhook came from Lettr?',
 			answer:
-				'Inbound webhooks are protected with credentials you set when you create the route. Your endpoint checks the Authorization header on each request against the credentials you configured before processing the email, so only requests from Lettr are accepted. Respond with a 200 status quickly and dedupe on the message id to safely handle any repeated delivery.'
+				'Set an auth token when you create the route. Lettr sends it in the X-MessageSystems-Webhook-Token header of every request, and your endpoint compares it with the token you saved before processing the email, so only requests from Lettr are accepted. Respond with a 200 status quickly and dedupe on the Message-ID header to safely handle any repeated delivery.'
 		},
 		{
 			question: 'Can I send and receive email on the same platform?',
@@ -159,8 +159,8 @@
 		receive: [
 			'Receive inbound email parsed into clean JSON',
 			'Route by address, subdomain, or variable patterns',
-			'Attachments, headers, and bodies extracted for you',
-			'Credential-verified webhooks fired in real time'
+			'Headers and bodies extracted, attachments in the raw message',
+			'Token-verified webhooks fired in real time'
 		]
 	};
 
@@ -212,8 +212,9 @@
 
 			<p class="max-w-[650px] text-body text-muted mb-10">
 				Lettr's inbound email API receives and parses incoming email programmatically — set a route,
-				get structured JSON on your webhook. Every message arrives as clean JSON — sender, subject,
-				body, headers, and attachments — in real time. No IMAP polling, no MIME parsing. Build
+				get structured JSON on your webhook. Every message arrives as JSON in real time — sender,
+				subject, body, and headers as fields, plus the raw message with every attachment. No IMAP
+				polling, no mail server to run. Build
 				support inboxes, reply handling, and email-to-app workflows on the same platform you send
 				from.
 			</p>
@@ -269,7 +270,7 @@
 			<p class="text-body text-muted max-w-[52ch]">
 				You point a domain or subdomain at the provider with MX records. When mail arrives, Lettr
 				parses it and delivers a structured payload to your app over a <strong class="text-surface">webhook</strong>,
-				so you work with clean JSON instead of raw MIME.
+				so the sender, subject, body, and headers are JSON fields your code reads directly.
 			</p>
 		</div>
 
@@ -286,7 +287,7 @@
 				</li>
 				<li class="flex items-start gap-3">
 					<span class="font-code text-xs text-primary mt-0.5">03</span>
-					<span class="text-sm text-muted"><span class="text-surface font-medium">Lettr parses</span> the message into JSON — body, headers, attachments.</span>
+					<span class="text-sm text-muted"><span class="text-surface font-medium">Lettr parses</span> the message into JSON — body and headers, plus the raw message.</span>
 				</li>
 				<li class="flex items-start gap-3">
 					<span class="font-code text-xs text-primary mt-0.5">04</span>
@@ -370,8 +371,8 @@
 			<div class="font-code text-xs text-primary mb-1">02</div>
 			<h3 class="mb-1 text-base text-surface">Lettr parses the email</h3>
 			<p class="text-sm leading-relaxed text-muted">
-				Incoming mail is received, validated, and parsed into structured JSON — body, headers, and
-				attachments separated out for you.
+				Incoming mail is received, validated, and parsed into structured JSON — body and headers as
+				fields, with the raw message alongside for attachments.
 			</p>
 		</div>
 		<div class="border border-border/40 bg-white p-6">
@@ -381,7 +382,7 @@
 			<div class="font-code text-xs text-primary mb-1">03</div>
 			<h3 class="mb-1 text-base text-surface">A webhook hits your app</h3>
 			<p class="text-sm leading-relaxed text-muted">
-				Lettr POSTs the parsed message to your HTTPS endpoint in real time. Verify the credentials,
+				Lettr POSTs the parsed message to your HTTPS endpoint in real time. Verify the auth token,
 				respond 200, and act on the data.
 			</p>
 		</div>
@@ -400,11 +401,11 @@
 				The shape of a<br /><span class="text-primary">parsed inbound email.</span>
 			</h2>
 			<p class="text-body text-muted mb-6 max-w-[52ch]">
-				This is exactly what lands on your endpoint when an email arrives. No MIME, no encoding
-				headaches — just the fields your code needs, ready to read.
+				This is what lands on your endpoint when an email arrives: a JSON array of events, each with
+				the fields your code needs ready to read and the raw message for everything else.
 			</p>
 			<ul class="space-y-3">
-				{#each ['from, to, and friendly sender name', 'subject with plain-text and HTML bodies', 'full headers for threading and routing', 'attachments with type, size, and download URL'] as item}
+				{#each ['envelope sender, recipient, and friendly sender name', 'subject with plain-text and HTML bodies', 'full headers for threading and routing', 'the raw MIME message, with attachments and inline images inside'] as item}
 					<li class="flex items-start gap-3 text-sm text-muted">
 						<span class="mt-2 block h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
 						<span>{item}</span>
@@ -418,29 +419,29 @@
 				<LinkIcon size={16} class="text-primary" />
 				<span class="font-code text-xs text-muted">POST your-app.com/webhooks/inbound</span>
 			</div>
-			<pre class="overflow-x-auto font-code text-caption leading-relaxed text-surface">{`{
-  "event": "inbound",
-  "timestamp": "2026-06-18T10:30:00Z",
-  "data": {
-    "from": "alex@customer.com",
-    "to": ["support@inbound.yourdomain.com"],
-    "subject": "Question about my order",
-    "text": "Hi — is order #1043 shipped yet?",
-    "html": "<p>Hi — is order #1043 shipped yet?</p>",
-    "headers": {
-      "message-id": "<abc123@customer.com>",
-      "in-reply-to": "<ticket-42@yourdomain.com>"
-    },
-    "attachments": [
-      {
-        "filename": "receipt.pdf",
-        "content_type": "application/pdf",
-        "size": 18234,
-        "url": "https://…/attachments/…"
+			<pre class="overflow-x-auto font-code text-caption leading-relaxed text-surface">{`[
+  {
+    "msys": {
+      "relay_message": {
+        "msg_from": "alex@customer.com",
+        "friendly_from": "Alex <alex@customer.com>",
+        "rcpt_to": "support@inbound.yourdomain.com",
+        "content": {
+          "subject": "Question about my order",
+          "text": "Hi — is order #1043 shipped yet?",
+          "html": "<p>Hi — is order #1043 shipped yet?</p>",
+          "to": ["support@inbound.yourdomain.com"],
+          "headers": [
+            { "Message-ID": "<abc123@customer.com>" },
+            { "In-Reply-To": "<ticket-42@yourdomain.com>" }
+          ],
+          "email_rfc822": "TUlNRS1WZXJzaW9uOiAxLjAK…",
+          "email_rfc822_is_base64": true
+        }
       }
-    ]
+    }
   }
-}`}</pre>
+]`}</pre>
 		</div>
 	</div>
 </section>
