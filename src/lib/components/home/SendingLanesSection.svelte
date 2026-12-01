@@ -1,6 +1,5 @@
 <script lang="ts">
 	import DitherSide from './DitherSide.svelte';
-	import GetStartedButton from './GetStartedButton.svelte';
 	import FeatureAccordion, { type AccordionItem } from './FeatureAccordion.svelte';
 
 	// No automations before they launch (redesign, Dec 2026): onboarding sequences and trial nudges
@@ -118,9 +117,5 @@
 			</div>
 			<FeatureAccordion items={marketingItems} name="marketing" />
 		</div>
-	</div>
-
-	<div class="mt-10 flex justify-start">
-		<GetStartedButton placement="home_sending_lanes" />
 	</div>
 </section>

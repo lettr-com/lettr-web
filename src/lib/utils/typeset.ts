@@ -1,11 +1,12 @@
 // Typesetting for every page (redesign, Dec 2026): no widows (one word alone on a paragraph's
 // last line), no sentence that starts with its first word stranded at the end of a line, no one- or
-// two-letter word ("a", "an", "to") ending a line, and no hyphenated word split at its hyphen.
+// two-letter word ("a", "an", "to") or short joining word ("and", "the", "with") ending a line, and no hyphenated word split at its hyphen.
 // `text-wrap: pretty` in app.css does most of the widow work in Chromium; this pass makes the
 // rules hold everywhere:
 //   - a sentence's first word is joined to the next word (". New domains" never breaks after "New"),
 //     also when the sentence starts after a line break or runs into a styled word;
-//   - a one- or two-letter word is joined to the next word ("emails a / month" never happens);
+//   - a one- or two-letter word, or a short conjunction, article or preposition ("and", "the",
+//     "with"), is joined to the next word ("emails a / month" or "and / Lettr" never happens);
 //   - hyphenated words get a word joiner after each hyphen ("drag-and-drop" stays whole);
 //   - a block's last two words are joined ("goes out." never leaves "out." alone).
 // Joins use non-breaking spaces, so nothing changes visually. Product mockups and code are left
@@ -19,6 +20,9 @@ const nbsp = " ";
 const joiner = "⁠";
 /** Regular, breakable whitespace (a non-breaking space is already a join). */
 const breakable = /^[ \t\n\r\f]+$/;
+/** Short words that read wrong at the end of a line, on top of every one- or two-letter word. */
+const joining =
+  /^(and|but|nor|yet|the|for|via|per|its|our|any|with|from|into|onto|than|that|your|each)$/i;
 
 function textNodes(root: Node): Text[] {
   const nodes: Text[] = [];
@@ -53,7 +57,7 @@ function joinWords(root: HTMLElement) {
       if (/^\s+$/.test(token)) continue;
       tokens[i] = token.replace(/([A-Za-z])-(?=[A-Za-z0-9])/g, `$1-${joiner}`);
       const startsSentence = /[.!?]$/.test(previousWord);
-      const isShort = /^[A-Za-z]{1,2}$/.test(token);
+      const isShort = /^[A-Za-z]{1,2}$/.test(token) || joining.test(token);
       previousWord = token;
       if (!startsSentence && !isShort) continue;
       const next = tokens[i + 1];

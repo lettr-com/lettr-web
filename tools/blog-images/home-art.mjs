@@ -55,6 +55,13 @@ const scenes = {
     palette: "plum",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
+  // The pricing page's marketing card: the campaigns megaphone in green.
+  "card-megaphone": {
+    object: "megaphone",
+    rotate: -8,
+    palette: "green",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
   closing: {
     object: "envelope-sealed",
     rotate: 10,

@@ -1,33 +1,30 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import ModeTabs from '$lib/components/pricing/ModeTabs.svelte';
-	import TransactionalPricing from '$lib/components/pricing/TransactionalPricing.svelte';
-	import MarketingPricing from '$lib/components/pricing/MarketingPricing.svelte';
+	import PriceCalculator from '$lib/components/pricing/PriceCalculator.svelte';
 	import CompareTable from '$lib/components/pricing/CompareTable.svelte';
+	import PointCards from '$lib/components/home/PointCards.svelte';
 	import PricingTables from '$lib/components/pricing/PricingTables.svelte';
-	import EuNote from '$lib/components/pricing/EuNote.svelte';
 	import TopolBundle from '$lib/components/pricing/TopolBundle.svelte';
-	import PricingFaq from '$lib/components/pricing/PricingFaq.svelte';
-	import type { Mode } from '$lib/data/pricing';
-	import { capturePosthogEvent } from '$lib/analytics/posthog';
+	import FaqSection from '$lib/components/home/FaqSection.svelte';
+	import { faqs } from '$lib/data/faqs';
+	import { marketingSteps } from '$lib/data/pricing';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
 
+	// Marketing and data as the homepage's illustrated cards: marketing on forest, the EU on plum.
+	const [freeContacts, firstContacts] = marketingSteps;
+	const cards = [
+		{
+			art: 'card-megaphone',
+			tone: 'forest' as const,
+			title: 'Marketing',
+			body: `${freeContacts.volume} contacts free, then from ${firstContacts.price}. Unlimited campaigns.`
+		},
+		{ art: 'card-eu', tone: 'plum' as const, title: 'Data in the EU', body: 'Account data in the EU on every plan, GDPR compliant.' }
+	];
+
 	const metaDescription =
 		'Transparent Lettr pricing: transactional bills per email, marketing per contact, with a free tier of 3,000 transactional emails a month.';
-
-	let mode: Mode = $state('transactional');
-
-	function handleModeChange(next: Mode) {
-		void capturePosthogEvent('pricing_mode_changed', { mode: next });
-	}
-
-	onMount(() => {
-		// Prerendered page, so the tab is read client-side: /pricing/?plan=marketing opens Marketing
-		const plan = new URLSearchParams(window.location.search).get('plan');
-		if (plan === 'marketing' || plan === 'transactional') mode = plan;
-	});
 </script>
 
 <Seo
@@ -46,44 +43,35 @@
 	)}
 </svelte:head>
 
-<section class="pt-page pb-10 md:pb-14">
-	<div class="mx-auto flex max-w-[700px] flex-col items-center gap-5 text-center md:gap-6">
-		<h1 class="m-0 flex flex-col items-center type-display text-surface">
+<!-- One calculator for both kinds of email (redesign, Dec 2026): two sliders add up to one monthly
+     total with one call to action, then what each plan includes, on the homepage's rules. -->
+<!-- 40px from the head to the calculator, the system's heading-block-to-content gap. -->
+<section aria-labelledby="pricing-title" class="pt-page pb-10">
+	<div class="flex flex-col items-start gap-4">
+		<h1 id="pricing-title" class="m-0 flex flex-col items-start type-display text-surface">
 			Email API pricing
-			<em class="type-accent leading-[1.15] whitespace-nowrap text-primary">that grows with you.</em>
+			<span class="type-accent text-primary">that grows with you.</span>
 		</h1>
-		<p class="m-0 max-w-[534px] type-lead text-muted">
-			Pay per email for transactional. Pay per contact for marketing.
+		<p class="m-0 max-w-[534px] type-lead text-surface">
+			Pay per email for transactional and per contact<br class="hidden sm:inline" />
+			for marketing, on one invoice.
 		</p>
 	</div>
 </section>
 
-<div class="mx-auto max-w-wide">
-	<ModeTabs bind:value={mode} onChange={handleModeChange} />
-</div>
+<PriceCalculator placement="pricing" link={{ label: 'What each plan includes', href: '#plans' }} />
 
-<div class="mt-4">
-	{#if mode === 'transactional'}
-		<TransactionalPricing />
-	{:else}
-		<MarketingPricing />
-	{/if}
-</div>
-
-{#if mode === 'transactional'}
-	<CompareTable />
-{/if}
+<section id="plans" aria-labelledby="plans-heading" class="section-y flex scroll-mt-28 flex-col gap-10">
+	<h2 id="plans-heading" class="type-h2 m-0 text-surface">What each plan includes.</h2>
+	<div class="flex flex-col gap-2">
+		<CompareTable />
+		<div class="py-8">
+			<PointCards {cards} columns={2} label="Marketing and data" padded={false} />
+		</div>
+		<TopolBundle />
+	</div>
+</section>
 
 <PricingTables />
 
-<div class="mx-auto mt-10 max-w-[340px] md:max-w-wide">
-	<EuNote />
-</div>
-
-<div class="mt-16 md:mt-20">
-	<TopolBundle />
-</div>
-
-<div class="mt-20 pb-20 md:mt-24 md:pb-[120px]">
-	<PricingFaq />
-</div>
+<FaqSection items={faqs} heading="Frequently asked questions." placement="pricing" />

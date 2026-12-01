@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { capturePosthogEvent } from '$lib/analytics/posthog';
+
 	// The homepage FAQ (brand and growth reviews, 1 Dec): objections first, opened by the one-paragraph
 	// "What is Lettr?" that AI answers and the markdown twin can quote. Answers are in the HTML (inert
 	// while a row is closed), and the same text goes into FAQPage JSON-LD. Copy from discovery/hifi-homepage-copy.md §8,
@@ -10,7 +12,15 @@
 		links?: { label: string; href: string }[];
 	}
 
-	const faqs: Faq[] = [
+	interface Props {
+		/** The questions; the homepage set by default. */
+		items?: Faq[];
+		heading?: string;
+		/** Where the toggles are tracked from. */
+		placement?: string;
+	}
+
+	const homeFaqs: Faq[] = [
 		{
 			question: 'What is Lettr?',
 			answer:
@@ -54,21 +64,27 @@
 	];
 
 	// One question open at a time, all closed to start, like the feature accordions.
+	let { items = homeFaqs, heading = 'Questions before we start?', placement = 'home' }: Props = $props();
+
 	let openIndex: number | null = $state(null);
 
 	function toggle(i: number) {
-		openIndex = openIndex === i ? null : i;
+		const wasOpen = openIndex === i;
+		openIndex = wasOpen ? null : i;
+		void capturePosthogEvent('faq_toggled', { placement, index: i, question: items[i].question, opened: !wasOpen });
 	}
 
-	const jsonLd = JSON.stringify({
+	const jsonLd = $derived(
+		JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'FAQPage',
-		mainEntity: faqs.map((faq) => ({
+		mainEntity: items.map((faq) => ({
 			'@type': 'Question',
 			name: faq.question,
 			acceptedAnswer: { '@type': 'Answer', text: faq.answer }
 		}))
-	});
+		})
+	);
 </script>
 
 <svelte:head>
@@ -76,14 +92,14 @@
 </svelte:head>
 
 <section aria-labelledby="faq-heading" class="section-y flex flex-col gap-10">
-	<h2 id="faq-heading" class="type-h2 m-0 text-balance text-surface">Questions before we start?</h2>
+	<h2 id="faq-heading" class="type-h2 m-0 text-balance text-surface">{heading}</h2>
 
 	<!-- The same rows as the page's feature accordions (FeatureAccordion.svelte), in look and behaviour
 	     (owner, 1 Dec): white, no outline, a crimson edge and blush on hover, the sign only on hover or
 	     when open, one question open at a time, all closed to start. Answers stay in the HTML (inert
 	     while closed), so search engines and the markdown twin still read them. -->
 	<ul class="m-0 flex list-none flex-col gap-2 p-0">
-		{#each faqs as faq, i (faq.question)}
+		{#each items as faq, i (faq.question)}
 			{@const isOpen = openIndex === i}
 			<li class="group border-l-[3px] transition-colors {isOpen ? 'border-primary bg-white' : 'border-transparent bg-white hover:border-primary hover:bg-primary-soft'}">
 				<h3 class="m-0 type-h6">
