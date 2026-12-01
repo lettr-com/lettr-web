@@ -116,8 +116,9 @@
 			{@render children()}
 		</main>
 	</div>
-	<Footer />
 </div>
+<!-- Outside the stacking wrapper above, so the footer wordmark can paint over the frame. -->
+<Footer />
 
 
 <CookieBanner />

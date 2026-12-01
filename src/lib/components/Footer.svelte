@@ -114,7 +114,7 @@
 	];
 </script>
 
-<footer class="relative overflow-hidden bg-[#23020b] text-white">
+<footer class="relative -mb-2 overflow-hidden bg-[#23020b] text-white">
 	<div class="mx-auto max-w-page px-6 pt-14 md:pt-24">
 		<!-- CTA -->
 		<div id="signup" class="flex flex-col gap-6 pb-9 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-16">
@@ -199,7 +199,7 @@
 	<!-- The wordmark is made of the dither (redesign, 1 Dec): an even field, the same density top to
 	     bottom, in crimson, slow, in 10px cells (6 on phones), masked to the letter shapes
 	     (static/home/lettr-wordmark.svg). The invisible SVG sizes it. -->
-	<div class="relative overflow-hidden" aria-hidden="true">
+	<div class="wordmark-raise relative z-[56] overflow-hidden" aria-hidden="true">
 		<div class="mx-auto max-w-page px-6">
 			<div class="relative">
 				<svg class="invisible block h-auto w-full" viewBox="26 3.4 64 12.1" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -219,6 +219,11 @@
 </footer>
 
 <style>
+	/* The wordmark runs past the 8px frame to the window edge: the footer reaches into the body's
+	   bottom padding and the wordmark paints above the frame (z 55), except under an open menu. */
+	:global(html:has(header [aria-expanded="true"])) .wordmark-raise {
+		z-index: auto;
+	}
 	.wordmark-dither {
 		mask: url('/home/lettr-wordmark.svg') center / 100% 100% no-repeat;
 	}
