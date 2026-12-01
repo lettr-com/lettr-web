@@ -8,6 +8,7 @@
 	import CookieBanner from '$lib/components/CookieBanner.svelte';
 	import { bootIntercom } from '$lib/intercom';
 	import { persistUtmParamsFromUrl } from '$lib/utils/utm';
+	import { watchTypeset } from '$lib/utils/typeset';
 	import { ecomailOrganizations, emailInfraYears, topolCompanies } from '$lib/data/company';
 
 	let { children } = $props();
@@ -17,6 +18,11 @@
 	onMount(() => {
 		persistUtmParamsFromUrl(new URL(window.location.href));
 		bootIntercom();
+		// No widows, stranded sentence starts or hanging short words, on every page (redesign, Dec
+		// 2026). It watches for new content, so client-side navigation is covered too.
+		const roots = [document.querySelector('main'), document.querySelector('footer')];
+		const stops = roots.filter((el): el is HTMLElement => !!el).map(watchTypeset);
+		return () => stops.forEach((stop) => stop());
 	});
 </script>
 

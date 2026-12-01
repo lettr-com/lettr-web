@@ -114,10 +114,12 @@ Operational guide for coding agents working in `lettr-web`.
 
 - Typography, spacing and button rules: `docs/design/design-system.md`. Live specimen: `/design-system/` on the dev server (dev-only route, never prerendered).
 - Headings use role utilities (`type-display`, `type-h1` … `type-h6`); bare `h1`–`h6` get them by default. Body/UI sizes use tokens (`type-lead`, `text-body`, `text-prose`, `text-base`, `text-body-sm`, `text-sm`, `text-caption`, `text-xs`, `type-label`). Do not add literal `text-[..px]` sizes outside product-UI illustrations.
-- Zalando Sans is always weight 400. Accents use `type-accent` (Redaction italic) or `type-accent-pixel`; never give an accent its own size.
-- Redaction 20 (`font-pixel`) is the only pixelated Redaction cut; do not add 10, 35, 50, 70 or 100.
+- Zalando Sans is always weight 400. No serif (redesign, Dec 2026): `font-serif`, `font-pixel`, `type-accent` and `type-accent-pixel` all render in the heading face, upright, at the heading's size; an accent differs only by colour. Do not add Redaction back.
+- Type scale: H1/display 48/36, H2 36/28 (line height 1.1), card title 28/24, small title 18, lead 19/17 (line height 1.5). A heading's intro paragraph sits 16px below it.
+- Typesetting: `src/lib/utils/typeset.ts` runs on every page from `+layout.svelte` (no widows, no stranded sentence starts or one- and two-letter words at a line end, no split hyphenated words). Write copy normally; do not hand-place non-breaking spaces.
+- The site sits in an 8px plum frame (`app.css`, end of file); fixed elements must allow for it.
 - Actions use `Button.svelte` with `size="lg" | "md" | "sm"`; no hand-rolled CTA anchors.
-- Spacing stays on the 8px grid (4px for compact UI); sections use `section-y`, `section-y-sm` or `section-y-lg`.
+- Spacing stays on the 8px grid (4px for compact UI); sections use `section-y` (64/48), `section-y-sm` or `section-y-lg` (128/80). Card grids use an 8px gutter.
 
 ## Tailwind / CSS Rules
 

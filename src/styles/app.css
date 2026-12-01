@@ -70,33 +70,43 @@
   --color-module-platform: #1d4ed8;
   --color-warning: #b91c1c;
 
-  /* Font roles. Zalando Sans SemiExpanded is always weight 400. Redaction is the
-     editorial accent; "Redaction 20" is the only pixelated cut (font-pixel). */
+  /* Font roles. Zalando Sans SemiExpanded is always weight 400. The redesign has no serif
+     (Dec 2026): the serif and pixel roles point at the heading face, so every font-serif,
+     font-pixel and type-accent on the site renders in Zalando without per-page edits. */
   --font-heading: "Zalando Sans SemiExpanded", sans-serif;
   --font-body: "Manrope", sans-serif;
   --font-code: "DM Mono", monospace;
-  --font-serif: "Redaction", serif;
-  --font-pixel: "Redaction 20", "Redaction", serif;
+  --font-serif: "Zalando Sans SemiExpanded", sans-serif;
+  --font-pixel: "Zalando Sans SemiExpanded", sans-serif;
 
-  /* Type scale. Headings are responsive roles (type-display … type-h6 below); these
-     tokens are their desktop sizes, so text-h2 etc. stay available as plain sizes.
+  /* One muted colour per ground, each tinted toward its ground and at least 5.8:1 against it.
+     On dark grounds it is for a heading's second line; on the light page it colours intros. */
+  --color-muted-plum: #e8708c;
+  --color-muted-forest: #8ab89c;
+  --color-muted-ink: #8f9aae;
+  --color-muted-light: #76555f;
+
+  /* Type scale (redesign, Dec 2026): H1 48/36 · H2 36/28 · card title 28/24 · small title 18 ·
+     lead 19/17. Headings are responsive roles (type-display … type-h6 below); these tokens
+     are their desktop sizes, so text-h2 etc. stay available as plain sizes. Section headings
+     are set tight (1.1) so a two-line heading reads as one shape, apart from its paragraph.
      Body and UI sizes are single-size tokens. See /design-system for the specimen. */
-  --text-display: clamp(2rem, 10.2vw, 3.5rem);
+  --text-display: 3rem;
   --text-display--line-height: 1.15;
-  --text-h1: 2.75rem;
-  --text-h1--line-height: 1.14;
-  --text-h2: 2.625rem;
-  --text-h2--line-height: 1.19;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.15;
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.1;
   --text-h3: 1.75rem;
-  --text-h3--line-height: 1.25;
+  --text-h3--line-height: 1.15;
   --text-h4: 1.375rem;
-  --text-h4--line-height: 1.35;
+  --text-h4--line-height: 1.3;
   --text-h5: 1.125rem;
-  --text-h5--line-height: 1.4;
-  --text-h6: 1rem;
-  --text-h6--line-height: 1.4;
+  --text-h5--line-height: 1.35;
+  --text-h6: 1.125rem;
+  --text-h6--line-height: 1.35;
   --text-lead: 1.1875rem;
-  --text-lead--line-height: 1.6;
+  --text-lead--line-height: 1.5;
   --text-body: 1.1875rem;
   --text-body--line-height: 1.6;
   --text-prose: 1.0625rem;
@@ -133,6 +143,13 @@
   *::before,
   *::after {
     border-radius: 0;
+  }
+
+  /* No widows (redesign, Dec 2026): text reflows so a paragraph never ends on one word.
+     A text-balance utility still wins. src/lib/utils/typeset.ts holds the rule in every
+     browser and keeps sentence starts and short words with the next word. */
+  :is(p, li, dd, dt, summary, h1, h2, h3, h4, h5, h6) {
+    text-wrap: pretty;
   }
 
   html {
@@ -836,37 +853,38 @@
    the mobile → desktop step at md. Pair with colour and text-balance/pretty as
    needed; single-property utilities (leading-*, text-*) still override a role. */
 @utility type-display {
-  --accent-scale: 1.15;
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: var(--text-display);
+  font-size: 2.25rem;
   line-height: var(--text-display--line-height);
   letter-spacing: -0.025em;
+
+  @media (width >= 48rem) {
+    font-size: var(--text-display);
+  }
 }
 
 @utility type-h1 {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: 2rem;
-  line-height: 1.17;
+  font-size: 2.25rem;
+  line-height: var(--text-h1--line-height);
   letter-spacing: -0.025em;
 
   @media (width >= 48rem) {
     font-size: var(--text-h1);
-    line-height: var(--text-h1--line-height);
   }
 }
 
 @utility type-h2 {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: 1.875rem;
-  line-height: 1.27;
+  font-size: 1.75rem;
+  line-height: var(--text-h2--line-height);
   letter-spacing: -0.02em;
 
   @media (width >= 48rem) {
     font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
   }
 }
 
@@ -875,7 +893,7 @@
   font-weight: 400;
   font-size: 1.5rem;
   line-height: var(--text-h3--line-height);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 
   @media (width >= 48rem) {
     font-size: var(--text-h3);
@@ -908,25 +926,25 @@
   line-height: var(--text-h6--line-height);
 }
 
-/* The editorial accent inside a heading ("that grows with you."): Redaction italic,
-   scaled from the heading it sits in (1.1×, 1.15× in display), so it never needs a
-   size of its own. type-accent-pixel is the same accent in Redaction 20. */
+/* The accent phrase inside a heading ("built for SaaS"). With no serif (Dec 2026) it is the
+   heading's own face, size and spacing, upright; only its colour sets it apart.
+   type-accent-pixel is kept as the same accent so existing markup needs no edit. */
 @utility type-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: inherit;
+  font-style: normal;
   font-weight: 400;
-  font-size: calc(var(--accent-scale, 1.1) * 1em);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: 1em;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 @utility type-accent-pixel {
-  font-family: var(--font-pixel);
-  font-style: italic;
+  font-family: inherit;
+  font-style: normal;
   font-weight: 400;
-  font-size: calc(var(--accent-scale, 1.1) * 1em);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: 1em;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 /* Intro paragraph under a page or section heading. */
@@ -951,12 +969,14 @@
 }
 
 /* ── Layout rhythm ─────────────────────────────────────────────────────────── */
-/* Vertical padding of a page section: standard, compact strip, and editorial. */
+/* Vertical padding of a page section: standard, compact strip, and editorial. One rhythm
+   (redesign, Dec 2026): 64px above and below a section, 48px on phones; the tall editorial
+   band 128/80. */
 @utility section-y {
-  padding-block: 3.5rem;
+  padding-block: 3rem;
 
   @media (width >= 48rem) {
-    padding-block: 6rem;
+    padding-block: 4rem;
   }
 }
 
@@ -969,7 +989,7 @@
 }
 
 @utility section-y-lg {
-  padding-block: 4rem;
+  padding-block: 5rem;
 
   @media (width >= 48rem) {
     padding-block: 8rem;
@@ -1166,4 +1186,36 @@ html:has(.bleed, .orbit-hero) {
     opacity: 0;
     transform: translateX(24px);
   }
+}
+
+/* ── Redesign overrides (Dec 2026) ───────────────────────────────────────────
+   Unlayered on purpose: they must win over Tailwind's layered utilities. */
+
+/* No serif: markup that still asks for an italic serif or pixel accent renders upright. */
+:is([class*="font-serif"], [class*="font-pixel"]) {
+  font-style: normal;
+}
+
+/* The site sits in a plum frame: the page is 8px in from every window edge and scrolls inside
+   it. The frame is a fixed overlay (a hole whose spread shadow paints the plum), so the page
+   keeps its own scrolling and fixed navbar; the body's 8px padding keeps the first and last
+   8px out from under it. Above the navbar (z 50), below the cookie banner and dialogs (z 60+). */
+html {
+  background: var(--color-plum);
+}
+body {
+  padding: 8px;
+}
+html::after {
+  content: "";
+  position: fixed;
+  inset: 8px;
+  z-index: 55;
+  box-shadow: 0 0 0 100vmax var(--color-plum);
+  pointer-events: none;
+}
+header.fixed {
+  top: 8px;
+  right: 8px;
+  left: 8px;
 }
