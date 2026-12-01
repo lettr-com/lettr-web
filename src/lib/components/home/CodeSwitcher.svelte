@@ -118,7 +118,7 @@
 
 <div class="switcher">
 	<div class="bar">
-		<div class="tabs" bind:this={strip} role="tablist" aria-label={label}>
+		<div class="tabs" bind:this={strip} role="tablist" aria-label={label} data-markdown="skip">
 			{#each tabs as tab, i (tab.id)}
 				<button
 					bind:this={tabEls[i]}
@@ -144,7 +144,7 @@
 				data-ready={indicator.ready ? '' : undefined}
 			></span>
 		</div>
-		<label class="picker">
+		<label class="picker" data-markdown="skip">
 			<span class="sr-only">{label}: language</span>
 			<select value={activeIndex} onchange={(e) => select(Number(e.currentTarget.value), 'select')}>
 				{#each tabs as tab, i (tab.id)}<option value={i}>{tab.label}</option>{/each}
