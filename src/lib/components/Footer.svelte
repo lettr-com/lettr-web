@@ -12,6 +12,9 @@
 
 	let registerHref: string = $state(registerUrl);
 
+	const wordmarkPath =
+		'M55.4609 15.4534H51.9756V10.137H55.4609V15.4534ZM67.4053 15.4534H63.9209V10.137H67.4053V15.4534ZM50.5371 6.13599H41.3896V8.10376H48.9297V10.6526H41.3896V12.7727L41.3887 12.7737H50.7246V15.4426H37.9531V3.46704H50.5371V6.13599ZM84.1914 3.46704C87.2512 3.46704 89.6277 4.81888 89.6279 7.55591C89.6279 9.55745 88.3629 10.8233 86.4824 11.3704L90.0049 15.4426H85.9521L82.7891 11.6614H79.2676V15.4426H75.7959V3.46704H84.1914ZM29.5 12.637H36.6406V15.4417H26.0117V3.46704H29.5V12.637ZM62.5967 6.10767H58.9453V10.136H55.4609V6.10767H51.9678V3.44849H62.5967V6.10767ZM74.5371 3.44849V6.10767H70.8867V10.136H67.4014V6.10767H63.9082V3.44849H74.5371ZM79.25 9.13013H83.9346C85.1832 9.13007 86.0887 8.78776 86.0889 7.62524C86.0889 6.46252 85.1833 6.12042 83.9346 6.12036H79.25V9.13013Z';
+
 	interface FooterCta {
 		title: string;
 		accent: string;
@@ -112,11 +115,12 @@
 </script>
 
 <footer class="relative overflow-hidden bg-[#23020b] text-white">
-	<div class="mx-auto max-w-wide px-6 pt-14 md:pt-24">
+	<div class="mx-auto max-w-page px-6 pt-14 md:pt-24">
 		<!-- CTA -->
 		<div id="signup" class="flex flex-col gap-6 pb-9 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-16">
 			<div class="flex flex-col gap-3 md:gap-4">
-				<h3 class="m-0 flex flex-col type-h1 text-white">
+				<!-- One flowing sentence, so "to" never ends a line (redesign, 1 Dec). -->
+				<h3 class="m-0 type-h1 text-white">
 					{cta.title}
 					<em class="type-accent-pixel leading-[1.15] text-primary-outline">{cta.accent}</em>
 				</h3>
@@ -192,18 +196,30 @@
 		</div>
 	</div>
 
-	<!-- Giant tonal wordmark (type only), with flames licking up through it -->
-	<div class="relative h-[96px] overflow-hidden md:h-[210px]" aria-hidden="true">
-		<div class="mx-auto max-w-wide px-6">
-			<svg class="block h-auto w-full" viewBox="26 3.4 64 12.1" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<path d="M55.4609 15.4534H51.9756V10.137H55.4609V15.4534ZM67.4053 15.4534H63.9209V10.137H67.4053V15.4534ZM50.5371 6.13599H41.3896V8.10376H48.9297V10.6526H41.3896V12.7727L41.3887 12.7737H50.7246V15.4426H37.9531V3.46704H50.5371V6.13599ZM84.1914 3.46704C87.2512 3.46704 89.6277 4.81888 89.6279 7.55591C89.6279 9.55745 88.3629 10.8233 86.4824 11.3704L90.0049 15.4426H85.9521L82.7891 11.6614H79.2676V15.4426H75.7959V3.46704H84.1914ZM29.5 12.637H36.6406V15.4417H26.0117V3.46704H29.5V12.637ZM62.5967 6.10767H58.9453V10.136H55.4609V6.10767H51.9678V3.44849H62.5967V6.10767ZM74.5371 3.44849V6.10767H70.8867V10.136H67.4014V6.10767H63.9082V3.44849H74.5371ZM79.25 9.13013H83.9346C85.1832 9.13007 86.0887 8.78776 86.0889 7.62524C86.0889 6.46252 85.1833 6.12042 83.9346 6.12036H79.25V9.13013Z" fill="#4a0f22" />
-			</svg>
-		</div>
-		<div class="absolute inset-x-0 bottom-0 md:hidden">
-			<DitherEdge mode="fire" color="#ec104b" placement="inside" height={64} cell={6} />
-		</div>
-		<div class="absolute inset-x-0 bottom-0 hidden md:block">
-			<DitherEdge mode="fire" color="#ec104b" placement="inside" height={140} cell={8} />
+	<!-- The wordmark is made of the dither (redesign, 1 Dec): an even field, the same density top to
+	     bottom, in crimson, slow, in 10px cells (6 on phones), masked to the letter shapes
+	     (static/home/lettr-wordmark.svg). The invisible SVG sizes it. -->
+	<div class="relative overflow-hidden pb-6 md:pb-10" aria-hidden="true">
+		<div class="mx-auto max-w-page px-6">
+			<div class="relative">
+				<svg class="invisible block h-auto w-full" viewBox="26 3.4 64 12.1" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d={wordmarkPath} />
+				</svg>
+				<div class="wordmark-dither absolute inset-0 overflow-hidden">
+					<div class="absolute inset-0 md:hidden">
+						<DitherEdge mode="field" color="#ec104b" placement="inside" height={72} cell={6} speed={0.2} />
+					</div>
+					<div class="absolute inset-0 hidden md:block">
+						<DitherEdge mode="field" color="#ec104b" placement="inside" height={240} cell={10} speed={0.2} />
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
 </footer>
+
+<style>
+	.wordmark-dither {
+		mask: url('/home/lettr-wordmark.svg') center / 100% 100% no-repeat;
+	}
+</style>

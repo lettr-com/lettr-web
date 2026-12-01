@@ -28,7 +28,7 @@
 	const PAD = 4;
 	const MINOR = 3;
 	// the fill is solid for SOLID px behind the knob, then thins out in ordered dither towards the start
-	const CELL = 3;
+	const CELL = 6;
 	const SOLID = 40;
 	const FLOOR = 0.3;
 	const BAYER = [

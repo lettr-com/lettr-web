@@ -182,13 +182,13 @@
 				<div class="divide-y divide-border/30">
 					{#each dnsRecords as record}
 						<div class="px-5 py-4">
-							<div class="flex items-center justify-between">
-								<div class="flex items-center gap-3">
-									<span class="w-14 font-code text-xs font-semibold text-primary">{record.type}</span>
-									<span class="font-code text-xs text-muted">{record.record}</span>
+							<div class="flex items-center justify-between gap-3">
+								<div class="flex min-w-0 items-center gap-3">
+									<span class="w-14 shrink-0 font-code text-xs font-semibold text-primary">{record.type}</span>
+									<span class="truncate font-code text-xs text-muted">{record.record}</span>
 								</div>
 								<span
-									class="text-[10px] font-semibold uppercase tracking-wider {record.status === 'verified'
+									class="shrink-0 text-[10px] font-semibold uppercase tracking-wider {record.status === 'verified'
 										? 'text-green-600'
 										: 'text-amber-500'}"
 								>

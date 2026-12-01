@@ -15,11 +15,23 @@
 		cell?: number;
 		/** `above` sits over the top of its parent, `inside` hugs the parent's bottom edge. */
 		placement?: 'above' | 'inside';
-		/** `wave` is a ragged edge, `fire` licks upward in flickering tongues. */
-		mode?: 'wave' | 'fire';
+		/** `wave` is a ragged edge, `fire` licks upward in flickering tongues, `field` is an even shimmer. */
+		mode?: 'wave' | 'fire' | 'field';
+		/** Animation speed; 1 is the default pace, lower is slower. */
+		speed?: number;
+		/** Extra fill for `fire`, 0 to about 0.3; higher is denser. */
+		density?: number;
 	}
 
-	let { color = '#23020B', height = 24, cell = 6, placement = 'above', mode = 'wave' }: Props = $props();
+	let {
+		color = '#23020B',
+		height = 24,
+		cell = 6,
+		placement = 'above',
+		mode = 'wave',
+		speed = 1,
+		density = 0
+	}: Props = $props();
 
 	const BAYER = [
 		0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60,
@@ -48,12 +60,24 @@
 		}
 
 		function render(now: number) {
-			const t = reducedMotion ? 0 : (now - start) / 1000;
+			const t = reducedMotion ? 0 : ((now - start) / 1000) * speed;
 			ctx!.clearRect(0, 0, cols, rows);
 			ctx!.fillStyle = color;
 			for (let y = 0; y < rows; y++) {
 				const base = (y + 0.5) / rows; // 0 at the top, 1 at the bottom
 				for (let x = 0; x < cols; x++) {
+					if (mode === 'field') {
+						// the same density top to bottom; slow overlapping waves only move which cells are lit
+						const v =
+							0.45 +
+							density +
+							Math.sin(x * 0.37 + t * 1.3) * 0.16 +
+							Math.sin(y * 0.53 - t * 0.9 + x * 0.11) * 0.14 +
+							Math.sin((x + y) * 0.21 + t * 0.7) * 0.1;
+						const threshold = (BAYER[(y & 7) * 8 + (x & 7)] + 0.5) / 64;
+						if (v > threshold) ctx!.fillRect(x, y, 1, 1);
+						continue;
+					}
 					if (mode === 'fire') {
 						// each column has a flame tip that flickers; heat grows towards the base
 						const tip =
@@ -64,7 +88,7 @@
 						const heat = Math.max(0, (base - tip) / (1 - tip));
 						const flicker = Math.sin(y * 1.7 - t * 6 + x * 0.6) * 0.07;
 						const threshold = (BAYER[(y & 7) * 8 + (x & 7)] + 0.5) / 64;
-						if (y >= rows - 1 || heat * 0.95 + flicker > threshold) ctx!.fillRect(x, y, 1, 1);
+						if (y >= rows - 1 || heat * 0.95 + flicker + density > threshold) ctx!.fillRect(x, y, 1, 1);
 						continue;
 					}
 					const wave =

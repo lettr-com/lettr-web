@@ -371,6 +371,27 @@
 	});
 </script>
 
+{#snippet pricingLink(spacing: string)}
+	<a
+		href={pricingHref}
+		aria-current={current === 'pricing' ? 'page' : undefined}
+		class="group relative flex h-10 items-center gap-2 {spacing} text-sm font-semibold transition-colors {focusRing} {current ===
+		'pricing'
+			? 'text-primary'
+			: 'text-surface hover:text-primary'}"
+		onclick={() => trackLink({ label: 'Pricing', href: pricingHref }, 'top_level', null)}
+	>
+		<span
+			class="size-1.5 bg-primary transition-transform duration-150 group-hover:rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+			aria-hidden="true"
+		></span>
+		Pricing
+		{#if current === 'pricing'}
+			<span class="absolute inset-x-0 -bottom-2.5 hidden h-0.5 bg-primary lg:block" aria-hidden="true"></span>
+		{/if}
+	</a>
+{/snippet}
+
 <header bind:this={header} class="fixed inset-x-0 top-0 z-50" onfocusout={handleHeaderFocusOut}>
 	<nav
 		aria-label="Main"
@@ -424,31 +445,16 @@
 							</button>
 						</li>
 					{/each}
+					<!-- Pricing sits with the main links on desktop (redesign, 1 Dec), keeping its bullet. -->
+					<li class="flex h-[59px] items-center">
+						{@render pricingLink('px-3')}
+					</li>
 				</ul>
 			</div>
 
 			<div class="flex items-center gap-1.5 lg:gap-5">
-				<a
-					href={pricingHref}
-					aria-current={current === 'pricing' ? 'page' : undefined}
-					class="group relative flex h-10 items-center gap-2 px-2 text-sm font-semibold transition-colors lg:px-1 {focusRing} {current ===
-					'pricing'
-						? 'text-primary'
-						: 'text-surface hover:text-primary'}"
-					onclick={() => trackLink({ label: 'Pricing', href: pricingHref }, 'top_level', null)}
-				>
-					<span
-						class="size-1.5 bg-primary transition-transform duration-150 group-hover:rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
-						aria-hidden="true"
-					></span>
-					Pricing
-					{#if current === 'pricing'}
-						<span class="absolute inset-x-0 -bottom-2.5 hidden h-0.5 bg-primary lg:block" aria-hidden="true"
-						></span>
-					{/if}
-				</a>
-
-				<span class="hidden h-5 w-px bg-[#E3DCDF] lg:block" aria-hidden="true"></span>
+				<!-- On phones the main links live in the menu, so Pricing stays in the top bar there. -->
+				{@render pricingLink('px-2 lg:hidden')}
 
 				<a
 					href={signInHref}

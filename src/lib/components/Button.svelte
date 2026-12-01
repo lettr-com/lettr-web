@@ -52,7 +52,8 @@
 	const sizes = {
 		sm: 'h-9 px-4 text-sm leading-5 font-semibold [&_svg]:size-4',
 		md: 'h-12 min-w-[180px] px-6 text-base font-bold [&_svg]:size-4',
-		lg: 'h-17 min-w-[210px] px-8 text-lg font-bold sm:h-19 sm:min-w-[240px] sm:px-10 sm:text-xl [&_svg]:size-5'
+		// Full width on phones (redesign, Dec 2026): a large call to action spans its column there.
+		lg: 'h-17 w-full min-w-[210px] px-8 text-lg font-bold sm:h-19 sm:w-auto sm:min-w-[240px] sm:px-10 sm:text-xl [&_svg]:size-5'
 	};
 	const classes = $derived(`${baseClasses} ${sizes[size]} ${variants[variant]} ${className}`);
 </script>

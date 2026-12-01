@@ -27,12 +27,11 @@ Single-property utilities still override a role (`leading-none`, `text-white`, `
 - **Zalando Sans SemiExpanded** (`font-heading`): headings and display, weight 400 only. The roles enforce this; do not add `font-medium`/`font-semibold` to Zalando text.
 - **Manrope** (`font-body`): body and interface. 600–700 for emphasis and buttons.
 - **DM Mono** (`font-code`): code, terminals, tabular numbers.
-- **Redaction** (`font-serif`): the smooth editorial accent, always italic.
-- **Redaction 20** (`font-pixel`): the only pixelated Redaction cut. Cuts 10, 35, 50, 70 and 100 are not loaded and must not be added. Use it for one accent per view at most (Framework section, Laravel hero, footer CTA).
+- **No serif** (redesign, Dec 2026): `font-serif` and `font-pixel` point at the heading face, so older markup renders in Zalando, upright. Do not add Redaction back.
 
 ### The accent
 
-`type-accent` (Redaction italic) and `type-accent-pixel` (Redaction 20 italic) size themselves from the heading they sit in: 1.1× in h1–h6, 1.15× inside `type-display` (the display role sets `--accent-scale`). An accent therefore never carries its own font size. Start a pink accent phrase on its own line (`block`), as the homepage does.
+`type-accent` and `type-accent-pixel` are the heading phrase in its own face, size and spacing, upright; only colour sets it apart. On the homepage only the hero heading keeps a coloured accent.
 
 ### Illustrations are exempt
 
@@ -41,7 +40,7 @@ Product UI drawn in Svelte (editor previews, branded emails, the version-history
 ## Spacing and layout
 
 - Tailwind's 4px unit stays. Layout uses even steps (the 8px grid): 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 128. Compact UI and optical fixes may use 4px steps. No odd or off-grid values (18, 22, 26, 30px) outside illustrations.
-- Section padding: `section-y` (56 → 96px) is the default; `section-y-sm` (40 → 64px) for strips; `section-y-lg` (64 → 128px) for editorial sections. The Laravel page keeps its own 120/136px tops, which are on the 8px grid.
+- Section padding: `section-y` (48 → 64px) is the default; `section-y-sm` (40 → 64px) for strips; `section-y-lg` (80 → 128px) for editorial sections. The Laravel page keeps its own 120/136px tops, which are on the 8px grid.
 - `stack-section`: the gap between a section's heading block and its content (40 → 56px).
 - Containers: `max-w-page` 1200 (the frame), `max-w-wide` 1100, `max-w-content` 820 (centred hero), `max-w-measure` 640 (lead paragraphs), `max-w-article` 550 (article body). Page gutter `px-gutter` 24px.
 - Elevation: flat by default; `shadow-panel`, `shadow-float`, `shadow-offset` are the three shadows the site uses.

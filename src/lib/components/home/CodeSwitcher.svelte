@@ -314,6 +314,11 @@
 		display: inline-grid;
 		place-items: center;
 	}
+	/* "Copy" and "Copied" share one slot as wide as "Copied"; starting the words at its left edge
+	   keeps "Copy" 6px from the icon instead of centred with slack before it. */
+	.swap + .swap {
+		justify-items: start;
+	}
 	.swap > :global(*) {
 		grid-area: 1 / 1;
 		transition:
