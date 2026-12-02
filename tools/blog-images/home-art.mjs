@@ -168,24 +168,6 @@ const scenes = {
     palette: "green",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
-  "card-document-green": {
-    object: "document",
-    rotate: 6,
-    palette: "green",
-    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
-  },
-  "card-bell-green": {
-    object: "bell",
-    rotate: 8,
-    palette: "green",
-    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
-  },
-  "card-chart-green": {
-    object: "bar-chart",
-    rotate: -6,
-    palette: "green",
-    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
-  },
   "card-shield-green": {
     object: "shield",
     rotate: 0,
