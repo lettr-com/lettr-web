@@ -22,10 +22,11 @@
 	 * Facts: $lib/data/emailMarketing. Both hero buttons keep the campaigns_hero placement.
 	 * Owner review (2 Dec): green throughout, the hero on forest with the larger campaign editor peeking
  * from its bottom edge, and the facts as a horizontal card under it.
- * SEO data (title, description, JSON-LD) is unchanged: it changes only with the owner's OK.
+ * SEO data: the description is growth's wording, approved by the owner on 2 Dec 2026 (drops the
+ * unbuilt "automations"); the title and JSON-LD name are unchanged.
 	 */
 	const metaDescription =
-		'Run marketing campaigns from the same platform as your transactional email: drag-and-drop editor, contact lists, segmentation, and automations.';
+		'Run marketing campaigns from the same platform as your transactional email: drag-and-drop editor, contact lists, segments and multilingual sends.';
 
 	// Campaigns are the green side of the brand (owner, 2 Dec 2026): sections set the primary tokens to
 	// the campaign greens. The pricing calculator keeps crimson, since its first slider is transactional.
