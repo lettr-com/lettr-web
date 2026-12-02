@@ -105,8 +105,20 @@
      marketing green for the accents), from right under the navigation, with the campaign editor rising
      from its bottom edge, cropped by it. The green button keeps white text (owner: it reads more
      naturally than dark text, despite the lower measured contrast). -->
-<section aria-labelledby="marketing-title" class="bleed bg-forest pt-page" style={green}>
-	<div class="mx-auto flex max-w-page flex-col px-6">
+<section aria-labelledby="marketing-title" class="relative overflow-hidden bleed bg-forest pt-page" style={green}>
+	<!-- The marketing mark from the homepage's Marketing card, huge and faint in the empty right half,
+	     behind the editor (owner, 2 Dec 2026). Hidden on phones, where it would sit behind the copy. -->
+	<svg
+		viewBox="-67 -67 150 150"
+		class="pointer-events-none absolute top-24 left-1/2 hidden size-[640px] translate-x-[8%] opacity-[0.14] md:block lg:size-[760px]"
+		aria-hidden="true"
+	>
+		<path
+			d="M8 45.5L-29.5 83-67 45.5-29.5 8 8 45.5ZM83 45.5L45.5 83 8 45.5 45.5 8 83 45.5ZM8-29.5L-29.5 8-67-29.5-29.5-67 8-29.5ZM83-29.5L45.5 8 8-29.5 45.5-67 83-29.5Z"
+			fill="var(--color-green)"
+		/>
+	</svg>
+	<div class="relative mx-auto flex max-w-page flex-col px-6">
 		<div class="flex flex-col items-start gap-6">
 			<h1 id="marketing-title" class="m-0 flex flex-col items-start type-display text-white">
 				Email marketing for SaaS,
