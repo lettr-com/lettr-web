@@ -23,7 +23,7 @@
 	 * Owner review (2 Dec): green throughout, the hero on forest with the larger campaign editor peeking
  * from its bottom edge, and the facts as a horizontal card under it.
  * SEO data: the description is growth's wording, approved by the owner on 2 Dec 2026 (drops the
- * unbuilt "automations"); the title and JSON-LD name are unchanged.
+ * unbuilt "automations"); the title swaps its long dash for "|" (owner OK, same day); the JSON-LD name is unchanged.
 	 */
 	const metaDescription =
 		'Run marketing campaigns from the same platform as your transactional email: drag-and-drop editor, contact lists, segments and multilingual sends.';
@@ -86,7 +86,7 @@
 </script>
 
 <Seo
-	title="Email Marketing & Campaigns — Lettr"
+	title="Email Marketing & Campaigns | Lettr"
 	description={metaDescription}
 	ogDescription="Run marketing campaigns from the same platform that sends your transactional email."
 />
