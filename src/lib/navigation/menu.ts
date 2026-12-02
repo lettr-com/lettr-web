@@ -65,6 +65,11 @@ const productMenu: NavMenu = {
           description: "Parse replies by webhook",
           href: "/inbound-email-api/",
         },
+        {
+          label: "Free email API",
+          description: "3,000 a month, no card",
+          href: "/free-email-api/",
+        },
       ],
     },
     {
@@ -110,11 +115,6 @@ const productMenu: NavMenu = {
           label: "MCP server",
           description: "Lettr in Claude and Cursor",
           href: "/platform/mcp/",
-        },
-        {
-          label: "Multi-region sending",
-          description: "Nearest data center",
-          href: "/channels/email/",
         },
       ],
     },
