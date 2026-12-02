@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
 	import Seo from '$lib/components/Seo.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
@@ -189,62 +188,45 @@
 	</div>
 </section>
 
-<section aria-labelledby="pick-heading" class="section-y-sm flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
-		<h2 id="pick-heading" class="type-h2 m-0 text-surface">Which tool are you comparing?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">Features and prices from each provider's own pages, with the date we checked.</p>
+<!-- Card design A (owner and growth pick, 2 Dec; Postmark /compare pattern): the visitor picks the tool they use today, right under the hero.
+     Hover lightens the tile to white and underlines the name; no outline, text colours never change. -->
+<section aria-labelledby="pick-heading" class="pb-10">
+	<div class="flex flex-col gap-6 bg-white p-6 md:p-8">
+		<h2 id="pick-heading" class="type-h5 m-0 text-center text-surface">Which tool do you use today?</h2>
+		<ul class="m-0 grid list-none grid-cols-2 gap-2 p-0 md:grid-cols-3 lg:grid-cols-6">
+			{#each providerList as provider (provider.slug)}
+				{@const savings = maxSavings(provider)}
+				<li class="flex">
+					<a
+						href="/compare/{provider.slug}/"
+						class="group flex w-full flex-col items-center gap-3 bg-background px-4 py-6 text-center transition-colors hover:bg-primary-soft"
+						onclick={() => trackProviderClick(provider.slug, provider.name, savings)}
+					>
+						<img src={provider.logo} alt="" class="size-8 {provider.slug === 'resend' ? 'scale-[1.8]' : ''}" />
+						<span class="type-h6 text-surface underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-surface">{provider.name}</span>
+						{#if savings > 0}
+							<span class="text-xs text-primary-strong">Up to {savings}% cheaper</span>
+						{/if}
+					</a>
+				</li>
+			{/each}
+		</ul>
+		<div class="flex flex-col items-center gap-3 border-t border-hairline pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
+			<p class="m-0 text-sm text-subtle">Percentages are the lower monthly price for sending email, from each comparison's price table.</p>
+			<p class="m-0 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-subtle">
+				<span>Roundups:</span>
+				{#each guides as guide (guide.slug)}
+					<a
+						href="/compare/{guide.slug}/"
+						class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+						onclick={() => trackGuideClick(guide.slug, guide.title)}
+					>
+						{guide.title}
+					</a>
+				{/each}
+			</p>
+		</div>
 	</div>
-	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
-		{#each providerList as provider (provider.slug)}
-			{@const savings = maxSavings(provider)}
-			<li class="flex">
-				<!-- Card B from the lab round (owner pick, 2 Dec): both logos on a plum stage after beehiiv and
-				     Kajabi, the saving spelled out in the footer. Hover lightens the stage and underlines Compare; text colours never change. -->
-				<a
-					href="/compare/{provider.slug}/"
-					class="group flex w-full flex-col bg-white"
-					onclick={() => trackProviderClick(provider.slug, provider.name, savings)}
-				>
-					<span class="flex h-42 items-center justify-center bg-plum transition-colors group-hover:bg-plum-raised">
-						<!-- data-markdown="skip" keeps typeset from turning the space after "vs" into an extra grid item. -->
-						<span class="inline-grid grid-cols-[72px_48px_72px] items-center" aria-hidden="true" data-markdown="skip">
-							<span class="flex size-18 items-center justify-center bg-white">
-								<span class="size-9 bg-primary [mask:url(/images/logos/lettr-icon.svg)_center/contain_no-repeat]"></span>
-							</span>
-							<span class="text-center text-sm text-white/70">vs</span>
-							<span class="flex size-18 items-center justify-center bg-white">
-								<img src={provider.logo} alt="" class="size-9 {provider.slug === 'resend' ? 'scale-[1.8]' : ''}" />
-							</span>
-						</span>
-					</span>
-					<span class="flex flex-1 flex-col gap-2 p-6">
-						<span class="type-h5 text-surface">Lettr vs {provider.name}</span>
-						<span class="text-base leading-[1.6] text-subtle">{provider.tagline}</span>
-					</span>
-					<span class="flex items-center justify-between gap-4 border-t border-hairline px-6 py-4">
-						<span class="text-sm text-surface">{savings > 0 ? `Up to ${savings}% cheaper to send email` : 'See how they compare'}</span>
-						<span class="flex items-center gap-1 text-sm font-semibold text-primary underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-primary">
-							Compare
-							<ArrowRightIcon size={16} class="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-						</span>
-					</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
-	<p class="m-0 text-sm text-subtle">Percentages are the lower monthly price for sending email, from each comparison's price table.</p>
-	<p class="m-0 flex flex-wrap gap-x-6 gap-y-2 text-base text-subtle">
-		<span>Roundups:</span>
-		{#each guides as guide (guide.slug)}
-			<a
-				href="/compare/{guide.slug}/"
-				class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
-				onclick={() => trackGuideClick(guide.slug, guide.title)}
-			>
-				{guide.title}
-			</a>
-		{/each}
-	</p>
 </section>
 
 <!-- Free plans side by side (growth review, 2 Dec): Google shows the site for long "free transactional

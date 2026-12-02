@@ -233,7 +233,7 @@ export const providers: Record<string, ProviderData> = {
       },
     ],
     seo: {
-      title: "Lettr vs Resend: Pricing, Features and EU Data | Lettr",
+      title: "Lettr vs Resend: A Cheaper Resend Alternative | Lettr",
       description:
         "Lettr vs Resend, checked December 2026: Lettr costs {range} less for transactional email and stores account data in the EU. Resend has automations.",
     },
@@ -289,7 +289,7 @@ export const providers: Record<string, ProviderData> = {
       },
     ],
     seo: {
-      title: "Lettr vs Postmark: Pricing and Features Compared | Lettr",
+      title: "Lettr vs Postmark: A Cheaper Postmark Alternative | Lettr",
       description:
         "Lettr vs Postmark, checked December 2026: Lettr costs {range} less, adds campaigns and a visual editor, and stores account data in the EU.",
     },
@@ -401,7 +401,7 @@ export const providers: Record<string, ProviderData> = {
       },
     ],
     seo: {
-      title: "Lettr vs Mailgun: Pricing and Features Compared | Lettr",
+      title: "Lettr vs Mailgun: A Cheaper Mailgun Alternative | Lettr",
       description:
         "Lettr vs Mailgun, checked December 2026: Lettr costs {range} less and adds campaigns for your team. Mailgun has email validation and a US or EU region.",
     },
@@ -452,7 +452,7 @@ export const providers: Record<string, ProviderData> = {
     priceNote: "MailerSend: Starter plan, billed monthly (the page defaults to yearly).",
     faqs: [],
     seo: {
-      title: "Lettr vs MailerSend: Pricing and Features Compared | Lettr",
+      title: "Lettr vs MailerSend: Cheaper MailerSend Alternative | Lettr",
       description:
         "Lettr vs MailerSend, checked December 2026: Lettr costs {range} less and adds campaigns in the same account. MailerSend adds SMS and WhatsApp.",
     },
