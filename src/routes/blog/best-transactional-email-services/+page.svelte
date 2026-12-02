@@ -22,7 +22,7 @@
 	author={{ name: 'Erik Vlčák', role: 'Head of Customer Engineering', avatar: '/images/authors/erik.jpg' }}
 	date="June 29, 2026"
 	datetime="2026-06-29"
-	dateModified="2026-09-03"
+	dateModified="2026-12-02"
 	readTime="11 min read"
 	slug="best-transactional-email-services"
 >
@@ -35,20 +35,25 @@
 		pricing, what each is genuinely good at, and where each falls short.
 	</Lead>
 
-	<Callout variant="info" title="TL;DR">
+	<Callout variant="info" title="The short answer">
 		<TldrList>
 			<li>
-				<strong>Amazon SES is the cheapest and the most work</strong>: roughly $10 a month at
+				<strong>Cheapest, if you have engineering time:</strong> Amazon SES, about $10 a month for
 				100,000 emails, with bounce handling, analytics, and templates left for you to build.
 			</li>
 			<li>
-				<strong>Postmark has the strongest deliverability track record and the highest per-email
-				price</strong> among mainstream providers, at roughly $134 a month for 100,000 emails.
+				<strong>Best value with the tooling included:</strong> Lettr and Mailtrap ($30 for 100,000),
+				then SendGrid ($34.95) and Resend ($35). The differences are analytics depth, templates,
+				and support.
 			</li>
 			<li>
-				<strong>A broad middle tier costs a third of Postmark</strong>: Lettr ($30), Mailtrap ($30), Resend
-				($35), and SendGrid ($34.95) all cover 100,000 emails a month; the differences are analytics
-				depth, template tooling, and support.
+				<strong>Best measured deliverability:</strong> SMTP2GO (95.5% inbox placement in an
+				independent 2026 test) and Postmark, which costs the most here at $115 for up to 125,000
+				emails.
+			</li>
+			<li>
+				<strong>Modern JavaScript stack:</strong> Resend. <strong>EU data residency:</strong>
+				Mailgun's EU region. <strong>One cheap tool for marketing and transactional:</strong> Brevo.
 			</li>
 		</TldrList>
 	</Callout>
@@ -56,7 +61,7 @@
 	<Paragraph>
 		One disclosure up front: Lettr is our product, so its entry below is the vendor's own case.
 		Every price and test result for the other nine comes from their public pricing pages and
-		named third-party tests, checked in July 2026.
+		named third-party tests. Prices were last checked on 2 December 2026.
 	</Paragraph>
 
 	<Heading level={2}>What to compare before the price</Heading>
@@ -104,10 +109,11 @@
 	<Heading level={2}>Pricing at a glance</Heading>
 
 	<Paragraph>
-		Monthly prices for two common volumes, plus each service's free tier, as published in July
-		2026. <strong>Free tiers have been shrinking across the industry</strong> (SendGrid removed
-		its entirely, MailerSend cut its from 3,000 to 500 emails), so treat this column as the most
-		volatile.
+		Monthly prices for two common volumes on the cheapest plan that covers them, plus each
+		service's free tier, checked on 2 December 2026 (monthly billing, USD). <strong>Free tiers
+		have been shrinking across the industry</strong> (SendGrid removed its entirely, MailerSend
+		cut its from 3,000 to 500 emails, and Amazon SES replaced its free emails with general AWS
+		credits), so treat that column as the most volatile.
 	</Paragraph>
 
 	<div class="table-scroll">
@@ -123,13 +129,13 @@
 			<tbody>
 				<tr>
 					<td>Amazon SES</td>
-					<td>3,000/mo, first 12 months only</td>
+					<td>None (new AWS accounts get general credits)</td>
 					<td>~$5</td>
 					<td>~$10</td>
 				</tr>
 				<tr>
 					<td>Lettr</td>
-					<td>3,000/mo</td>
+					<td>3,000/mo (100/day)</td>
 					<td>$15</td>
 					<td>$30</td>
 				</tr>
@@ -140,46 +146,46 @@
 					<td>$30</td>
 				</tr>
 				<tr>
-					<td>Resend</td>
-					<td>3,000/mo (100/day)</td>
-					<td>$20</td>
-					<td>$35</td>
-				</tr>
-				<tr>
 					<td>SendGrid</td>
 					<td>None (60-day trial)</td>
 					<td>$19.95</td>
 					<td>$34.95</td>
 				</tr>
 				<tr>
-					<td>Mailgun</td>
-					<td>100/day</td>
+					<td>Resend</td>
+					<td>3,000/mo (100/day)</td>
+					<td>$20</td>
 					<td>$35</td>
-					<td>$90</td>
 				</tr>
 				<tr>
 					<td>MailerSend</td>
 					<td>500/mo</td>
 					<td>$35</td>
-					<td>from $110 (Professional)</td>
+					<td>$68 (Starter)</td>
+				</tr>
+				<tr>
+					<td>Mailgun</td>
+					<td>100/day</td>
+					<td>$35</td>
+					<td>$75 (Foundation)</td>
+				</tr>
+				<tr>
+					<td>SMTP2GO</td>
+					<td>1,000/mo (200/day)</td>
+					<td>$30 (Starter)</td>
+					<td>$75 (Professional)</td>
 				</tr>
 				<tr>
 					<td>Brevo</td>
 					<td>300/day</td>
-					<td>Starter, sliding scale</td>
-					<td>$69 (Starter)</td>
-				</tr>
-				<tr>
-					<td>SMTP2GO</td>
-					<td>1,000/mo</td>
-					<td>~$50 (Starter + overage)</td>
-					<td>$75 (Professional)</td>
+					<td>$56 (Starter)</td>
+					<td>$82 (Starter)</td>
 				</tr>
 				<tr>
 					<td>Postmark</td>
 					<td>100/mo</td>
-					<td>~$68.50 (Pro)</td>
-					<td>~$133.50 (Pro)</td>
+					<td>$55 (Basic)</td>
+					<td>$115 (Basic, up to 125k)</td>
 				</tr>
 			</tbody>
 		</table>
@@ -195,17 +201,19 @@
 		<strong>per-email statistics</strong>: opens, clicks, bounces, and delivery state are stored
 		and searchable for every individual message, not aggregated into daily counters. Templates
 		are built in the Topol drag-and-drop editor with a full template language (conditionals,
-		loops, snippets), tracking domains run over HTTPS, and deliverability alerts report sudden
-		bounce-rate jumps and blocklist appearances as they happen.
+		loops, snippets), and tracking domains run over HTTPS.
 	</Paragraph>
 
 	<Paragraph>
 		Marketing email is included rather than a separate product: Audiences and Campaigns run in
-		the same account on <strong>separate sending streams</strong>, so campaign complaints never
-		touch transactional reputation. The free tier is 3,000 emails a month with no expiry, and
-		paid pricing ($15 for 50,000, $30 for 100,000) sits at roughly half of Mailgun and a quarter
-		of Postmark. The <a href="/pricing/">pricing page</a> has the full ladder. The honest
+		the same account on <strong>separate sending streams</strong>, with campaigns on their own
+		subdomain and their own queue, so a large campaign doesn't hold up or drag down a password
+		reset. The free tier is 3,000 emails a month (up to 100 a day) with no expiry, and
+		paid pricing ($15 for 50,000, $30 for 100,000) sits at less than half of Mailgun and about a
+		quarter of Postmark. The <a href="/pricing/">pricing page</a> has the full ladder. The honest
 		tradeoff: Lettr is younger than the incumbents, which is also why it is priced under them.
+		The quickest way to judge it is to
+		<a href="https://app.lettr.com/register">create a free account</a> and send a real message.
 	</Paragraph>
 
 	<Heading level={3} id="Mailtrap">Mailtrap</Heading>
@@ -232,8 +240,8 @@
 		speed</strong>, and independent tests keep confirming it: Mailtrap's 2026 comparison
 		measured it highest of the services tested at 83.3% inbox placement. Message Streams keep
 		transactional and broadcast traffic on separate IP pools by design. The price reflects the
-		reputation: roughly $133.50 a month at 100,000 emails on the Pro plan, and a dedicated IP
-		requires 300,000 emails a month plus $50. Since the ActiveCampaign acquisition, reviews
+		reputation: $115 a month for up to 125,000 emails on Basic, or about $125.50 at 100,000 on
+		Pro, and a dedicated IP requires 300,000 emails a month on Pro or higher, from $50 per IP. Since the ActiveCampaign acquisition, reviews
 		increasingly mention stricter account approval and slower support, a shift from its
 		Wildbit-era reputation. See how it stacks up against Lettr feature by feature on the
 		<a href="/compare/postmark/">Postmark comparison</a>.
@@ -259,7 +267,8 @@
 		Mailgun remains a developer favorite for its API, routing, and validation tooling, and it is
 		one of the clearest choices for <strong>EU data residency</strong>, with a dedicated EU region
 		where message data never leaves the region. Pricing has crept upward since the Sinch
-		acquisition ($35 at 50,000, $90 at 100,000 on Scale), log retention is short on lower tiers
+		acquisition ($35 at 50,000 and $75 at 100,000 on Foundation, which includes a dedicated IP at
+		that volume), log retention is short on lower tiers
 		(1 to 5 days), and review sites echo the same acquisition-era support complaints as SendGrid.
 		Feature comparison: <a href="/compare/mailgun/">Mailgun vs. Lettr</a>.
 	</Paragraph>
@@ -286,8 +295,8 @@
 		experience: a clean API, official SDKs in nine languages, React Email for templates-in-code,
 		and a 3,000-email monthly free tier. It also picked up much of SendGrid's departing free-tier
 		audience in 2025. The limits show up after launch: <strong>analytics are thin</strong>
-		compared to Mailgun or Postmark, data retention is 30 days outside Enterprise, and dedicated
-		IPs require the $90 Scale plan. Pricing is otherwise competitive at $20 for 50,000 and $35
+		compared to Mailgun or Postmark, data retention is 30 days outside Enterprise, and a
+		dedicated IP is a $30 add-on to the $90 Scale plan. Pricing is otherwise competitive at $20 for 50,000 and $35
 		for 100,000. The <a href="/compare/resend/">Resend comparison</a> details where the two
 		products differ.
 	</Paragraph>
@@ -308,8 +317,8 @@
 
 	<Paragraph>
 		Brevo (formerly Sendinblue) bundles marketing and transactional email into one inexpensive
-		platform, with a perpetual 300-email-a-day free tier and 100,000 transactional emails for $69
-		on Starter. The architecture is the tradeoff: <strong>transactional mail shares
+		platform, with a perpetual 300-email-a-day free tier and 100,000 emails for $82 on Starter (a
+		$9 base plus email credits). The architecture is the tradeoff: <strong>transactional mail shares
 		infrastructure with marketing traffic</strong>, and measured placement reflects it (roughly
 		87% overall in one 2026 test, with Gmail placement as low as 72%, and slower delivery than
 		the transactional specialists). A reasonable pick when one cheap tool for everything matters
@@ -323,16 +332,17 @@
 		four-round test measured <strong>95.5% average inbox placement</strong>, and reviews
 		consistently praise its human support. The product is relay-first and simpler than
 		the API-first providers (no SSO, no HIPAA option, reporting retention 30 days on paid plans),
-		and pricing lands mid-pack: $10 for 10,000 on Starter, $75 for 100,000 on Professional with a
-		dedicated IP included. A strong fit for teams that mainly need a reliable
+		and pricing lands mid-pack: $15 for 10,000 and $30 for 50,000 on Starter, $75 for 100,000 on
+		Professional with a dedicated IP included. The free plan is 1,000 emails a month, capped at
+		200 a day. A strong fit for teams that mainly need a reliable
 		<a href="/blog/smtp-relay/">SMTP relay</a> with people answering the support inbox.
 	</Paragraph>
 
 	<Callout variant="tip" title="Where did SparkPost go?">
-		SparkPost, for years a major name on lists like this one, was acquired by MessageBird and
-		absorbed into the rebranded Bird platform as "Bird Email." The infrastructure still runs, but
-		the standalone developer-first product is gone, the old API endpoints were deprecated during
-		the migration, and most former SparkPost customers have moved to the providers above.
+		SparkPost, for years a major name on lists like this one, was acquired by MessageBird in 2021
+		and is now part of the rebranded Bird platform as Bird Email. The sending infrastructure is
+		still in service; what disappeared is the separate SparkPost brand, which is why it no longer
+		gets its own entry here.
 	</Callout>
 
 	<Heading level={2}>Which one to pick</Heading>
@@ -380,18 +390,43 @@
 			category in depth.
 		</FaqItem>
 
+		<FaqItem question="Which transactional email service has the best deliverability?">
+			<strong>SMTP2GO and Postmark have the best independent results.</strong> EmailTooltester's
+			2026 four-round test measured SMTP2GO at 95.5% average inbox placement, and Mailtrap's 2026
+			comparison put Postmark highest of the services it tested at 83.3%. The two tests used
+			different methods, so compare within a test, not across them. Placement also depends on your
+			own domain setup and list quality as much as on the provider: SPF, DKIM, DMARC and a
+			separate stream for marketing mail matter at every provider.
+		</FaqItem>
+
+		<FaqItem question="Which service delivers fastest for login codes and alerts?">
+			<strong>No provider publishes an independent, comparable delivery-time figure.</strong> Delays
+			users notice often come from the receiving side (greylisting or spam filtering) rather than
+			from the sender. For time-sensitive mail, send a test code through two or three free tiers to
+			the inboxes your users actually use, keep codes on a transactional stream that never queues
+			behind campaigns, and make retries safe with an idempotency key.
+		</FaqItem>
+
 		<FaqItem question="Which transactional email service is the cheapest?">
 			<strong>Amazon SES, at $0.10 per 1,000 emails.</strong> The price buys raw sending only;
 			bounce handling, suppression lists, analytics, and templates have to be built around it.
-			Among full-featured services, Lettr ($30) and Resend ($35) are the least expensive at
-			100,000 emails a month as of July 2026.
+			Among full-featured services, Lettr and Mailtrap ($30), SendGrid ($34.95) and Resend ($35)
+			are the least expensive at 100,000 emails a month, checked in December 2026.
+		</FaqItem>
+
+		<FaqItem question="We send about 100,000 emails a month. Which provider is the best value?">
+			<strong>Lettr or Mailtrap at $30 a month, then SendGrid ($34.95) and Resend ($35).</strong>
+			Amazon SES is cheaper at about $10, but only if you build the tooling around it. If you want a
+			dedicated IP at that volume, Mailgun Foundation and SMTP2GO Professional both include one for
+			$75 a month. Prices checked in December 2026; the table above has the full comparison.
 		</FaqItem>
 
 		<FaqItem question="Does SendGrid still have a free plan?">
 			<strong>No. SendGrid retired its free plan in May 2025.</strong> New accounts get a 60-day
 			trial capped at 100 emails a day, after which a paid plan is required. Ongoing free tiers
-			still exist at Lettr and Resend (3,000 emails a month each), Mailtrap (4,000 a month, capped
-			at 150 a day), Brevo (300 a day), and SMTP2GO (1,000 a month).
+			still exist at Lettr and Resend (3,000 emails a month each, capped at 100 a day), Mailtrap
+			(4,000 a month, capped at 150 a day), Brevo (300 a day), and SMTP2GO (1,000 a month, capped
+			at 200 a day).
 		</FaqItem>
 
 		<FaqItem question="Can a transactional email service send marketing email too?">
