@@ -86,18 +86,21 @@
 
 	const oneAccount = [
 		{
+			art: 'card-lightning-green',
 			title: 'Password resets never wait',
 			body: 'Campaigns go through their own queue, so password resets don’t line up behind a big send.',
 			href: '/email-api/',
 			link: 'Email API'
 		},
 		{
+			art: 'card-shield-green',
 			title: 'Reputations kept apart',
 			body: 'Send campaigns from their own subdomain, like news.yourapp.com, so a newsletter never touches the domain your app sends from.',
 			href: '/platform/deliverability/',
 			link: 'Deliverability'
 		},
 		{
+			art: 'card-megaphone',
 			title: 'What SaaS teams send',
 			body: 'Product updates, changelog emails, feature announcements and newsletters, next to the receipts and resets your app already sends.',
 			href: '/pricing/',
@@ -114,6 +117,13 @@
 		{ href: '/pricing/', title: 'Pricing', body: 'Emails per send, campaigns per stored contact, one invoice.' }
 	];
 </script>
+
+<!-- The card illustration: one green dithered sprite on the forest panel, as on the homepage cards. -->
+{#snippet art(name: string)}
+	<div class="relative h-40 bg-[#00301a] md:h-44" aria-hidden="true">
+		<img src="/home/art/{name}.png" alt="" width="72" height="72" loading="lazy" class="absolute inset-0 m-auto size-36 [image-rendering:pixelated]" />
+	</div>
+{/snippet}
 
 <Seo
 	title="Email Marketing & Campaigns | Lettr"
@@ -349,7 +359,9 @@
 	</div>
 	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
 		{#each contactPaths as path (path.title)}
-			<li class="flex flex-col gap-4 bg-white p-6 md:p-8">
+			<li class="flex flex-col bg-white">
+				{@render art(path.art)}
+				<div class="flex flex-1 flex-col gap-4 p-6 md:p-8">
 				<h3 class="type-h5 m-0 text-surface">{path.title}</h3>
 				<p class="m-0 flex-1 text-base leading-[1.6] text-subtle">{path.body}</p>
 				<a
@@ -360,6 +372,7 @@
 				>
 					{path.link}
 				</a>
+				</div>
 			</li>
 		{/each}
 	</ul>
@@ -372,10 +385,13 @@
 	</div>
 	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
 		{#each oneAccount as item (item.title)}
-			<li class="flex flex-col gap-4 bg-white p-6 md:p-8">
-				<h3 class="type-h5 m-0 text-surface">{item.title}</h3>
-				<p class="m-0 flex-1 text-base leading-[1.6] text-subtle">{item.body}</p>
-				<a href={item.href} class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">{item.link}</a>
+			<li class="flex flex-col bg-white">
+				{@render art(item.art)}
+				<div class="flex flex-1 flex-col gap-4 p-6 md:p-8">
+					<h3 class="type-h5 m-0 text-surface">{item.title}</h3>
+					<p class="m-0 flex-1 text-base leading-[1.6] text-subtle">{item.body}</p>
+					<a href={item.href} class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">{item.link}</a>
+				</div>
 			</li>
 		{/each}
 	</ul>

@@ -144,6 +144,24 @@ const scenes = {
     layout: { cols: 120, rows: 96, x: 0.66, y: 0.66, scale: 1.25 },
   },
   // /email-marketing/ feature cards (Dec 2026): the campaigns side, so the same objects in green.
+  "card-plug-green": {
+    object: "plug",
+    rotate: -8,
+    palette: "green",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-mailbox-green": {
+    object: "mailbox",
+    rotate: -6,
+    palette: "green",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-lightning-green": {
+    object: "lightning",
+    rotate: 8,
+    palette: "green",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
   "card-folder-green": {
     object: "folder",
     rotate: -6,

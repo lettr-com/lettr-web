@@ -70,18 +70,21 @@ export const editorParts = [
 /** The three ways contacts get into Lettr. */
 export const contactPaths = [
   {
+    art: "card-folder-green",
     title: "Move from Mailchimp or MailerLite",
     body: "Export your audience as a CSV and map the columns. Map its Status column and unsubscribed contacts stay unsubscribed.",
     href: "https://docs.lettr.com/learn/audience/importing-and-exporting",
     link: "Importing contacts",
   },
   {
+    art: "card-plug-green",
     title: "Sync them from your app",
     body: "Create contacts through the API as people sign up for your product, one at a time or 1,000 per request.",
     href: "https://docs.lettr.com/api-reference/audience/create-a-contact",
     link: "Contacts API",
   },
   {
+    art: "card-mailbox-green",
     title: "Collect them on your website",
     body: "Your own sign-up form sends new subscribers to the API, and double opt-in confirms each address.",
     href: "https://docs.lettr.com/learn/audience/double-opt-in",
