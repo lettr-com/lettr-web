@@ -65,6 +65,11 @@ const productMenu: NavMenu = {
           description: "Parse replies by webhook",
           href: "/inbound-email-api/",
         },
+        {
+          label: "Free email API",
+          description: "3,000 a month, no card",
+          href: "/free-email-api/",
+        },
       ],
     },
     {

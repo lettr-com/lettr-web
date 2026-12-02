@@ -157,6 +157,7 @@ Operational guide for coding agents working in `lettr-web`.
 
 - Run `pnpm check` after edits.
 - Run `pnpm build` for major changes.
+- After a build that touches pages, titles, meta or links, run `pnpm seo:check` (the SEO gate: titles up to 60 characters, descriptions up to 160, core product pages link the docs and a specific `/compare/<provider>/` page, redirects and broken links). `pnpm check` does not cover it.
 - Confirm no accidental file churn in unrelated areas.
 - Ensure imports are clean and types are strict-safe.
 - Verify changed UI blocks still render correctly at narrow and default widths.

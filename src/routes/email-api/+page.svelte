@@ -27,7 +27,7 @@
 	let { data }: PageProps = $props();
 
 	const metaDescription =
-		'Send resets, receipts and alerts with one API call or SMTP. SDKs for Node, Python, PHP, Go, Rust and Java. Idempotency keys, webhooks and logs. Start free, no card.';
+		'Send resets, receipts and alerts with one API call or SMTP. SDKs for Node, Python, PHP, Go, Rust and Java. Idempotency keys, webhooks and logs. Start free.';
 
 	const docsHref = 'https://docs.lettr.com/introduction';
 	let registerHref = $state(registerUrl);
