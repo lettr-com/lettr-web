@@ -51,7 +51,8 @@
 	// hover or focus, not a row of cards). Markers find their parts through the data-part hooks in
 	// CampaignEditorPreview, so they follow the layout at any width. Phones, with no hover and the
 	// sidebar hidden, get the plain list instead.
-	const partKeys = ['blocks', 'body', 'languages', 'audience', 'send'];
+	// 'header' is the email's brand header: the synced section part 2 explains.
+	const partKeys = ['blocks', 'header', 'languages', 'audience', 'send'];
 	let walkthrough: HTMLElement | undefined = $state();
 	let markers: { n: number; x: number; y: number; side: 'left' | 'right' }[] = $state([]);
 
@@ -167,8 +168,9 @@
 			</div>
 			<p class="m-0 text-sm text-white/60">500 contacts free, no card. Unlimited campaigns.</p>
 		</div>
-		<!-- Cropped through the product screenshot at every width, never through a line of text (owner). -->
-		<div class="mt-12 h-[290px] overflow-hidden sm:h-[340px] md:mt-16 lg:h-[350px]">
+		<!-- Cropped through the product screenshot at every width, never through a line of text (owner); from sm
+		     up at 317px, between two rows of blocks, the same cut as the editor walkthrough. -->
+		<div class="mt-12 h-[290px] overflow-hidden sm:h-[317px] md:mt-16">
 			<div class="w-full select-none" role="img" aria-label="Preview of the Lettr campaign editor: a product update for a segment, in three languages">
 				<CampaignEditorPreview />
 			</div>
@@ -295,9 +297,11 @@
 	<!-- From sm up only: on phones the mockup hides its block palette, audience bar and send button, so
 	     nothing could carry a number (owner, 2 Dec). Phones get the parts as numbered steps below; the
 	     hero already shows the editor. -->
-	<div class="hidden bg-forest p-8 sm:block lg:p-12">
+	<div class="hidden bg-forest px-8 pt-8 sm:block lg:px-12 lg:pt-12">
 		<div bind:this={walkthrough} class="relative">
-			<div class="select-none" aria-hidden="true">
+			<!-- Cropped by the panel's bottom edge like the hero, at 317px: in the gap between the second and
+			     third rows of blocks and through the product image, so no text is cut. -->
+			<div class="h-[317px] select-none overflow-hidden" aria-hidden="true">
 				<CampaignEditorPreview animate={false} />
 			</div>
 			{#each markers as marker (marker.n)}

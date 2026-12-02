@@ -226,7 +226,7 @@
 				</div>
 
 				<!-- Brand header -->
-				<div class="flex items-center gap-2 px-6 pt-5 pb-5">
+				<div data-part="header" class="flex items-center gap-2 px-6 pt-5 pb-5">
 					<span class="grid size-6 place-items-center bg-[#4f46e5]" aria-hidden="true">
 						<span class="size-2.5 rotate-45 bg-white"></span>
 					</span>
@@ -250,9 +250,11 @@
 							</div>
 							<div class="hidden h-[72%] w-[30%] flex-col gap-2 bg-white p-3 shadow-[0_1px_2px_rgba(30,27,75,0.08)] sm:flex">
 								<span class="text-[11px] font-semibold text-[#1e1b4b]">Live now</span>
-								<span class="text-[22px] leading-none font-semibold text-[#1e1b4b]">1,284</span>
-								<span class="mt-auto h-1.5 w-3/4 bg-[#c7d2fe]"></span>
-								<span class="h-1.5 w-1/2 bg-[#e0e7ff]"></span>
+								<!-- A trend line, not a number: the hero and the walkthrough crop through this image, and a crop
+								     must never cut text (owner, 2 Dec 2026). -->
+								<svg viewBox="0 0 100 48" preserveAspectRatio="none" class="min-h-0 w-full flex-1" aria-hidden="true">
+									<polyline points="0,40 14,34 28,37 42,26 56,29 70,17 84,20 100,6" fill="none" stroke="#4f46e5" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+								</svg>
 							</div>
 						</div>
 					{/if}
@@ -265,7 +267,7 @@
 					</p>
 
 					<!-- Body -->
-					<p data-part="body" class="mt-3 min-h-[44px] text-sm leading-relaxed text-[#4b5563]">
+					<p class="mt-3 min-h-[44px] text-sm leading-relaxed text-[#4b5563]">
 						{bodyPrefix}{#if showVariable}<span class="variable-pop inline-flex items-center border border-border/60 bg-gray-50 px-1 font-code text-[12px] text-[#4b5563]">{'{{first_name}}'}</span>{/if}{bodySuffix}{#if cursorTarget === 'body'}<span class="typing-cursor"></span>{/if}
 					</p>
 
