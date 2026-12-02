@@ -411,7 +411,7 @@
 		<ul class="m-0 flex list-none flex-col gap-3 p-0">
 			{#each notYet as item (item)}
 				<li class="flex items-baseline gap-3 text-base leading-[1.6] text-white/85">
-					<span class="size-2 shrink-0 translate-y-[-1px] bg-white/40" aria-hidden="true"></span>
+					<span class="size-2 shrink-0 translate-y-[-1px] bg-green" aria-hidden="true"></span>
 					{item}
 				</li>
 			{/each}
