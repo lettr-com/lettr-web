@@ -31,7 +31,7 @@
 
 	const defaults: PointCard[] = [
 		{ art: 'card-stamp', title: 'Free to start', body: '3,000 emails a month and 500 contacts, no card.', href: '/free-email-api/' },
-		{ art: 'card-eu', title: 'Data in the EU', body: 'Account data stored in the EU, GDPR compliant.' },
+		{ art: 'card-eu', title: 'Data in the EU', body: 'Account data stored in the EU, processed under the GDPR.', href: '/security/' },
 		{ art: 'card-badge', title: 'From the team behind Topol and Ecomail', body: 'Two email products, one team, now building Lettr.', strip: true }
 	];
 

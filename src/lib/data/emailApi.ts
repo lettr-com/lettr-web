@@ -295,7 +295,9 @@ export const emailApiFaqs: {
   },
   {
     question: "Where is my data stored?",
-    answer: "Account data is stored in the EU, and Lettr is GDPR compliant.",
+    answer:
+      "Account data is stored in the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms.",
+    links: [{ label: "Security and GDPR", href: "/security/" }],
   },
   {
     question: "How is Lettr different from Resend, Postmark or SendGrid?",

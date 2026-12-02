@@ -44,7 +44,7 @@
 	function trackCta(placement: string, label: string, href: string, variant: 'primary' | 'secondary') {
 		const external = /^https?:\/\//.test(href) && !href.startsWith('https://app.lettr.com');
 		void capturePosthogEvent('cta_clicked', { placement, label, href, variant, destination_type: external ? 'external' : 'internal' });
-		if (variant === 'primary' && href === registerHref) trackSignupClick(placement, href);
+		if (href === registerHref) trackSignupClick(placement, href);
 	}
 
 	const related = [
@@ -70,12 +70,14 @@
 			Lettr stores account data in the EU, names the companies that process it, and makes a data processing agreement
 			part of its Terms.
 		</p>
+		<!-- Start free first (growth, 2 Dec): most visitors arrive mid-evaluation from /compare/ and /pricing/. -->
 		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-			<Button size="lg" href={salesHref} onclick={() => trackCta('security_hero', 'Talk to the team', salesHref, 'primary')}>Talk to the team</Button>
-			<Button size="lg" variant="secondary" href={registerHref} onclick={() => trackCta('security_hero', 'Start free', registerHref, 'secondary')}>
-				Start free
+			<Button size="lg" href={registerHref} onclick={() => trackCta('security_hero', 'Start free', registerHref, 'primary')}>Start free</Button>
+			<Button size="lg" variant="secondary" href={salesHref} onclick={() => trackCta('security_hero', 'Talk to the team', salesHref, 'secondary')}>
+				Talk to the team
 			</Button>
 		</div>
+		<p class="m-0 text-sm text-muted">Run by TOPOL.io s.r.o. in Prague, the team behind Ecomail (since 2014), Topol and DMARCeye.</p>
 	</div>
 </section>
 
@@ -144,7 +146,7 @@
 				{#each subprocessors as sub (sub.name)}
 					<tr class="block border-t border-hairline px-6 py-5 align-top first:border-t-0 sm:table-row sm:px-0 sm:py-0 sm:first:border-t">
 						<th scope="row" class="block text-base font-normal text-surface sm:table-cell sm:px-6 sm:py-4 md:px-8">{sub.name}</th>
-						<td class="block text-sm text-primary sm:table-cell sm:px-6 sm:py-4 sm:text-base sm:whitespace-nowrap sm:text-surface">{sub.purpose}</td>
+						<td class="block text-sm text-primary sm:table-cell sm:px-6 sm:py-4 sm:text-base sm:text-surface">{sub.purpose}</td>
 						<td class="mt-2 block text-sm leading-[1.6] text-subtle sm:mt-0 sm:table-cell sm:px-6 sm:py-4 md:pr-8">{sub.outsideEu}</td>
 					</tr>
 				{/each}
@@ -192,7 +194,7 @@
 	</ul>
 </section>
 
-<section aria-labelledby="transport-heading" class="section-y flex flex-col gap-10">
+<section id="protection" aria-labelledby="transport-heading" class="section-y flex scroll-mt-24 flex-col gap-10">
 	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="transport-heading" class="type-h2 m-0 text-surface">How is my email protected?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Encrypted on the way in and on the way out, and sent from domains you’ve authenticated.</p>

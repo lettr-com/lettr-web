@@ -32,7 +32,7 @@ export const faqs: { question: string; answer: string }[] = [
   },
   {
     question: "Where is my data stored, and is Lettr GDPR-compliant?",
-    answer: `Account data is stored in the EU on every plan, including the free tier; where your account data lives is not gated behind an enterprise upgrade. Lettr is GDPR-compliant by default and is built by the Big Good group, a European company operating email infrastructure since ${emailInfraSince}.`,
+    answer: `Account data is stored in the EU on every plan, including the free tier; where your account data lives is not gated behind an enterprise upgrade. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms, and is built by the Big Good group, a European company operating email infrastructure since ${emailInfraSince}.`,
   },
   {
     question: "Can I send both transactional and marketing emails with Lettr?",

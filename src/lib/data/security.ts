@@ -40,42 +40,42 @@ export const dataLocation = [
     body: "Sending runs through the subprocessors listed below. Some of them can process data in the US, under the safeguards the Terms name.",
   },
   {
-    title: "What the logs leave out",
+    title: "What the API request log leaves out",
     body: "The API request log keeps no recipient addresses, content or attachments, and personalisation values aren't stored.",
   },
 ];
 
 /**
  * Annex C of the Terms, in its order. "Outside the EU" condenses the Terms' transfer column; the Terms
- * are the binding list. MessageBird's purpose reads "CRM for emails" in the Terms.
+ * are the binding list, so the purposes follow its wording.
  */
 export const subprocessors = [
   {
     name: "Amazon Web Services EMEA SARL",
-    purpose: "Hosting",
+    purpose: "Web service",
     outsideEu:
       "Data is stored in the EU and may go to the US under the EU-US Data Privacy Framework.",
   },
   {
     name: "Cloudflare, Inc.",
-    purpose: "Network and DNS",
+    purpose: "Web service",
     outsideEu:
       "Data is stored in the EU and may go to the US under the EU-US Data Privacy Framework.",
   },
   {
     name: "Intercom R&D Unlimited Company",
-    purpose: "Support chat",
+    purpose: "Customer messaging and support chat",
     outsideEu:
       "Chat messages may go to the US, under Standard Contractual Clauses and the Data Privacy Framework.",
   },
   {
     name: "Linear Orbit, Inc.",
-    purpose: "Issue tracking",
+    purpose: "Project management and issue tracking",
     outsideEu: "Processed mainly in the US, under Standard Contractual Clauses.",
   },
   {
     name: "MessageBird B.V.",
-    purpose: "Email infrastructure",
+    purpose: "CRM for emails",
     outsideEu:
       "Data is stored in the EU and may go to the US under the EU-US Data Privacy Framework.",
   },
@@ -87,12 +87,12 @@ export const subprocessors = [
   },
   {
     name: "OpenAI Ireland Ltd.",
-    purpose: "AI features",
+    purpose: "Generative AI (ChatGPT)",
     outsideEu: "Data may leave the EU under Standard Contractual Clauses.",
   },
   {
     name: "Anthropic PBC",
-    purpose: "AI features",
+    purpose: "Generative AI (Claude Code)",
     outsideEu: "Data may leave the EU under Standard Contractual Clauses.",
   },
 ];

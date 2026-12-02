@@ -97,7 +97,8 @@
 	related={[
 		{ href: '/email-api/', label: 'Transactional Email', description: 'Send via REST API and SMTP, billed per email.' },
 		{ href: '/platform/analytics/', label: 'Analytics & Logs', description: 'Delivery metrics, searchable logs, and webhooks.' },
-		{ href: '/smtp-relay/', label: 'SMTP Relay', description: 'Drop-in SMTP for any app, framework, or server.' }
+		{ href: '/smtp-relay/', label: 'SMTP Relay', description: 'Drop-in SMTP for any app, framework, or server.' },
+		{ href: '/security/#protection', label: 'Security', description: 'Encryption, account controls, and where your data lives.' }
 	]}
 >
 	{#snippet heading()}

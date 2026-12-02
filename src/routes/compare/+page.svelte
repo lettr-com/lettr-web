@@ -142,7 +142,8 @@
 		},
 		{
 			question: 'Where is my data stored?',
-			answer: 'Account data is stored in the EU, and Lettr is GDPR compliant. A data processing agreement is available from support.'
+			answer: 'Account data is stored in the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms.',
+			links: [{ label: 'Security and GDPR', href: '/security/' }]
 		}
 	];
 </script>
