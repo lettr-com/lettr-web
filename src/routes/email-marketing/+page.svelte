@@ -103,8 +103,8 @@
 
 <!-- The hero as a full-width forest band (owner, 2 Dec 2026: dark ground, the homepage's bright
      marketing green for the accents), from right under the navigation, with the campaign editor rising
-     from its bottom edge, cropped by it. The green button carries forest text: white on #00c851 is
-     too faint to read. -->
+     from its bottom edge, cropped by it. The green button keeps white text (owner: it reads more
+     naturally than dark text, despite the lower measured contrast). -->
 <section aria-labelledby="marketing-title" class="bleed bg-forest pt-page" style={green}>
 	<div class="mx-auto flex max-w-page flex-col px-6">
 		<div class="flex flex-col items-start gap-6">
@@ -117,7 +117,7 @@
 				pick a segment, send. No ticket for a developer.
 			</p>
 			<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-				<Button size="lg" href={registerHref} class="text-forest!" onclick={() => trackCta('campaigns_hero', 'Start free', registerHref, 'primary')}>
+				<Button size="lg" href={registerHref} onclick={() => trackCta('campaigns_hero', 'Start free', registerHref, 'primary')}>
 					Start free
 				</Button>
 				<Button size="lg" variant="ghost" href="#pricing" onclick={() => trackCta('campaigns_hero', 'See pricing', '#pricing', 'secondary')}>
