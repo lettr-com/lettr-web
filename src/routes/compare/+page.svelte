@@ -55,8 +55,8 @@
 	];
 
 	const guides = [
-		{ slug: 'aws-ses-alternatives', title: 'Amazon SES alternatives', body: "When SES's setup and tooling cost more than its price saves." },
-		{ slug: 'mailerlite-alternatives', title: 'MailerLite alternatives', body: 'Five tools compared for teams that also send from their app.' }
+		{ slug: 'aws-ses-alternatives', title: 'Amazon SES alternatives' },
+		{ slug: 'mailerlite-alternatives', title: 'MailerLite alternatives' }
 	];
 
 	const steps = [
@@ -183,10 +183,64 @@
 	</div>
 </section>
 
-<section aria-labelledby="stack-heading" class="section-y-sm flex flex-col gap-10">
+<section aria-labelledby="pick-heading" class="section-y-sm flex flex-col gap-10">
 	<div class="flex flex-col gap-4">
-		<h2 id="stack-heading" class="type-h2 m-0 text-surface">Your setup today, and with Lettr.</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">The usual setup is an email API plus a newsletter tool. Here is what changes.</p>
+		<h2 id="pick-heading" class="type-h2 m-0 text-surface">Which tool are you comparing?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Features and prices from each provider's own pages, with the date we checked.</p>
+	</div>
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+		{#each providerList as provider (provider.slug)}
+			{@const savings = maxSavings(provider)}
+			<li class="flex">
+				<a
+					href="/compare/{provider.slug}/"
+					class="group flex w-full flex-col gap-6 border-l-[3px] border-transparent bg-white p-6 transition-colors hover:border-primary hover:bg-primary-soft md:p-8"
+					onclick={() => trackProviderClick(provider.slug, provider.name, savings)}
+				>
+					<span class="flex items-center gap-3" aria-hidden="true">
+						<span class="flex size-12 items-center justify-center bg-background">
+							<img src="/images/logos/lettr-icon.svg" alt="" class="size-6" />
+						</span>
+						<span class="text-sm text-subtle">vs</span>
+						<span class="flex size-12 items-center justify-center bg-background">
+							<img src={provider.logo} alt="" class="size-6 {provider.slug === 'resend' ? 'scale-[1.8]' : ''}" />
+						</span>
+					</span>
+					<span class="flex flex-1 flex-col gap-2">
+						<span class="type-h5 flex items-center justify-between gap-4 text-surface">
+							Lettr vs {provider.name}
+							<ArrowRightIcon size={20} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+						</span>
+						<span class="text-base leading-[1.6] text-subtle">{provider.tagline}</span>
+					</span>
+					{#if savings > 0}
+						<span class="self-start bg-primary-soft px-2 py-1 text-sm text-primary group-hover:bg-white">Up to {savings}% less</span>
+					{/if}
+				</a>
+			</li>
+		{/each}
+	</ul>
+	<p class="m-0 flex flex-wrap gap-x-6 gap-y-2 text-base text-subtle">
+		<span>Roundups:</span>
+		{#each guides as guide (guide.slug)}
+			<a
+				href="/compare/{guide.slug}/"
+				class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+				onclick={() => trackGuideClick(guide.slug, guide.title)}
+			>
+				{guide.title}
+			</a>
+		{/each}
+	</p>
+</section>
+
+<section aria-labelledby="stack-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="stack-heading" class="type-h2 m-0 text-surface">Running two email tools today?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			Many SaaS teams send app email through an email API (like SendGrid or Postmark) and newsletters through a
+			separate tool (like Mailchimp). Lettr does both. Here is what changes when you move to one.
+		</p>
 	</div>
 	<div class="bg-white p-6 md:p-8">
 		<p class="m-0 mb-4 text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</p>
@@ -195,7 +249,7 @@
 				<thead>
 					<tr>
 						<th scope="col" class="w-[28%] pb-3.5 text-sm font-normal text-subtle"><span class="sr-only">What</span></th>
-						<th scope="col" class="w-[36%] pb-3.5 text-sm font-normal text-subtle">Two tools</th>
+						<th scope="col" class="w-[36%] pb-3.5 text-sm font-normal text-subtle">Email API + newsletter tool</th>
 						<th scope="col" class="pb-3.5 text-sm font-bold text-primary">Lettr</th>
 					</tr>
 				</thead>
@@ -211,50 +265,6 @@
 			</table>
 		</div>
 	</div>
-</section>
-
-<section aria-labelledby="pick-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
-		<h2 id="pick-heading" class="type-h2 m-0 text-surface">Comparing a specific tool?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">Features and prices from each provider's own pages, with the date we checked.</p>
-	</div>
-	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
-		{#each providerList as provider (provider.slug)}
-			{@const savings = maxSavings(provider)}
-			<li class="flex">
-				<a
-					href="/compare/{provider.slug}/"
-					class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8"
-					onclick={() => trackProviderClick(provider.slug, provider.name, savings)}
-				>
-					<span class="type-h6 flex items-center justify-between gap-4 text-surface">
-						Lettr vs {provider.name}
-						<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-					</span>
-					<span class="flex-1 text-base leading-[1.6] text-subtle">{provider.tagline}</span>
-					{#if savings > 0}
-						<span class="mt-2 text-sm text-primary">Up to {savings}% less</span>
-					{/if}
-				</a>
-			</li>
-		{/each}
-		{#each guides as guide (guide.slug)}
-			<li class="flex">
-				<a
-					href="/compare/{guide.slug}/"
-					class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8"
-					onclick={() => trackGuideClick(guide.slug, guide.title)}
-				>
-					<span class="type-h6 flex items-center justify-between gap-4 text-surface">
-						{guide.title}
-						<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-					</span>
-					<span class="flex-1 text-base leading-[1.6] text-subtle">{guide.body}</span>
-					<span class="mt-2 text-sm text-subtle">Roundup</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
 </section>
 
 <section id="switching" aria-labelledby="switching-heading" class="section-y flex scroll-mt-24 flex-col gap-10">
