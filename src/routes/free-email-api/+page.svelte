@@ -1,176 +1,57 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { slide } from 'svelte/transition';
+	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
 	import Seo from '$lib/components/Seo.svelte';
 	import Button from '$lib/components/Button.svelte';
-	import CodeSnippet from '$lib/components/CodeSnippet.svelte';
-	import TalkToExpert from '$lib/components/TalkToExpert.svelte';
-	import ProductLinks from '$lib/components/ProductLinks.svelte';
-	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
-	import MinusIcon from 'phosphor-svelte/lib/MinusIcon';
-	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
-	import ShieldCheckIcon from 'phosphor-svelte/lib/ShieldCheckIcon';
-	import KeyIcon from 'phosphor-svelte/lib/KeyIcon';
-	import GlobeSimpleIcon from 'phosphor-svelte/lib/GlobeSimpleIcon';
-	import ListChecksIcon from 'phosphor-svelte/lib/ListChecksIcon';
-	import RocketLaunchIcon from 'phosphor-svelte/lib/RocketLaunchIcon';
-	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
+	import CodeSwitcher from '$lib/components/home/CodeSwitcher.svelte';
+	import PointCards from '$lib/components/home/PointCards.svelte';
+	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
+	import FaqSection from '$lib/components/home/FaqSection.svelte';
+	import { freeFacts, freeFaqs, freeInOut, freeIncluded, freeSteps, limitCompare, sdkLinks, sesCompare } from '$lib/data/freeEmailApi';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
 	import type { PageProps } from './$types';
 
+	/*
+	 * /free-email-api/ on the redesign system (Dec 2026), built like the other product pages. Owns the
+	 * "free" modifier (free email API, email API free tier, no credit card), which /email-api/ leaves
+	 * to it, and answers what people and AI agents ask first: is it really free, what's included,
+	 * what happens at the limit, is there an approval step, and how it compares with the SES free
+	 * tier. Growth's input (1 Dec): the main path ends in a real send, with the sandbox key as a side
+	 * note, and the headings use the GSC phrasings. Facts: $lib/data/freeEmailApi. Signup clicks keep
+	 * the free_api_hero placement, SDK cards free_api_sdk.
+	 */
 	let { data }: PageProps = $props();
 
 	const metaDescription =
-		'Get a free email API key and send up to 3,000 emails a month, no credit card. REST API and SMTP, SDKs for every language, deliverability built in.';
+		'Get a free email API key: 3,000 emails a month, 100 a day, no credit card, no time limit. REST API, SMTP and SDKs for Node, Python, PHP, Go, Rust and Java.';
 
-	const DOCS_URL = 'https://docs.lettr.com/introduction';
-
-	let registerHref: string = $state(registerUrl);
-	let openFaq: number | null = $state(null);
-
-	function trackCta(
-		placement: string,
-		label: string,
-		href: string,
-		variant: 'primary' | 'secondary'
-	) {
-		void capturePosthogEvent('cta_clicked', {
-			placement,
-			label,
-			href,
-			variant,
-			destination_type: /^https?:\/\//.test(href) ? 'external' : 'internal'
-		});
-		if (variant === 'primary' && /register/.test(href)) {
-			trackSignupClick(placement, href);
-		}
-	}
-
-	function toggleFaq(i: number) {
-		const wasOpen = openFaq === i;
-		openFaq = wasOpen ? null : i;
-		void capturePosthogEvent('faq_toggled', {
-			index: i,
-			question: faqs[i].question,
-			opened: !wasOpen
-		});
-	}
-
-	const included = [
-		'3,000 emails per month — free, every month',
-		'100 emails per day',
-		'REST API and SMTP relay — same free key',
-		'1 verified sending domain',
-		'Basic delivery analytics',
-		'7-day searchable logs',
-		'SPF, DKIM & DMARC authentication',
-		'No credit card required'
-	];
-
-	const sdks = [
-		{ label: 'Laravel', iconSrc: '/images/icons/laravel.svg', note: 'One-command install', href: 'https://docs.lettr.com/quickstart/laravel/introduction' },
-		{ label: 'PHP', iconSrc: '/images/icons/php.svg', note: 'Standalone SDK', href: 'https://docs.lettr.com/quickstart/php/introduction' },
-		{ label: 'Node.js', iconSrc: '/images/icons/node-js.svg', note: 'JavaScript & TypeScript', href: 'https://docs.lettr.com/quickstart/nodejs/introduction' },
-		{ label: 'Go', iconSrc: '/images/icons/golang.svg', note: 'Go client library', href: 'https://docs.lettr.com/quickstart/go/quickstart' },
-		{ label: 'Java', iconSrc: '/images/icons/java.svg', note: 'Java client library', href: 'https://docs.lettr.com/quickstart/java/quickstart' },
-		{ label: 'Rust', iconSrc: '/images/icons/rust.svg', note: 'Rust client library', href: 'https://docs.lettr.com/quickstart/rust/quickstart' }
-	];
-
-	const freeEnough = [
-		'Side projects, prototypes, and MVPs',
-		'A SaaS sending under 3,000 emails a month',
-		'Password resets, receipts, and sign-up emails at low volume',
-		'Testing deliverability before you commit'
-	];
-
-	const timeToUpgrade = [
-		'You need more than 3,000 emails/month or 100/day',
-		'You send from multiple domains',
-		'You want dedicated IPs and longer log retention',
-		'You need higher rate limits for bursts'
-	];
-
-	// Lettr free tier vs. a typical cloud free tier (AWS SES). Kept qualitative
-	// where competitor specifics change; SES free tier is a 12-month trial and
-	// starts in a sandbox requiring production-access approval.
-	const comparison = [
-		{ feature: 'Free allowance', lettr: '3,000/mo — ongoing, no expiry', ses: '3,000/mo — first 12 months only' },
-		{ feature: 'Start sending', lettr: 'Verify a domain and send', ses: 'Sandbox by default — request production access' },
-		{ feature: 'Setup', lettr: 'Guided DNS wizard, minutes', ses: 'Manual DNS + IAM credentials' },
-		{ feature: 'Deliverability tools', lettr: 'SPF, DKIM, DMARC built in', ses: 'Configure manually' },
-		{ feature: 'Visual editor', lettr: 'Drag-and-drop, powered by Topol', ses: null },
-		{ feature: 'API + SMTP', lettr: 'Both, one free key', ses: 'Both, separate setup' },
-		{ feature: 'Logs & analytics', lettr: 'Searchable logs + dashboard', ses: 'CloudWatch, extra setup' }
-	];
-
-	const deliverability = [
-		{
-			icon: ShieldCheckIcon,
-			title: 'Authentication on the free tier',
-			description:
-				'SPF, DKIM, and DMARC are not paywalled. A guided DNS wizard authenticates your domain in minutes so your mail lands in the inbox — even on free.'
-		},
-		{
-			icon: GlobeSimpleIcon,
-			title: 'Real sending infrastructure',
-			description:
-				'The free key sends on the same managed, monitored infrastructure as paid plans. Free means a lower limit, not a worse mailbox reputation.'
-		},
-		{
-			icon: ListChecksIcon,
-			title: 'Visibility from day one',
-			description:
-				'See deliveries, bounces, and complaints in the dashboard, and search 7 days of logs to find exactly why a message did or didn’t arrive.'
-		}
-	];
-
-	const faqs = [
-		{
-			question: 'Is the email API really free?',
-			answer:
-				'Yes. Lettr’s free tier lets you send up to 3,000 emails per month (100 per day) with no credit card required. It’s an ongoing free plan, not a 12-month trial — the allowance resets every month. You get the REST API, SMTP relay, one verified sending domain, basic analytics, and 7 days of searchable logs.'
-		},
-		{
-			question: 'How do I get a free API key?',
-			answer:
-				'Create a free Lettr account, verify your sending domain, and generate an API key from the dashboard. The key works for both the REST API (Bearer token) and the SMTP relay (as your SMTP password). You can send your first email within a few minutes of signing up.'
-		},
-		{
-			question: 'What happens when I hit the free limit?',
-			answer:
-				'Sending pauses once you reach 3,000 emails in a month or 100 in a day — your account isn’t charged automatically and there’s no surprise bill. The monthly allowance resets at the start of each billing cycle. When you consistently need more, you can upgrade to a paid plan for higher limits, more domains, dedicated IPs, and longer log retention.'
-		},
-		{
-			question: 'How is the free tier different from AWS SES free tier?',
-			answer:
-				'AWS SES offers a free tier for the first 12 months and starts new accounts in a sandbox that only sends to verified addresses until you request production access. Lettr’s free tier is ongoing, has no sandbox approval step, and includes a guided SPF/DKIM/DMARC wizard, a drag-and-drop editor, and searchable logs out of the box — so you can send to real recipients minutes after signing up.'
-		},
-		{
-			question: 'Can I send email over both REST API and SMTP for free?',
-			answer:
-				'Yes. The same free API key works for the REST API and the SMTP relay (smtp.lettr.com). Use the API for new application code and SMTP for tools, frameworks, or apps that only expose SMTP settings — all on the free tier, with unified logs and analytics.'
-		},
-		{
-			question: 'Do free emails have worse deliverability?',
-			answer:
-				'No. Free and paid emails send through the same managed infrastructure with the same authentication. Deliverability depends on your domain setup and sending practices, not your plan — which is why SPF, DKIM, and DMARC are available on the free tier.'
-		}
-	];
+	const docsHref = 'https://docs.lettr.com/introduction';
+	let registerHref = $state(registerUrl);
 
 	onMount(() => {
 		registerHref = buildRegisterUrl(new URL(window.location.href), document.cookie);
-
 	});
+
+	function trackCta(placement: string, label: string, href: string, variant: 'primary' | 'secondary') {
+		const external = /^https?:\/\//.test(href) && !href.startsWith('https://app.lettr.com');
+		void capturePosthogEvent('cta_clicked', { placement, label, href, variant, destination_type: external ? 'external' : 'internal' });
+		if (variant === 'primary') trackSignupClick(placement, href);
+	}
+
+	const related = [
+		{ href: '/email-api/', title: 'Email API', body: 'Everything the API does, from SDKs to webhooks.' },
+		{ href: '/smtp-relay/', title: 'SMTP relay', body: 'Send from any app or framework with four settings.' },
+		{ href: '/pricing/', title: 'Pricing', body: 'Every plan, and what changes when you upgrade.' },
+		{ href: '/blog/free-smtp-servers/', title: 'Free SMTP servers', body: 'Free SMTP options compared, Lettr included.' },
+		{ href: '/blog/best-transactional-email-services/', title: 'Best transactional email services', body: 'How the main providers compare.' },
+		{ href: '/compare/aws-ses-alternatives/', title: 'Amazon SES alternatives', body: 'Options for teams moving off SES.' }
+	];
 </script>
 
-<Seo
-	title="Free Email API — Send 3,000 Emails/Month Free | Lettr"
-	description={metaDescription}
-	ogDescription="A genuinely free email API: 3,000 emails/month, REST API and SMTP, SDKs for every language, and SPF/DKIM/DMARC built in. No credit card, no sandbox."
-/>
+<Seo title="Free Email API for Developers: 3,000 a Month, No Card | Lettr" description={metaDescription} ogDescription={metaDescription} />
 
 <svelte:head>
 	{@html jsonLdScript(
@@ -180,379 +61,212 @@
 			description: metaDescription
 		})
 	)}
-	{@html `<script type="application/ld+json">${JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'FAQPage',
-		mainEntity: faqs.map((faq) => ({
-			'@type': 'Question',
-			name: faq.question,
-			acceptedAnswer: { '@type': 'Answer', text: faq.answer }
-		}))
-	})}<\/script>`}
 </svelte:head>
 
-<!-- Hero -->
-<section class="pt-page pb-16 border-b border-border/30">
-	<div class="grid gap-12 lg:grid-cols-1 [&>*]:min-w-0">
-		<div class="flex flex-col">
-			<div
-				class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80"
-			>
-				<span class="block w-6 h-px bg-primary/60"></span>
-				Free email API
-			</div>
-			<h1 class="type-display text-surface mb-4">
-				Send up to 3,000 emails<br />
-				<span class="text-primary">a month, free.</span>
-			</h1>
-
-			<p class="max-w-[650px] text-body text-muted mb-8">
-				Get a free email API key and send your first email in one request. REST API and SMTP, SDKs
-				for every language, and deliverability built in — <span class="text-surface">no credit card required.</span>
-			</p>
-
-			<div class="mb-8 flex flex-wrap gap-2">
-				<span class="border border-border/40 bg-white px-3 py-1.5 text-sm font-medium text-surface">3,000 emails / month</span>
-				<span class="border border-border/40 bg-white px-3 py-1.5 text-sm font-medium text-surface">No credit card</span>
-				<span class="border border-border/40 bg-white px-3 py-1.5 text-sm font-medium text-surface">REST API + SMTP</span>
-			</div>
-
-			<div class="flex flex-wrap items-center mb-3 gap-2">
-				<Button
-					size="lg"
-					variant="primary"
-					href={registerHref}
-					onclick={() => trackCta('free_api_hero', 'Get a free API key', registerHref, 'primary')}
-				>Get a free API key</Button>
-				<Button
-					size="lg"
-					variant="secondary"
-					href={DOCS_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					onclick={() => trackCta('free_api_hero', 'See docs', DOCS_URL, 'secondary')}
-				>See docs</Button>
-			</div>
-			<p class="max-w-md text-sm text-muted">
-				Free forever — no credit card, no expiry.
-			</p>
-		</div>
-
-		<div>
-			<CodeSnippet tabs={data.codeTabs} primaryTabIndices={[2, 5]} moreTabIndices={[0, 1, 3, 4, 6]} />
-
-		</div>
-	</div>
-</section>
-
-<!-- Quick start -->
-<section class="section-y border-b border-border/30">
-	<div class="grid gap-12 lg:grid-cols-2 lg:items-center [&>*]:min-w-0">
-		<div>
-			<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-				<span class="block w-6 h-px bg-primary/60"></span>
-				Quick start
-			</div>
-			<h2 class="mb-4 text-surface">
-				Your first email<br /><span class="text-primary">in one request.</span>
-			</h2>
-			<p class="text-body text-muted mb-6 max-w-[52ch]">
-				No pitch to read first. Grab your free key, send a single API call or SMTP message, and watch
-				it land. The same key works across every SDK and both transports.
-			</p>
-			<ol class="space-y-3">
-				<li class="flex items-start gap-3 text-sm text-muted">
-					<span class="font-code text-xs text-primary mt-0.5">01</span>
-					<span><span class="text-surface font-medium">Create a free account</span> and generate an API key.</span>
-				</li>
-				<li class="flex items-start gap-3 text-sm text-muted">
-					<span class="font-code text-xs text-primary mt-0.5">02</span>
-					<span><span class="text-surface font-medium">Authenticate your domain</span> with the guided DNS wizard.</span>
-				</li>
-				<li class="flex items-start gap-3 text-sm text-muted">
-					<span class="font-code text-xs text-primary mt-0.5">03</span>
-					<span><span class="text-surface font-medium">Send</span> — copy a snippet and fire your first email.</span>
-				</li>
-			</ol>
-		</div>
-
-		<div>
-			<CodeSnippet tabs={data.codeTabs} primaryTabIndices={[2, 5]} moreTabIndices={[0, 1, 3, 4, 6]} shadow={false} />
-		</div>
-	</div>
-</section>
-
-<!-- What's included free -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			What's included free
-		</div>
-		<h2 class="mb-3 text-surface">
-			Everything you need to ship.<br /><span class="text-primary">Nothing held back.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			Real limits, stated honestly — no asterisks, no "free for 12 months," no credit card on file.
+<section aria-labelledby="free-title" class="pt-page pb-10">
+	<div class="flex flex-col items-start gap-6">
+		<h1 id="free-title" class="m-0 flex flex-col items-start type-display text-surface">
+			Free email API
+			<span class="type-accent text-primary">for your first 3,000 emails a month.</span>
+		</h1>
+		<p class="-mt-2 max-w-[560px] type-lead text-surface">
+			A free email API for developers: send up to 3,000 emails a month by REST API, SDK or SMTP, with no
+			credit card and no time limit.
 		</p>
-	</div>
-
-	<div class="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-		{#each included as item}
-			<div class="flex items-start gap-3 border-b border-border/20 py-3">
-				<CheckIcon size={18} class="mt-0.5 shrink-0 text-primary" />
-				<span class="text-sm text-surface">{item}</span>
-			</div>
-		{/each}
-	</div>
-</section>
-
-<!-- SDKs -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			SDKs for every language
-		</div>
-		<h2 class="mb-3 text-surface">
-			Integrate in minutes,<br /><span class="text-primary">in your language.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			Typed, documented SDKs — plus a plain REST API and SMTP relay for everything else. The Laravel
-			package installs with a single command.
-		</p>
-	</div>
-
-	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-		{#each sdks as sdk}
-			<a
-				href={sdk.href}
+		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+			<Button size="lg" href={registerHref} onclick={() => trackCta('free_api_hero', 'Get a free API key', registerHref, 'primary')}>
+				Get a free API key
+			</Button>
+			<Button
+				size="lg"
+				variant="secondary"
+				href={docsHref}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="group flex items-center gap-4 border border-border/40 bg-white p-5 transition-colors hover:border-primary/30"
-				onclick={() => trackCta('free_api_sdk', sdk.label, sdk.href, 'secondary')}
+				onclick={() => trackCta('free_api_hero', 'See docs', docsHref, 'secondary')}
 			>
-				<div class="flex h-10 w-10 shrink-0 items-center justify-center border border-border/50 bg-background">
-					<img src={sdk.iconSrc} alt={sdk.label} class="h-5 w-5" />
-				</div>
-				<div>
-					<div class="text-sm font-semibold text-surface">{sdk.label}</div>
-					<div class="text-xs text-muted">{sdk.note}</div>
-				</div>
-			</a>
-		{/each}
+				See docs
+			</Button>
+		</div>
+		<p class="m-0 text-sm text-muted">DNS on Cloudflare? Your domain is set up in one click.</p>
 	</div>
 </section>
 
-<!-- Free vs paid -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			Free vs. paid
-		</div>
-		<h2 class="mb-3 text-surface">
-			Start free.<br /><span class="text-primary">Upgrade only when you need to.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			The free tier is a real product, not a teaser. Here's how to know when it's enough — and when
-			to move up.
-		</p>
-	</div>
-
-	<div class="grid gap-5 lg:grid-cols-2">
-		<div class="border border-border/40 bg-white p-6">
-			<div class="mb-4 flex items-center gap-2">
-				<CheckIcon size={18} class="text-primary" />
-				<h3 class="text-base text-surface">The free tier is enough when…</h3>
+<div class="grid grid-cols-1 gap-2 md:grid-cols-12">
+	<section aria-labelledby="request-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
+		<h2 id="request-heading" class="type-h3 m-0 text-white">Your first email.</h2>
+		<!-- Centred in the space under the heading, like the other product pages. -->
+		<div class="flex min-w-0 flex-1 items-center">
+			<div class="w-full min-w-0">
+				<CodeSwitcher tabs={data.sendTabs} label="Send an email" />
 			</div>
-			<ul class="space-y-3">
-				{#each freeEnough as item}
-					<li class="flex items-start gap-3 text-sm text-muted">
-						<CheckIcon size={16} class="mt-0.5 shrink-0 text-primary" />
-						<span>{item}</span>
-					</li>
-				{/each}
-			</ul>
 		</div>
-
-		<div class="border border-border/40 bg-white p-6">
-			<div class="mb-4 flex items-center gap-2">
-				<RocketLaunchIcon size={18} class="text-primary" />
-				<h3 class="text-base text-surface">Time to upgrade when…</h3>
-			</div>
-			<ul class="space-y-3">
-				{#each timeToUpgrade as item}
-					<li class="flex items-start gap-3 text-sm text-muted">
-						<ArrowRightIcon size={16} class="mt-0.5 shrink-0 text-primary" />
-						<span>{item}</span>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	</div>
-
-	<p class="mt-6 text-sm text-muted">
-		See the full breakdown on the
-		<a class="text-primary underline underline-offset-2" href="/pricing/">pricing page</a>, or read how the
-		<a class="text-primary underline underline-offset-2" href="/email-api/">transactional email API</a> works
-		for production sending.
-	</p>
-</section>
-
-<!-- Lettr vs other free email APIs -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			Lettr vs. other free email APIs
-		</div>
-		<h2 class="mb-3 text-surface">
-			Free, without the<br /><span class="text-primary">sandbox friction.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			Most "free" email APIs make you fight a sandbox, wire up DNS by hand, or watch the trial expire.
-			Here's how Lettr's free tier compares to a typical cloud free tier like AWS SES.
-		</p>
-	</div>
-
-	<div class="overflow-x-auto border border-border/40 bg-white">
-		<table class="w-full min-w-[560px] border-collapse text-left">
-			<thead>
-				<tr class="border-b border-border/40">
-					<th class="p-4 text-[11px] font-medium uppercase tracking-wider text-muted/70">&nbsp;</th>
-					<th class="p-4 text-sm font-semibold text-primary">Lettr free</th>
-					<th class="p-4 text-sm font-semibold text-surface">AWS SES free tier</th>
-				</tr>
-			</thead>
+	</section>
+	<section aria-labelledby="facts-heading" class="flex flex-col gap-6 bg-white p-6 md:col-span-5 md:p-8">
+		<h2 id="facts-heading" class="type-h3 m-0 text-surface">The free plan.</h2>
+		<table class="w-full border-collapse text-left text-sm">
 			<tbody>
-				{#each comparison as row, i}
-					<tr class="{i < comparison.length - 1 ? 'border-b border-border/20' : ''}">
-						<td class="p-4 align-top text-sm font-medium text-surface">{row.feature}</td>
-						<td class="p-4 align-top">
-							<div class="flex items-start gap-2 text-sm text-muted">
-								<CheckIcon size={16} class="mt-0.5 shrink-0 text-primary" />
-								<span>{row.lettr}</span>
-							</div>
-						</td>
-						<td class="p-4 align-top">
-							{#if row.ses}
-								<div class="flex items-start gap-2 text-sm text-muted">
-									<MinusIcon size={16} class="mt-0.5 shrink-0 text-muted/50" />
-									<span>{row.ses}</span>
-								</div>
-							{:else}
-								<div class="flex items-start gap-2 text-sm text-muted/60">
-									<MinusIcon size={16} class="mt-0.5 shrink-0 text-muted/40" />
-									<span>Not available</span>
-								</div>
-							{/if}
-						</td>
+				{#each freeFacts as fact (fact.term)}
+					<tr class="border-t border-hairline first:border-t-0">
+						<th scope="row" class="w-[104px] py-3 pr-4 align-top font-normal text-subtle">{fact.term}</th>
+						<td class="py-3 align-top text-surface [overflow-wrap:anywhere]">{fact.value}</td>
 					</tr>
 				{/each}
 			</tbody>
 		</table>
+	</section>
+</div>
+
+<section aria-labelledby="included-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="included-heading" class="type-h2 m-0 text-surface">What do you get for free?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">The same product as the paid plans, with a lower limit.</p>
 	</div>
-	<p class="mt-4 text-xs text-muted/70">
-		Comparison reflects publicly documented free-tier behavior and may change. AWS and Amazon SES are
-		trademarks of Amazon.com, Inc.
+	<PointCards cards={freeIncluded} columns={3} label="Included on the free plan" padded={false} />
+</section>
+
+<section aria-labelledby="inout-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="inout-heading" class="type-h2 m-0 text-surface">What's in the free plan, and what isn't?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">The whole list, so there are no surprises when you grow.</p>
+	</div>
+	<div class="grid gap-2 md:grid-cols-2">
+		{#each [{ title: 'Included', items: freeInOut.included, tone: 'bg-primary' }, { title: 'Not included', items: freeInOut.excluded, tone: 'bg-border' }] as side (side.title)}
+			<div class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<h3 class="type-h5 m-0 text-surface">{side.title}</h3>
+				<ul class="m-0 flex list-none flex-col gap-3 p-0">
+					{#each side.items as item (item)}
+						<li class="flex items-start gap-3 text-base text-surface">
+							<span class="mt-2.5 size-2 shrink-0 {side.tone}" aria-hidden="true"></span>
+							{item}
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
+	</div>
+</section>
+
+<section aria-labelledby="key-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="key-heading" class="type-h2 m-0 text-surface">How do you get a free API key?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Three steps from sign-up to your first real email.</p>
+	</div>
+	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
+		{#each freeSteps as step, i (step.title)}
+			<li class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<span class="type-h3 text-primary" aria-hidden="true">{i + 1}</span>
+				<div class="flex flex-col gap-2">
+					<h3 class="type-h5 m-0 text-surface">{step.title}</h3>
+					<p class="m-0 text-base leading-[1.6] text-subtle">{step.body}</p>
+				</div>
+			</li>
+		{/each}
+	</ol>
+	<p class="m-0 text-base text-subtle">
+		Want to test before your domain is ready? A sandbox key sends to your own inbox, with no domain needed.
+		<a
+			href="https://docs.lettr.com/learn/api-keys/sandbox"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">How sandbox keys work</a
+		>
 	</p>
 </section>
 
-<!-- Deliverability -->
-<section class="section-y border-b border-border/30">
-	<div class="mb-12">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			Deliverability built in
-		</div>
-		<h2 class="mb-3 text-surface">
-			Free, but not<br /><span class="text-primary">throwaway.</span>
-		</h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			A free key shouldn't mean mail in the spam folder. The deliverability tooling that powers paid
-			plans is on the free tier too.
-		</p>
+<section aria-labelledby="sdk-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="sdk-heading" class="type-h2 m-0 text-surface">Which languages have a free SDK?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Every official SDK works on the free plan. Anything else can use the REST API or SMTP.</p>
 	</div>
-
-	<div class="grid gap-5 sm:grid-cols-3">
-		{#each deliverability as item}
-			<div class="border border-border/40 bg-white p-6">
-				<div class="mb-4 flex h-10 w-10 items-center justify-center border border-border/50 bg-background">
-					<item.icon size={20} class="text-primary" />
-				</div>
-				<h3 class="mb-1 text-base text-surface">{item.title}</h3>
-				<p class="text-sm leading-relaxed text-muted">{item.description}</p>
-			</div>
-		{/each}
-	</div>
-</section>
-
-<TalkToExpert />
-
-<!-- FAQ -->
-<section class="py-16 border-b border-border/30">
-	<div class="mb-10">
-		<div class="mb-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-label uppercase text-primary/80">
-			<span class="block w-6 h-px bg-primary/60"></span>
-			FAQ
-		</div>
-		<h2 class="mb-3 text-surface">Free email API <span class="text-primary">questions</span></h2>
-		<p class="text-body text-muted max-w-[55ch]">
-			The honest answers free-tier shoppers actually want.
-		</p>
-	</div>
-
-	<div class="space-y-0" data-markdown="faq">
-		{#each faqs as faq, i}
-			<div class="{i < faqs.length - 1 ? 'border-b border-border/20' : ''}">
-				<button
-					onclick={() => toggleFaq(i)}
-					class="flex w-full items-center justify-between py-5 text-left"
+	<ul class="m-0 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-3 lg:grid-cols-7">
+		{#each sdkLinks as sdk (sdk.label)}
+			<li class="flex">
+				<a
+					href={sdk.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					onclick={() => trackCta('free_api_sdk', sdk.label, sdk.href, 'secondary')}
+					class="flex w-full flex-col items-start gap-4 bg-white p-6 transition-colors hover:bg-white/70"
 				>
-					<h3 class="text-sm text-surface">{faq.question}</h3>
-					<CaretDownIcon
-						size={14}
-						class="shrink-0 ml-4 text-muted transition-transform duration-200 {openFaq === i ? 'rotate-180' : ''}"
-					/>
-				</button>
-				{#if openFaq === i}
-					<div transition:slide={{ duration: 200 }}>
-						<p class="text-caption text-muted leading-relaxed max-w-[65ch] pb-5">{faq.answer}</p>
-					</div>
-				{/if}
+					<img src={sdk.icon} alt="" width="24" height="24" class="size-6" />
+					<span class="type-h6 text-surface">{sdk.label}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<section aria-labelledby="limit-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="limit-heading" class="type-h2 m-0 text-surface">What happens when you hit the limit?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">On the free plan sending stops, so there's never a surprise bill. On paid plans it never stops.</p>
+	</div>
+	<div class="grid gap-2 md:grid-cols-2">
+		{#each limitCompare as side (side.plan)}
+			<div class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<h3 class="type-h5 m-0 text-surface">{side.plan}</h3>
+				<ul class="m-0 flex list-none flex-col gap-3 p-0">
+					{#each side.points as point (point)}
+						<li class="flex items-start gap-3 text-base text-surface">
+							<span class="mt-2.5 size-2 shrink-0 {side.tone}" aria-hidden="true"></span>
+							{point}
+						</li>
+					{/each}
+				</ul>
 			</div>
 		{/each}
 	</div>
 </section>
 
-<div class="pb-4">
-	<ProductLinks />
-</div>
-
-<!-- Final CTA -->
-<section class="section-y">
-	<div class="flex flex-col items-center text-center">
-		<h2 class="mb-3 text-surface">
-			Get your <span class="text-primary">free API key.</span>
-		</h2>
-		<p class="mb-8 max-w-[46ch] text-body text-muted">
-			Send your first 3,000 emails a month free — no credit card, no sandbox, no expiry. Upgrade only
-			when you outgrow it.
-		</p>
-		<div class="flex flex-wrap items-center justify-center gap-2">
-			<Button
-				size="lg"
-				variant="primary"
-				href={registerHref}
-				onclick={() => trackCta('free_api_footer', 'Get a free API key', registerHref, 'primary')}
-			>Get a free API key</Button>
-			<Button
-				size="lg"
-				variant="secondary"
-				href="/email-api/"
-				onclick={() => trackCta('free_api_footer', 'Explore the email API', '/email-api/', 'secondary')}
-			>Explore the email API</Button>
+<section aria-labelledby="ses-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="ses-heading" class="type-h2 m-0 text-surface">How does it compare to the AWS SES free tier?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">A monthly plan with no end date, against a pool of credits that runs out after a year.</p>
+	</div>
+	<div class="bg-white p-6 md:p-8">
+		<p class="m-0 mb-4 text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</p>
+		<div class="-mx-6 overflow-x-auto px-6 md:-mx-8 md:px-8">
+			<table class="w-full min-w-[560px] border-collapse text-left">
+				<thead>
+					<tr>
+						<th scope="col" class="w-[28%] pb-3.5 text-sm font-normal text-subtle"><span class="sr-only">Feature</span></th>
+						<th scope="col" class="pb-3.5 text-sm font-bold text-primary">Lettr free</th>
+						<th scope="col" class="pb-3.5 text-sm font-normal text-subtle">AWS SES free tier</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each sesCompare as row (row.feature)}
+						<tr class="border-t border-hairline">
+							<th scope="row" class="py-3.5 pr-4 align-top text-sm font-semibold text-surface">{row.feature}</th>
+							<td class="py-3.5 pr-4 align-top text-sm text-surface">{row.lettr}</td>
+							<td class="py-3.5 align-top text-sm text-subtle">{row.ses}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
 		</div>
+		<p class="m-0 mt-6 text-xs text-subtle">From each provider's public pages, checked 1 December 2026. AWS and Amazon SES are trademarks of Amazon.com, Inc.</p>
 	</div>
 </section>
+
+<InvoiceSection heading="What does it cost after the free plan?" />
+
+<section aria-labelledby="related-heading" class="section-y flex flex-col gap-10">
+	<h2 id="related-heading" class="type-h2 m-0 text-surface">Keep reading.</h2>
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+		{#each related as link (link.href)}
+			<li class="flex">
+				<a href={link.href} class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8">
+					<span class="type-h6 flex items-center justify-between gap-4 text-surface">
+						{link.title}
+						<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+					</span>
+					<span class="text-base leading-[1.6] text-subtle">{link.body}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<FaqSection items={freeFaqs} heading="Free email API questions." placement="free_api" />
