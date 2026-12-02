@@ -19,6 +19,7 @@ export const marketingFacts: { term: string; value: string }[] = [
   { term: "Audience", value: "Lists, segments, topics and your own contact properties" },
   { term: "Languages", value: "One campaign, sent in each contact's language" },
   { term: "Unsubscribes", value: "One-click, plus a hosted preference page in 18 languages" },
+  { term: "Editor", value: "Drag-and-drop, with synced headers and footers" },
   { term: "Automations", value: "Not yet" },
 ];
 
