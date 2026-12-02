@@ -325,7 +325,7 @@
 					<button
 						type="button"
 						aria-describedby="editor-part-{marker.n}"
-						class="grid size-8 cursor-help place-items-center bg-green text-sm font-semibold text-white shadow-[0_0_0_3px_white] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+						class="grid size-8 cursor-help place-items-center bg-forest text-sm font-semibold text-green shadow-[0_0_0_2px_var(--color-green),0_6px_16px_rgba(0,32,16,0.4)] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
 					>
 						<span class="sr-only">Part </span>{marker.n}
 					</button>
@@ -346,7 +346,7 @@
 	<ol class="m-0 flex list-none flex-col gap-2 p-0 sm:hidden">
 		{#each editorParts as part, i (part.title)}
 			<li class="flex gap-4 bg-white p-5">
-				<span class="grid size-8 shrink-0 place-items-center bg-green text-sm font-semibold text-white" aria-hidden="true">{i + 1}</span>
+				<span class="grid size-8 shrink-0 place-items-center bg-forest text-sm font-semibold text-green" aria-hidden="true">{i + 1}</span>
 				<span class="flex flex-col gap-1">
 					<span class="type-h6 text-surface">{part.title}</span>
 					<span class="text-base leading-[1.6] text-subtle">{part.body}</span>
