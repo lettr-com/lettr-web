@@ -659,22 +659,41 @@
   }
 
   /* Article rhythm (BlogPost only; glossary pages keep the .blog-prose spacing).
-     Tighter between paragraphs, more air before a section, and a heading stays
-     close to the text it introduces. */
+     Redesign, Dec 2026 (owner: "everything blends together"): on the 8px grid, a
+     section opens with 64px of air, a subsection with 40px, and each heading sits
+     16px from its own text, so it reads with what follows, never with what came
+     before. Blocks within a section are 24px apart. */
   .article-prose > * + * {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
   }
 
   .article-prose > h2 {
-    margin-top: 2.75rem;
+    margin-top: 4rem;
   }
 
   .article-prose > h3 {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
 
   .article-prose > :is(h2, h3) + * {
-    margin-top: 0.875rem;
+    margin-top: 1rem;
+  }
+
+  .article-prose > h2 + h3 {
+    margin-top: 1.5rem;
+  }
+
+  /* Tables sit in a white card like the site's other comparison tables, so a
+     reader skimming past the prose sees them as one block. */
+  .article-prose .table-scroll {
+    background-color: var(--color-white);
+    padding: 1rem 1.5rem;
+  }
+
+  @media (width >= 48rem) {
+    .article-prose .table-scroll {
+      padding: 1.5rem 2rem;
+    }
   }
 
   .blog-prose a {
