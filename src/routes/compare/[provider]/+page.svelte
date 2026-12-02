@@ -6,7 +6,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
-	import { checkedLabel, fillSavings, lettrPrice, maxSavings, priceDifference, providerFaqs, providerList, providers } from '$lib/data/providers';
+	import { checkedLabel, fillSavings, lettrPrice, maxSavings, priceDifference, providerFaqs, providerList, providerMeta, providers } from '$lib/data/providers';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
@@ -31,7 +31,7 @@
 	const checked = $derived(checkedLabel(provider.checked));
 	const others = $derived(providerList.filter((p) => p.slug !== provider.slug));
 	const fill = (text: string) => fillSavings(text, provider);
-	const description = $derived(fill(provider.seo.description));
+	const meta = $derived(providerMeta(provider));
 	const faqs = $derived(providerFaqs(provider));
 
 	const switching = $derived([
@@ -69,14 +69,14 @@
 	const volumeLabel = (n: number) => n.toLocaleString('en-US');
 </script>
 
-<Seo title={provider.seo.title} {description} ogTitle="Lettr vs {provider.name}" ogDescription={description} />
+<Seo title={meta.title} description={meta.description} ogTitle="Lettr vs {provider.name}" ogDescription={meta.ogDescription} />
 
 <svelte:head>
 	{@html jsonLdScript(
 		productPageJsonLd({
 			path: `/compare/${provider.slug}/`,
 			name: `Lettr vs ${provider.name}`,
-			description,
+			description: meta.description,
 			parent: { name: 'Compare', path: '/compare/' }
 		})
 	)}

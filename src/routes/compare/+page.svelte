@@ -22,7 +22,8 @@
 
 	// The headline saving is the biggest one on any compare page's price table, so it can't drift from them.
 	const topSavings = Math.max(...providerList.map(maxSavings));
-	const metaDescription = `See how Lettr compares with Resend, Postmark, SendGrid, Mailgun, MailerSend and Brevo, what switching involves, and who it isn't for. Up to ${topSavings}% cheaper.`;
+	// Pre-redesign wording (owner, 2 Dec 2026); only the saving is computed, so it matches the compare pages.
+	const metaDescription = `See how Lettr compares to other email providers. Switch from Resend, Postmark, SendGrid, Mailgun, or MailerSend and save up to ${topSavings}%.`;
 
 	let registerHref = $state(registerUrl);
 
@@ -158,10 +159,10 @@
 {/snippet}
 
 <Seo
-	title="Best Email APIs Compared: SendGrid, Mailgun, Resend | Lettr"
+	title="Best Email APIs Compared – SendGrid, Mailgun, Resend | Lettr"
 	description={metaDescription}
-	ogTitle="Compare Lettr with the tools you use today"
-	ogDescription={metaDescription}
+	ogTitle="Compare Email Providers | Lettr"
+	ogDescription="See how Lettr compares to other email providers. Switch from Resend, Postmark, SendGrid, Mailgun, or MailerSend."
 />
 
 <svelte:head>

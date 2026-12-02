@@ -53,7 +53,11 @@ export interface ProviderData {
   priceNote: string;
   /** Questions specific to this provider; pricing, switching and data questions are added for every page. */
   faqs: ProviderFaq[];
-  seo: { title: string; description: string };
+  /**
+   * The line the meta description and OG text are built from: the pre-redesign tagline, kept
+   * because SEO data changes only with the owner's OK (2 Dec 2026). Brevo is new, so it got one.
+   */
+  metaTagline: string;
 }
 
 /** Lettr's monthly price at a volume from the price table, from the /pricing/ plan steps. */
@@ -128,6 +132,24 @@ export function providerFaqs(provider: ProviderData): ProviderFaq[] {
       "Account data is stored in the EU, and Lettr is GDPR compliant. A data processing agreement is available from support, and accounts can use two-factor sign-in.",
   };
   return [pricing, ...provider.faqs, switching, data];
+}
+
+/**
+ * Title, description and OG text in the pre-redesign wording (owner, 2 Dec 2026: redesigns keep SEO
+ * data as it was). Only the saving is updated, from the price table, so it matches the page; the old
+ * em dash became a comma (no em dashes in Lettr copy).
+ */
+export function providerMeta(provider: ProviderData): {
+  title: string;
+  description: string;
+  ogDescription: string;
+} {
+  const max = maxSavings(provider);
+  return {
+    title: `${provider.name} Alternative – Lettr vs ${provider.name} (2026) | Lettr`,
+    description: `Compare Lettr with ${provider.name} on price, deliverability, and features. ${provider.metaTagline}, save up to ${max}% on transactional email.`,
+    ogDescription: `${provider.metaTagline}. Save up to ${max}% on transactional email.`,
+  };
 }
 
 /** What each provider gives free, for the free-plan table on /compare/ (from the same rows as each page). */
@@ -232,11 +254,7 @@ export const providers: Record<string, ProviderData> = {
           "Not yet. Today you send transactional email from your app, and one-off or scheduled campaigns to lists and segments. If you need automated sequences now, Resend has them.",
       },
     ],
-    seo: {
-      title: "Lettr vs Resend: A Cheaper Resend Alternative | Lettr",
-      description:
-        "Lettr vs Resend, checked December 2026: Lettr costs {range} less for transactional email and stores account data in the EU. Resend has automations.",
-    },
+    metaTagline: "Move beyond basic email APIs",
   },
   postmark: {
     name: "Postmark",
@@ -288,11 +306,7 @@ export const providers: Record<string, ProviderData> = {
           "Campaigns go through their own queue, so password resets don't line up behind them. You can also send each kind from its own subdomain, and Business plans can add a dedicated IP.",
       },
     ],
-    seo: {
-      title: "Lettr vs Postmark: A Cheaper Postmark Alternative | Lettr",
-      description:
-        "Lettr vs Postmark, checked December 2026: Lettr costs {range} less, adds campaigns and a visual editor, and stores account data in the EU.",
-    },
+    metaTagline: "Everything Postmark does, and more",
   },
   sendgrid: {
     name: "SendGrid",
@@ -347,11 +361,7 @@ export const providers: Record<string, ProviderData> = {
         links: [{ label: "Email marketing", href: "/email-marketing/" }],
       },
     ],
-    seo: {
-      title: "Lettr vs SendGrid: A Simpler SendGrid Alternative | Lettr",
-      description:
-        "Lettr vs SendGrid, checked December 2026: app email and campaigns on one account, a free plan that doesn't end, and {range} lower prices.",
-    },
+    metaTagline: "A modern alternative to SendGrid",
   },
   mailgun: {
     name: "Mailgun",
@@ -400,11 +410,7 @@ export const providers: Record<string, ProviderData> = {
         links: [{ label: "Inbound email API", href: "/inbound-email-api/" }],
       },
     ],
-    seo: {
-      title: "Lettr vs Mailgun: A Cheaper Mailgun Alternative | Lettr",
-      description:
-        "Lettr vs Mailgun, checked December 2026: Lettr costs {range} less and adds campaigns for your team. Mailgun has email validation and a US or EU region.",
-    },
+    metaTagline: "More than just an email API",
   },
   mailersend: {
     name: "MailerSend",
@@ -451,11 +457,7 @@ export const providers: Record<string, ProviderData> = {
     ],
     priceNote: "MailerSend: Starter plan, billed monthly (the page defaults to yearly).",
     faqs: [],
-    seo: {
-      title: "Lettr vs MailerSend: Cheaper MailerSend Alternative | Lettr",
-      description:
-        "Lettr vs MailerSend, checked December 2026: Lettr costs {range} less and adds campaigns in the same account. MailerSend adds SMS and WhatsApp.",
-    },
+    metaTagline: "Built for developers who care about email",
   },
   brevo: {
     name: "Brevo",
@@ -525,11 +527,7 @@ export const providers: Record<string, ProviderData> = {
         links: [{ label: "Email API", href: "/email-api/" }],
       },
     ],
-    seo: {
-      title: "Lettr vs Brevo: A Brevo Alternative for Developers | Lettr",
-      description:
-        "Lettr vs Brevo, checked December 2026: Lettr is email only, built for developers, and costs {range} less for transactional email. Brevo adds CRM and SMS.",
-    },
+    metaTagline: "Built for developers, not a marketing suite",
   },
 };
 
