@@ -5,7 +5,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
-	import { maxSavings, providerList } from '$lib/data/providers';
+	import { checkedLabel, freePlan, lettr, maxSavings, providerList } from '$lib/data/providers';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
@@ -99,6 +99,12 @@
 	};
 
 	const faqs = [
+		{
+			question: 'Which transactional email provider has the best free plan?',
+			answer:
+				'Lettr and Resend both give 3,000 emails a month (100 a day) with no end date; Lettr adds 500 marketing contacts, Resend 1,000. Brevo gives 300 emails a day, MailerSend 500 a month, Mailgun 100 a day, Postmark 100 a month, and SendGrid a 60-day trial. Checked 2 December 2026.',
+			links: [{ label: 'Free email API', href: '/free-email-api/' }]
+		},
 		{
 			question: 'Can I run Lettr next to my current provider while I switch?',
 			answer:
@@ -226,6 +232,7 @@
 			</li>
 		{/each}
 	</ul>
+	<p class="m-0 text-sm text-subtle">Percentages are the lower monthly price for sending email, from each comparison's price table.</p>
 	<p class="m-0 flex flex-wrap gap-x-6 gap-y-2 text-base text-subtle">
 		<span>Roundups:</span>
 		{#each guides as guide (guide.slug)}
@@ -238,6 +245,40 @@
 			</a>
 		{/each}
 	</p>
+</section>
+
+<!-- Free plans side by side (growth review, 2 Dec): Google shows the site for long "free transactional
+     email api ... comparison" questions and no page answered them. Rows come from each compare page's data. -->
+<section aria-labelledby="free-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="free-heading" class="type-h2 m-0 text-surface">How do the free plans compare?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">What each transactional email provider gives you before you pay, from their own pricing pages.</p>
+	</div>
+	<div class="bg-white p-6 md:p-8">
+		<table class="w-full border-collapse text-left">
+			<thead>
+				<tr>
+					<th scope="col" class="w-[32%] pb-3.5 text-sm font-normal text-subtle">Provider</th>
+					<th scope="col" class="pb-3.5 text-sm font-normal text-subtle">Free plan</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr class="border-t border-hairline">
+					<th scope="row" class="py-3.5 pr-4 align-top text-sm font-bold text-primary">Lettr</th>
+					<td class="py-3.5 align-top text-sm text-surface">{lettr.free}</td>
+				</tr>
+				{#each providerList as provider (provider.slug)}
+					<tr class="border-t border-hairline">
+						<th scope="row" class="py-3.5 pr-4 align-top text-sm font-semibold text-surface">
+							<a href="/compare/{provider.slug}/" class="underline decoration-border underline-offset-4 hover:decoration-surface">{provider.name}</a>
+						</th>
+						<td class="py-3.5 align-top text-sm text-subtle">{freePlan(provider)}</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+		<p class="m-0 mt-6 text-xs text-subtle">From each provider's public pricing page, checked {checkedLabel(providerList[0].checked)}.</p>
+	</div>
 </section>
 
 <section aria-labelledby="stack-heading" class="section-y flex flex-col gap-10">

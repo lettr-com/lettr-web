@@ -130,8 +130,13 @@ export function providerFaqs(provider: ProviderData): ProviderFaq[] {
   return [pricing, ...provider.faqs, switching, data];
 }
 
+/** What each provider gives free, for the free-plan table on /compare/ (from the same rows as each page). */
+export function freePlan(provider: ProviderData): string {
+  return provider.rows.find((row) => row.feature === "Free plan")?.competitor ?? "";
+}
+
 /** Lettr's column, shared by every page so the facts stay the same everywhere. */
-const lettr = {
+export const lettr = {
   free: "3,000 emails a month (100 a day) and 500 marketing contacts, with no end date",
   sending: "REST API and SMTP relay, with idempotency keys and scheduled sending",
   sdks: "Node.js, PHP, Python, Go, Rust and Java, plus a Laravel package",
@@ -180,9 +185,10 @@ export const providers: Record<string, ProviderData> = {
     name: "Resend",
     slug: "resend",
     logo: "/images/compare/resend.svg",
-    tagline: "Two developer APIs with campaigns. Lettr costs less and keeps data in the EU.",
+    tagline:
+      "Two developer APIs with campaigns. Lettr costs less and stores account data in the EU.",
     verdict:
-      "Both are email APIs for developers, with a visual editor and marketing campaigns. Lettr costs {range} less for transactional email and keeps account data in the EU. Resend has automations and more SDKs today.",
+      "Both are email APIs for developers, with a visual editor and marketing campaigns. Lettr costs {range} less for transactional email and stores account data in the EU. Resend has automations and more SDKs today.",
     checked: CHECKED,
     sources: [
       { label: "resend.com/pricing", url: "https://resend.com/pricing" },
@@ -238,7 +244,7 @@ export const providers: Record<string, ProviderData> = {
     logo: "/images/compare/postmark.svg",
     tagline: "Transactional sending plus campaigns, for less.",
     verdict:
-      "Both send transactional email over API and SMTP. Lettr costs {range} less, adds campaigns and a drag-and-drop editor your team can use, and keeps account data in the EU. Postmark keeps a longer message history and has a long track record.",
+      "Both send transactional email over API and SMTP. Lettr costs {range} less, adds campaigns and a drag-and-drop editor your team can use, and stores account data in the EU. Postmark keeps a longer message history and has a long track record.",
     checked: CHECKED,
     sources: [
       { label: "postmarkapp.com/pricing", url: "https://postmarkapp.com/pricing" },
@@ -406,7 +412,7 @@ export const providers: Record<string, ProviderData> = {
     logo: "/images/compare/mailersend.svg",
     tagline: "Email API and campaigns in one account, for less.",
     verdict:
-      "Both have an email API with a drag-and-drop builder, and both keep data in the EU. Lettr costs {range} less and adds campaigns in the same account. MailerSend adds SMS, WhatsApp and blocklist monitoring.",
+      "Both have an email API with a drag-and-drop builder, and both store data in the EU (for Lettr, account data). Lettr costs {range} less and adds campaigns in the same account. MailerSend adds SMS, WhatsApp and blocklist monitoring.",
     checked: CHECKED,
     sources: [{ label: "mailersend.com/pricing", url: "https://www.mailersend.com/pricing" }],
     rows: rows({
