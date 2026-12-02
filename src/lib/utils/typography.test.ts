@@ -19,8 +19,13 @@ describe("noWidow", () => {
   });
 
   it("ignores surrounding whitespace", () => {
-    expect(noWidow("  Introducing multilingual campaigns ")).toBe(
-      "Introducing multilingual campaigns",
+    expect(noWidow("  Introducing multilingual campaigns today ")).toBe(
+      "Introducing multilingual campaigns today",
     );
+  });
+
+  it("leaves titles of three words or fewer free to break", () => {
+    expect(noWidow("Email deliverability checklist")).toBe("Email deliverability checklist");
+    expect(noWidow("SMTP relay")).toBe("SMTP relay");
   });
 });
