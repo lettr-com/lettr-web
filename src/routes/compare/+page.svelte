@@ -197,7 +197,7 @@
 					class="group flex w-full flex-col gap-6 border-l-[3px] border-transparent bg-white p-6 transition-colors hover:border-primary hover:bg-primary-soft md:p-8"
 					onclick={() => trackProviderClick(provider.slug, provider.name, savings)}
 				>
-					<span class="flex items-center gap-3" aria-hidden="true">
+					<span class="flex items-center gap-3" aria-hidden="true" data-markdown="skip">
 						<span class="flex size-12 items-center justify-center bg-background">
 							<img src="/images/logos/lettr-icon.svg" alt="" class="size-6" />
 						</span>
