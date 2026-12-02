@@ -127,7 +127,7 @@
 			<p class="m-0 text-sm text-white/60">500 contacts free, no card. Unlimited campaigns.</p>
 		</div>
 		<div class="mt-12 h-[300px] overflow-hidden sm:h-[380px] md:mt-16 lg:h-[460px]">
-			<div class="mx-auto max-w-[1080px] select-none" role="img" aria-label="Preview of the Lettr campaign editor: a product update for a segment, in three languages">
+			<div class="w-full select-none" role="img" aria-label="Preview of the Lettr campaign editor: a product update for a segment, in three languages">
 				<CampaignEditorPreview />
 			</div>
 		</div>
