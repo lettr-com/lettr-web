@@ -36,9 +36,12 @@
 	const focusRing =
 		'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary';
 
+	// Focus goes to the sheet, not its first item: screen readers and keyboards land in the menu
+	// (Tab reaches the first item), but nothing looks selected after a tap. iOS draws the
+	// focus-visible ring on a programmatically focused link even when it was opened by touch.
 	async function focusFirst() {
 		await tick();
-		list?.querySelector<HTMLElement>('a, button')?.focus();
+		list?.focus({ preventScroll: true });
 	}
 
 	function drill(key: MenuKey | null) {
@@ -75,8 +78,8 @@
 	</a>
 {/snippet}
 
-<div {id} class="nav-sheet fixed inset-x-0 top-14 bottom-0 z-40 flex flex-col border-t border-hairline bg-white lg:hidden">
-	<div bind:this={list} class="flex-1 overflow-y-auto overscroll-contain">
+<div {id} class="nav-sheet fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] bottom-0 z-40 flex flex-col border-t border-hairline bg-white lg:hidden">
+	<div bind:this={list} tabindex="-1" class="flex-1 overflow-y-auto overscroll-contain outline-none">
 		{#if !activeMenu}
 			<ul class="flex flex-col px-4 pt-2">
 				{#each menus as menu (menu.key)}

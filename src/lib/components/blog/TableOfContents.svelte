@@ -204,7 +204,7 @@
 	<!-- Mobile: a control that appears once the header is gone, only while scrolling back up. -->
 	<div
 		data-markdown="skip"
-		class="fixed bottom-4 left-4 right-[84px] z-40 transition-[opacity,translate] duration-200 lg:hidden {showPill
+		class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-[84px] z-40 transition-[opacity,translate] duration-200 lg:hidden {showPill
 			? 'translate-y-0 opacity-100'
 			: 'pointer-events-none translate-y-4 opacity-0'}"
 	>

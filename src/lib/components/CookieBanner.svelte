@@ -60,7 +60,7 @@
 </script>
 
 {#if visible}
-	<div class="fixed bottom-0 left-0 right-0 z-[60] border-t border-border/30 glass">
+	<div class="fixed bottom-0 left-0 right-0 z-[60] border-t border-border/30 pb-[env(safe-area-inset-bottom)] glass">
 		<div class="mx-auto max-w-[624px] narrow:max-w-none px-6 py-4 flex items-start justify-between gap-4 narrow:flex-col narrow:items-stretch">
 			<div class="min-w-0">
 				<p class="text-sm text-muted">

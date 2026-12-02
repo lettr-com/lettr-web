@@ -103,7 +103,7 @@
 
 <a
 	href="#main-content"
-	class="fixed top-3 left-3 z-[100] -translate-y-24 bg-white px-4 py-2 text-sm font-semibold text-surface shadow-lg transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-primary motion-reduce:transition-none"
+	class="fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-3 z-[100] -translate-y-24 bg-white px-4 py-2 text-sm font-semibold text-surface shadow-lg transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-primary motion-reduce:transition-none"
 >
 	Skip to content
 </a>

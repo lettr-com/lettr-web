@@ -114,7 +114,7 @@
 	];
 </script>
 
-<footer class="relative -mb-2 overflow-hidden bg-[#23020b] text-white">
+<footer class="relative mb-[calc(-1*var(--frame-bottom))] overflow-hidden bg-[#23020b] text-white">
 	<div class="mx-auto max-w-page px-6 pt-14 md:pt-24">
 		<!-- CTA -->
 		<div id="signup" class="flex flex-col gap-6 pb-9 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-16">

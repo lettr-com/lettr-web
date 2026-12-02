@@ -1199,25 +1199,34 @@ html:has(.bleed, .orbit-hero) {
 /* The site sits in a plum frame: the page is 8px in from every window edge and scrolls inside
    it. The frame is a fixed overlay (a hole whose spread shadow paints the plum), so the page
    keeps its own scrolling and fixed navbar; the body's 8px padding keeps the first and last
-   8px out from under it. Above the navbar (z 50), below the cookie banner and dialogs (z 60+). */
+   8px out from under it. Above the navbar (z 50), below the cookie banner and dialogs (z 60+).
+   On phones with a notch or Dynamic Island the page covers the whole screen (viewport-fit=cover
+   in app.html), so the frame grows by the safe-area insets and the strip behind the status bar
+   is plum instead of showing the page scrolling underneath. Without a notch the insets are 0. */
+:root {
+  --frame-top: calc(8px + env(safe-area-inset-top));
+  --frame-right: calc(8px + env(safe-area-inset-right));
+  --frame-bottom: calc(8px + env(safe-area-inset-bottom));
+  --frame-left: calc(8px + env(safe-area-inset-left));
+}
 html {
   background: var(--color-plum);
 }
 body {
-  padding: 8px;
+  padding: var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left);
 }
 html::after {
   content: "";
   position: fixed;
-  inset: 8px;
+  inset: var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left);
   z-index: 55;
   box-shadow: 0 0 0 100vmax var(--color-plum);
   pointer-events: none;
 }
 header.fixed {
-  top: 8px;
-  right: 8px;
-  left: 8px;
+  top: var(--frame-top);
+  right: var(--frame-right);
+  left: var(--frame-left);
 }
 
 /* No sideways scrolling: anything that overruns the frame is clipped at the window, not
