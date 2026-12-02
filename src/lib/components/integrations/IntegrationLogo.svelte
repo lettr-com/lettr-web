@@ -2,18 +2,20 @@
 	import type { Integration } from '$lib/integrations/types';
 
 	interface Props {
-		entry: Pick<Integration, 'name' | 'logo' | 'lettermark' | 'brandLogo' | 'logoScale'>;
+		entry: Pick<Integration, 'name' | 'logo' | 'wordmark' | 'lettermark' | 'brandLogo' | 'logoScale'>;
 		/** Rendered width and height of the mark's box. */
 		size?: number;
 		/** Text colour class for a one-colour glyph, drawn as a mask. Brand logos ignore it. */
 		tone?: string;
 		/** The tile is dark, so a brand's dark-background file is used where it has one. */
 		onDark?: boolean;
+		/** Use the entry's wide wordmark when it has one (hub cards). */
+		wide?: boolean;
 		/** Extra classes for the mark itself, e.g. a responsive scale. */
 		class?: string;
 	}
 
-	let { entry, size = 48, tone = 'text-surface', onDark = false, class: className = '' }: Props = $props();
+	let { entry, size = 48, tone = 'text-surface', onDark = false, wide = false, class: className = '' }: Props = $props();
 
 	// marks that run edge to edge are drawn smaller so every logo reads the same size
 	const markSize = $derived(Math.round(size * (entry.logoScale ?? 1)));
@@ -26,7 +28,17 @@
 	);
 </script>
 
-{#if brandSrc}
+{#if wide && entry.wordmark}
+	<!-- a wide one-colour logo, as wide as about two and a half square marks so it carries the same weight -->
+	<span
+		class="block shrink-0 bg-current opacity-75 {tone} {className}"
+		style:width="{Math.round(size * 2.6)}px"
+		style:height="{Math.round(size * 0.5)}px"
+		style:mask="url({entry.wordmark}) center / contain no-repeat"
+		style:-webkit-mask="url({entry.wordmark}) center / contain no-repeat"
+		aria-hidden="true"
+	></span>
+{:else if brandSrc}
 	<!-- the company's own file, shown as supplied: no tint, no filter -->
 	<img
 		src={brandSrc}

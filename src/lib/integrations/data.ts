@@ -1091,6 +1091,53 @@ async fn main() -> lettr::Result<()> {
     },
   },
   {
+    // TPL-4084. Drafted from Monkedo's public Lettr page (monkedo.com/integrations/app/lettr,
+    // read 2 Dec 2026): 1 trigger and 9 actions. Their page's "EU-hosted", CCPA and "onboarding
+    // sequences" lines aren't reused (not on Lettr's approved claims). Copy waits for Martin's OK.
+    name: "Monkedo",
+    slug: "monkedo",
+    // One-colour versions of monkedo.com/images/logo.png (the partner-assets files weren't
+    // reachable): the mascot alone for the detail page and lists, the full logo on hub cards.
+    logo: "/images/icons/monkedo.png",
+    wordmark: "/images/icons/monkedo-logo.png",
+    type: "Automation platform",
+    category: "connectors",
+    builtBy: "Monkedo",
+    statement:
+      "Lettr works with Monkedo through 9 actions and an email event trigger in Monkedo's no-code automation builder.",
+    summary: "9 Lettr actions and an email event trigger for no-code flows.",
+    canDo: [
+      "Send, schedule and cancel email",
+      "Start an automation when Lettr reports an email event",
+      "Look up sent emails and their delivery events",
+      "List templates",
+      "Add, list and verify sending domains",
+    ],
+    setup: [
+      {
+        kind: "steps",
+        steps: [
+          "In Monkedo, open Automation and click Create Automation.",
+          "Find Lettr under Actions or Triggers and drag it into the editor.",
+          "Click the component, then Connect, and authorize Monkedo to use your Lettr account.",
+          "Fill in the fields and link it to the other apps in your flow.",
+        ],
+      },
+    ],
+    auth: "Set up in the platform",
+    links: { listing: "https://monkedo.com/integrations/app/lettr" },
+    keywords: ["no-code", "workflow automation", "automation builder"],
+    status: "live",
+    lastChecked: "2026-12-02",
+    related: ["n8n", "flowrunner", "apiant"],
+    seo: {
+      title: "Monkedo Email Integration: No-Code Lettr Actions | Lettr",
+      description:
+        "Lettr works with Monkedo through 9 actions and an email event trigger: send and schedule email, look up deliveries and manage domains, with no code.",
+      heading: "Use Lettr in Monkedo",
+    },
+  },
+  {
     name: "Truto",
     slug: "truto",
     logo: "/images/icons/truto.svg",
