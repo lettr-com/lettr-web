@@ -292,7 +292,10 @@
 		<h2 id="editor-heading" class="type-h2 m-0 text-surface">How does the campaign editor work?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Five parts, in the order you use them. Nobody on the team needs to write code.</p>
 	</div>
-	<div class="bg-forest p-4 sm:p-8 lg:p-12">
+	<!-- From sm up only: on phones the mockup hides its block palette, audience bar and send button, so
+	     nothing could carry a number (owner, 2 Dec). Phones get the parts as numbered steps below; the
+	     hero already shows the editor. -->
+	<div class="hidden bg-forest p-8 sm:block lg:p-12">
 		<div bind:this={walkthrough} class="relative">
 			<div class="select-none" aria-hidden="true">
 				<CampaignEditorPreview animate={false} />
