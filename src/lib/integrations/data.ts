@@ -1093,10 +1093,13 @@ async fn main() -> lettr::Result<()> {
   {
     // TPL-4084. Drafted from Monkedo's public Lettr page (monkedo.com/integrations/app/lettr,
     // read 2 Dec 2026): 1 trigger and 9 actions. Their page's "EU-hosted", CCPA and "onboarding
-    // sequences" lines aren't reused (not on Lettr's approved claims). Copy waits for Martin's OK;
-    // the logo comes from the partner-assets folder in TPL-4027 (until then, a lettermark).
+    // sequences" lines aren't reused (not on Lettr's approved claims). Copy waits for Martin's OK.
     name: "Monkedo",
     slug: "monkedo",
+    // One-colour versions of monkedo.com/images/logo.png (the partner-assets files weren't
+    // reachable): the mascot alone for the detail page and lists, the full logo on hub cards.
+    logo: "/images/icons/monkedo.png",
+    wordmark: "/images/icons/monkedo-logo.png",
     type: "Automation platform",
     category: "connectors",
     builtBy: "Monkedo",

@@ -42,6 +42,7 @@
 			size={isFeatured ? 96 : 56}
 			tone={colors.logo}
 			onDark={colors.dark}
+			wide
 			class="max-lg:scale-120"
 		/>
 		<span class="absolute top-3 right-3 md:top-4 md:right-4 {colors.arrow}">

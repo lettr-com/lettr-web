@@ -71,6 +71,11 @@ export interface Integration {
   page?: string;
   /** Root-relative path to a one-colour SVG glyph, tinted to the tile; entries without one get a lettermark. */
   logo?: string;
+  /**
+   * A wide one-colour logo (mark plus name), tinted like `logo`. Hub cards show it instead of
+   * `logo`; the detail page and the A–Z list keep the square mark.
+   */
+  wordmark?: string;
   /** Text drawn in place of the first-letter lettermark when the entry has no glyph (".md"). */
   lettermark?: string;
   /**
