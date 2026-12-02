@@ -176,6 +176,8 @@
 				<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-caption leading-5 text-white/80 md:gap-x-7">
 					<a href="/privacy-policy/" class="transition-colors hover:text-white" onclick={() => trackFooterLegalClick('Privacy Policy', '/privacy-policy/')}>Privacy Policy</a>
 					<a href="/terms/" class="transition-colors hover:text-white" onclick={() => trackFooterLegalClick('Terms of Use', '/terms/')}>Terms of Use</a>
+					<a href="/security/" class="transition-colors hover:text-white" onclick={() => trackFooterLegalClick('Security', '/security/')}>Security</a>
+					<a href="/security/#subprocessors" class="transition-colors hover:text-white" onclick={() => trackFooterLegalClick('Subprocessors', '/security/#subprocessors')}>Subprocessors</a>
 					<a href="/accessibility-statement/" class="transition-colors hover:text-white" onclick={() => trackFooterLegalClick('Accessibility Statement', '/accessibility-statement/')}>Accessibility Statement</a>
 				</div>
 			</div>
