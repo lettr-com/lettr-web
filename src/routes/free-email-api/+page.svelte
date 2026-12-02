@@ -118,7 +118,7 @@
 </div>
 
 <section aria-labelledby="included-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="included-heading" class="type-h2 m-0 text-surface">What do you get for free?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">The same product as the paid plans, with a lower limit.</p>
 	</div>
@@ -126,7 +126,7 @@
 </section>
 
 <section aria-labelledby="inout-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="inout-heading" class="type-h2 m-0 text-surface">What's in the free plan, and what isn't?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">The whole list, so there are no surprises when you grow.</p>
 	</div>
@@ -148,7 +148,7 @@
 </section>
 
 <section aria-labelledby="key-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="key-heading" class="type-h2 m-0 text-surface">How do you get a free API key?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Three steps from sign-up to your first real email.</p>
 	</div>
@@ -175,7 +175,7 @@
 </section>
 
 <section aria-labelledby="sdk-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="sdk-heading" class="type-h2 m-0 text-surface">Which languages have a free SDK?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Every official SDK works on the free plan. Anything else can use the REST API or SMTP.</p>
 	</div>
@@ -198,7 +198,7 @@
 </section>
 
 <section aria-labelledby="limit-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="limit-heading" class="type-h2 m-0 text-surface">What happens when you hit the limit?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">On the free plan sending stops, so there's never a surprise bill. On paid plans it never stops.</p>
 	</div>
@@ -220,7 +220,7 @@
 </section>
 
 <section aria-labelledby="ses-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="ses-heading" class="type-h2 m-0 text-surface">How does it compare to the AWS SES free tier?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">A monthly plan with no end date, against a pool of credits that runs out after a year.</p>
 	</div>

@@ -138,7 +138,7 @@
 </div>
 
 <section aria-labelledby="how-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="how-heading" class="type-h2 m-0 text-surface">How do you process inbound emails programmatically with an API?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
 			Four steps, set up once. After that, every email to the domain is a POST to your app, and your code does the routing.
@@ -158,7 +158,7 @@
 </section>
 
 <section aria-labelledby="payload-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="payload-heading" class="type-h2 m-0 text-surface">What does a parsed email look like?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
 			A JSON array of events. Each one is an email, with the fields you read most and the raw message for the rest.
@@ -195,7 +195,7 @@
 </section>
 
 <section aria-labelledby="build-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="build-heading" class="type-h2 m-0 text-surface">What can you build with it?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Once an email is JSON, your app can act on it like any other request.</p>
 	</div>
@@ -203,7 +203,7 @@
 </section>
 
 <section aria-labelledby="know-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="know-heading" class="type-h2 m-0 text-surface">What should you know before you start?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Lettr delivers the email. These parts are up to your handler.</p>
 	</div>

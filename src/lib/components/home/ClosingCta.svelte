@@ -47,7 +47,7 @@
 				class="pointer-events-none absolute! right-0 bottom-0 w-full opacity-40 sm:hidden"
 			/>
 			<Art name="closing" ground="transparent" ratio="120 / 96" mode="scale" class="absolute right-0 bottom-0 hidden aspect-[120/96] w-[56%] sm:block" />
-			<div class="relative flex max-w-[320px] flex-col gap-4">
+			<div class="relative flex max-w-[320px] flex-col gap-3 md:gap-4">
 				<h2 id="closing-heading" class="type-h2 m-0 text-white">Your first email<br /> is one API call away.</h2>
 				<p class="type-lead m-0 text-pretty text-white/75">
 					Connect your domain, call the API, and see the record. Free up to 3,000 emails a month, no card.
