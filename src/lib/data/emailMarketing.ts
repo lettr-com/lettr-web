@@ -38,10 +38,9 @@ export const priceTiers = marketingSteps.slice(0, 4).map((step) => ({
 
 /** What the multilingual section lists, in the order a send goes. */
 export const languagePoints = [
-  "One campaign holds every language. Each contact gets the version that matches their language property.",
-  "Matching is forgiving: de-AT, german and Deutsch all count as German. Anyone without a match gets your primary language.",
-  "Subject line and sender per language, with AI translation for a block, a language or all of them.",
-  "The footer, the web version and the preference page are translated too, in 18 languages.",
+  "Each contact gets the version in their language.",
+  "Subject line and sender per language, with AI translation.",
+  "The footer and preference page are translated too, in 18 languages.",
 ];
 
 /** The annotated editor: five parts, in the order of a send. Numbers match the markers on the image. */
@@ -77,16 +76,16 @@ export const contactPaths = [
     link: "Importing contacts",
   },
   {
-    title: "Add them from your app",
-    body: "Create contacts through the API as people sign up, one at a time or 1,000 per request, with optional double opt-in.",
+    title: "Sync them from your app",
+    body: "Create contacts through the API as people sign up for your product, one at a time or 1,000 per request.",
     href: "https://docs.lettr.com/api-reference/audience/create-a-contact",
     link: "Contacts API",
   },
   {
-    title: "Let them choose",
-    body: "Topics such as product news or tips. Every unsubscribe link opens a preference page where people pick what they get.",
-    href: "https://docs.lettr.com/learn/audience/topics",
-    link: "Topics and preferences",
+    title: "Collect them on your website",
+    body: "Your own sign-up form sends new subscribers to the API, and double opt-in confirms each address.",
+    href: "https://docs.lettr.com/learn/audience/double-opt-in",
+    link: "Double opt-in",
   },
 ];
 

@@ -47,12 +47,13 @@
 		if (variant === 'primary') trackSignupClick(placement, href);
 	}
 
-	// The annotated editor: markers sit on the parts the list below names, found by their data-part
-	// hooks in CampaignEditorPreview, so they follow the layout at any width. A part that is hidden at
-	// the current width (the sidebar on phones) gets no marker; the list still names it.
+	// The annotated editor (owner, 2 Dec 2026: numbers on the editor, each explained in a popover on
+	// hover or focus, not a row of cards). Markers find their parts through the data-part hooks in
+	// CampaignEditorPreview, so they follow the layout at any width. Phones, with no hover and the
+	// sidebar hidden, get the plain list instead.
 	const partKeys = ['blocks', 'body', 'languages', 'audience', 'send'];
 	let walkthrough: HTMLElement | undefined = $state();
-	let markers: { n: number; x: number; y: number }[] = $state([]);
+	let markers: { n: number; x: number; y: number; side: 'left' | 'right' }[] = $state([]);
 
 	function placeMarkers() {
 		if (!walkthrough) return;
@@ -62,8 +63,10 @@
 			if (!rect || !rect.width) return [];
 			// Beside the part, centred on it, so the marker never covers a label: on the right for the send
 			// button (its left neighbour is Preview), on the left for the rest.
-			const x = key === 'send' ? rect.right - box.left + 24 : rect.left - box.left - 24;
-			return [{ n: i + 1, x, y: rect.top - box.top + rect.height / 2 }];
+			const x = key === 'send' ? rect.right - box.left + 24 : rect.left - box.left - 28;
+			// The popover opens towards the middle, so it never runs off the editor.
+			const side = x > box.width * 0.55 ? 'left' : 'right';
+			return [{ n: i + 1, x, y: rect.top - box.top + rect.height / 2, side }];
 		});
 	}
 
@@ -290,36 +293,52 @@
 		<p class="type-lead m-0 max-w-measure text-muted-light">Five parts, in the order you use them. Nobody on the team needs to write code.</p>
 	</div>
 	<div class="bg-forest p-4 sm:p-8 lg:p-12">
-		<div bind:this={walkthrough} class="relative select-none" role="img" aria-label="The Lettr campaign editor, with its five parts numbered">
-			<CampaignEditorPreview animate={false} />
+		<div bind:this={walkthrough} class="relative">
+			<div class="select-none" aria-hidden="true">
+				<CampaignEditorPreview animate={false} />
+			</div>
 			{#each markers as marker (marker.n)}
-				<span
-					class="absolute hidden size-8 -translate-x-1/2 -translate-y-1/2 place-items-center bg-green sm:grid text-sm font-semibold text-white shadow-[0_0_0_3px_white]"
-					style:left="{marker.x}px"
-					style:top="{marker.y}px"
-					aria-hidden="true"
-				>
-					{marker.n}
-				</span>
+				{@const part = editorParts[marker.n - 1]}
+				<div class="group absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 sm:block" style:left="{marker.x}px" style:top="{marker.y}px">
+					<button
+						type="button"
+						aria-describedby="editor-part-{marker.n}"
+						class="grid size-8 cursor-help place-items-center bg-green text-sm font-semibold text-white shadow-[0_0_0_3px_white] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+					>
+						<span class="sr-only">Part </span>{marker.n}
+					</button>
+					<div
+						id="editor-part-{marker.n}"
+						role="tooltip"
+						class="pointer-events-none absolute top-1/2 w-80 -translate-y-1/2 bg-white p-5 opacity-0 shadow-[0_12px_32px_rgba(0,32,16,0.3)] transition-opacity duration-150 group-focus-within:opacity-100 group-hover:opacity-100 {marker.side === 'left' ? 'right-full mr-4' : 'left-full ml-4'}"
+					>
+						<p class="type-h6 m-0 text-surface">{part.title}</p>
+						<p class="m-0 mt-1 text-sm leading-[1.5] text-subtle">{part.body}</p>
+					</div>
+				</div>
 			{/each}
 		</div>
 	</div>
-	<ol class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-5">
+	<p class="m-0 hidden text-sm text-subtle sm:block">Hover or tab to a number to see what each part does. The editor is built by Topol, from the team behind Ecomail (since 2014).</p>
+	<!-- Phones: no hover and no sidebar, so the five parts as a plain list. -->
+	<ol class="m-0 flex list-none flex-col gap-2 p-0 sm:hidden">
 		{#each editorParts as part, i (part.title)}
-			<li class="flex flex-col gap-3 bg-white p-6">
-				<span class="grid size-8 place-items-center bg-green text-sm font-semibold text-white" aria-hidden="true">{i + 1}</span>
-				<h3 class="type-h6 m-0 text-surface">{part.title}</h3>
-				<p class="m-0 text-base leading-[1.6] text-subtle">{part.body}</p>
+			<li class="flex gap-4 bg-white p-5">
+				<span class="grid size-8 shrink-0 place-items-center bg-green text-sm font-semibold text-white" aria-hidden="true">{i + 1}</span>
+				<span class="flex flex-col gap-1">
+					<span class="type-h6 text-surface">{part.title}</span>
+					<span class="text-base leading-[1.6] text-subtle">{part.body}</span>
+				</span>
 			</li>
 		{/each}
 	</ol>
-	<p class="m-0 text-sm text-subtle">The editor is built by Topol, from the team behind Ecomail (since 2014).</p>
+	<p class="m-0 text-sm text-subtle sm:hidden">The editor is built by Topol, from the team behind Ecomail (since 2014).</p>
 </section>
 
 <section aria-labelledby="contacts-heading" class="section-y flex flex-col gap-10" style={green}>
 	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="contacts-heading" class="type-h2 m-0 text-surface">How do contacts get in?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">From your old tool, from your app, and from people choosing for themselves.</p>
+		<p class="type-lead m-0 max-w-measure text-muted-light">From your old tool, from your product and from your website.</p>
 	</div>
 	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
 		{#each contactPaths as path (path.title)}
