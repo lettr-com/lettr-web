@@ -27,7 +27,7 @@
 </script>
 
 <section aria-labelledby="deliverability-heading" class="section-y flex flex-col gap-10">
-	<div class="flex max-w-content flex-col gap-4">
+	<div class="flex max-w-content flex-col gap-3 md:gap-4">
 		<h2 id="deliverability-heading" class="type-h2 m-0 text-balance text-surface">Built to reach the inbox,<br /> not the spam folder.</h2>
 		<p class="type-lead m-0 text-muted-light">The checks and safeguards that keep your sending reputation clean.</p>
 	</div>

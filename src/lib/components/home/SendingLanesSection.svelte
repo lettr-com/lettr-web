@@ -43,7 +43,7 @@
 <!-- Left-aligned head with its intro 16px below in the muted tone, cards on the 8px gutter
      (redesign, Dec 2026). -->
 <section aria-labelledby="lanes-heading" class="section-y">
-	<div class="mb-10 flex flex-col items-start gap-4">
+	<div class="mb-10 flex flex-col items-start gap-3 md:gap-4">
 		<h2 id="lanes-heading" class="type-h2 m-0 text-surface">
 			One platform.<br />
 			Separate sending lanes.

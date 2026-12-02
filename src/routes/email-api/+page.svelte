@@ -152,7 +152,7 @@
 </div>
 
 <section aria-labelledby="features-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="features-heading" class="type-h2 m-0 text-surface">What does the email API do?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">What every transactional email needs, from the first request to the last bounce.</p>
 	</div>
@@ -160,7 +160,7 @@
 </section>
 
 <section aria-labelledby="start-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="start-heading" class="type-h2 m-0 text-surface">How do you get started?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Three steps from an empty account to production.</p>
 	</div>
@@ -186,7 +186,7 @@
 </section>
 
 <section aria-labelledby="idempotency-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="idempotency-heading" class="type-h2 m-0 text-surface">Does Lettr support idempotency keys?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
 			Yes. Send an Idempotency-Key header, and a retried request never sends the same password reset or 2FA code twice.
@@ -204,7 +204,7 @@
 </section>
 
 <section aria-labelledby="events-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="events-heading" class="type-h2 m-0 text-surface">How do you track delivery and bounces?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
 			With webhooks. Lettr posts each delivery, bounce and complaint to your endpoint, so your app knows without polling. Failed posts are retried 7 times over about 35 hours.
@@ -239,7 +239,7 @@
 </section>
 
 <section aria-labelledby="deliverability-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="deliverability-heading" class="type-h2 m-0 text-surface">How does Lettr protect deliverability?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Authentication, clean lists and early warnings, set up for every sending domain.</p>
 	</div>
@@ -250,7 +250,7 @@
 </section>
 
 <section aria-labelledby="use-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="use-heading" class="type-h2 m-0 text-surface">Which emails is it for?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
 			The ones your product sends on its own, the moment a user does something. Campaigns go through their own queue, so password resets don't line up behind them.

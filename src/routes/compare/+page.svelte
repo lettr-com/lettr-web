@@ -233,7 +233,7 @@
 <!-- Free plans side by side (growth review, 2 Dec): Google shows the site for long "free transactional
      email api ... comparison" questions and no page answered them. Rows come from each compare page's data. -->
 <section aria-labelledby="free-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="free-heading" class="type-h2 m-0 text-surface">How do the free plans compare?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">What each transactional email provider gives you before you pay, from their own pricing pages.</p>
 	</div>
@@ -265,7 +265,7 @@
 </section>
 
 <section aria-labelledby="stack-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="stack-heading" class="type-h2 m-0 text-surface">Running two email tools today?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
 			Many SaaS teams send app email through an email API (like SendGrid or Postmark) and newsletters through a
@@ -298,7 +298,7 @@
 </section>
 
 <section id="switching" aria-labelledby="switching-heading" class="section-y flex scroll-mt-24 flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="switching-heading" class="type-h2 m-0 text-surface">What does switching involve?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">There's no one-click importer. Here is the actual work, in order.</p>
 	</div>

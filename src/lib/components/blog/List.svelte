@@ -11,8 +11,8 @@
 	let { ordered = false, items, children }: Props = $props();
 
 	const listClass = $derived(
-		'space-y-2 text-prose text-muted ' +
-			(ordered ? 'list-decimal' : 'list-disc') +
+		'space-y-3 text-prose text-muted ' +
+			(ordered ? 'list-decimal' : 'list-[square]') +
 			' pl-5 marker:text-primary'
 	);
 </script>

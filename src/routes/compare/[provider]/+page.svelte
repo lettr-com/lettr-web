@@ -106,7 +106,7 @@
 </section>
 
 <section aria-labelledby="fit-heading" class="section-y-sm flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="fit-heading" class="type-h2 m-0 text-surface">Should you switch from {provider.name}?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Not always. Here is who each one suits.</p>
 	</div>
@@ -128,7 +128,7 @@
 </section>
 
 <section aria-labelledby="table-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="table-heading" class="type-h2 m-0 text-surface">How do Lettr and {provider.name} compare?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Sending, campaigns and the account around them.</p>
 	</div>
@@ -165,7 +165,7 @@
 </section>
 
 <section id="cost" aria-labelledby="cost-heading" class="section-y flex scroll-mt-24 flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="cost-heading" class="type-h2 m-0 text-surface">What does each cost at your volume?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
 			{#if savings > 0}
@@ -221,7 +221,7 @@
 </section>
 
 <section aria-labelledby="switch-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="switch-heading" class="type-h2 m-0 text-surface">What does switching involve?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Credentials take minutes. Plan a day if you have many templates to move.</p>
 	</div>

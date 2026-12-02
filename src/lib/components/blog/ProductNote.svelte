@@ -16,7 +16,7 @@
 		href={product.href}
 		data-blog-placement="blog_product_note"
 		data-markdown="skip"
-		class="group flex items-center gap-4 border-y border-border/60 py-4 no-underline!"
+		class="group flex items-center gap-4 bg-white px-4 py-4 no-underline! md:px-6"
 	>
 		<ArtImage slug={post.slug} category={post.category} art={post.art} variant="thumb" decorative class="size-10 shrink-0" />
 		<span class="min-w-0 flex-1 text-body-sm leading-[1.5] text-pretty text-muted">

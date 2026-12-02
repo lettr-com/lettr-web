@@ -15,6 +15,6 @@
 		{@render children()}
 	</p>
 	{#if cite}
-		<footer class="mt-3 text-sm text-muted">— {cite}</footer>
+		<footer class="mt-3 text-sm text-muted">{cite}</footer>
 	{/if}
 </blockquote>
