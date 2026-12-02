@@ -31,7 +31,7 @@
 	// Campaigns are the green side of the brand (owner, 2 Dec 2026): sections set the primary tokens to
 	// the campaign greens. The pricing calculator keeps crimson, since its first slider is transactional.
 	const green =
-		'--color-primary: var(--color-green); --color-primary-strong: #00a344; --color-primary-soft: var(--color-mint); --color-primary-outline: var(--color-mint-outline)';
+		'--color-primary: var(--color-green); --color-primary-strong: var(--color-green); --color-primary-soft: var(--color-mint); --color-primary-outline: var(--color-mint-outline)';
 
 	let registerHref = $state(registerUrl);
 
@@ -101,9 +101,12 @@
 	)}
 </svelte:head>
 
-<!-- The hero on the forest ground, with the campaign editor rising from its bottom edge, cropped by it. -->
-<section aria-labelledby="marketing-title" class="pt-page">
-	<div class="relative flex flex-col overflow-hidden bg-forest px-6 pt-10 md:px-10 md:pt-16" style={green}>
+<!-- The hero as a full-width forest band (owner, 2 Dec 2026: dark ground, the homepage's bright
+     marketing green for the accents), from right under the navigation, with the campaign editor rising
+     from its bottom edge, cropped by it. The green button carries forest text: white on #00c851 is
+     too faint to read. -->
+<section aria-labelledby="marketing-title" class="bleed bg-forest pt-page" style={green}>
+	<div class="mx-auto flex max-w-page flex-col px-6">
 		<div class="flex flex-col items-start gap-6">
 			<h1 id="marketing-title" class="m-0 flex flex-col items-start type-display text-white">
 				Email marketing for SaaS,
@@ -114,15 +117,17 @@
 				pick a segment, send. No ticket for a developer.
 			</p>
 			<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-				<Button size="lg" href={registerHref} onclick={() => trackCta('campaigns_hero', 'Start free', registerHref, 'primary')}>Start free</Button>
+				<Button size="lg" href={registerHref} class="text-forest!" onclick={() => trackCta('campaigns_hero', 'Start free', registerHref, 'primary')}>
+					Start free
+				</Button>
 				<Button size="lg" variant="ghost" href="#pricing" onclick={() => trackCta('campaigns_hero', 'See pricing', '#pricing', 'secondary')}>
 					See pricing
 				</Button>
 			</div>
 			<p class="m-0 text-sm text-white/60">500 contacts free, no card. Unlimited campaigns.</p>
 		</div>
-		<div class="mt-12 h-[300px] overflow-hidden sm:h-[380px] md:mt-16 lg:h-[440px]">
-			<div class="mx-auto max-w-[1040px] select-none" role="img" aria-label="Preview of the Lettr campaign editor: a product update for a segment, in three languages">
+		<div class="mt-12 h-[300px] overflow-hidden sm:h-[380px] md:mt-16 lg:h-[460px]">
+			<div class="mx-auto max-w-[1080px] select-none" role="img" aria-label="Preview of the Lettr campaign editor: a product update for a segment, in three languages">
 				<CampaignEditorPreview />
 			</div>
 		</div>

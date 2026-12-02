@@ -19,10 +19,17 @@
 	import UsersThreeIcon from 'phosphor-svelte/lib/UsersThreeIcon';
 	import PaperPlaneTiltIcon from 'phosphor-svelte/lib/PaperPlaneTiltIcon';
 
-	const HEADING = "What's new in March 🚀";
-	const BODY_PREFIX = 'Hey ';
-	const BODY_SUFFIX =
-		", we shipped a lot this month: real-time dashboards, an upgraded API and faster onboarding. Here's the rundown.";
+	const HEADING = 'Three things we shipped in March';
+	const BODY_PREFIX = 'Hi ';
+	const BODY_SUFFIX = ", here's what's new in Acme this month, all of it from your feedback.";
+
+	// The email is the customer's own: Acme's indigo, not Lettr's colours (owner, 2 Dec 2026: it should
+	// look like a real template, not a mockup).
+	const updates = [
+		{ title: 'Live dashboards', body: 'Numbers refresh as events arrive, no reload.', tint: 'bg-[#eef2ff] text-[#4f46e5]' },
+		{ title: 'Saved filters', body: 'Keep the views your team checks every morning.', tint: 'bg-[#ecfdf5] text-[#059669]' },
+		{ title: 'Faster CSV export', body: 'Large reports now download in seconds.', tint: 'bg-[#fff7ed] text-[#ea580c]' }
+	];
 
 	let headingText = $state(HEADING);
 	let bodyPrefix = $state(BODY_PREFIX);
@@ -203,49 +210,84 @@
 
 		<!-- Canvas -->
 		<div class="relative flex-1 overflow-hidden bg-gray-50 p-4 sm:p-8">
-			<div class="mx-auto max-w-[540px]">
-				<!-- Brand header block -->
-				<div class="flex items-center justify-between border-b border-border/30 pb-3">
-					<div class="flex items-center gap-1.5">
-						<span class="flex h-4 w-4 items-center justify-center bg-primary text-[11px] font-bold text-white">A</span>
-						<span class="font-heading text-sm tracking-tight text-surface">Acme</span>
-					</div>
-					<span class="text-xs text-muted/70">View in browser</span>
+			<!-- The email itself: a white 600px-style body on the editor's grey canvas, in Acme's brand. -->
+			<div class="mx-auto max-w-[540px] bg-white shadow-[0_1px_3px_rgba(17,24,39,0.08)]">
+				<!-- Preheader line -->
+				<div class="flex items-center justify-between px-6 pt-4 text-[11px] text-muted/60">
+					<span>Product update · March</span>
+					<span class="underline">View in browser</span>
 				</div>
 
-				<!-- Hero image block (reserves space to prevent layout shift) -->
-				<div class="mt-4 min-h-[160px]">
+				<!-- Brand header -->
+				<div class="flex items-center gap-2 px-6 pt-5 pb-5">
+					<span class="grid size-6 place-items-center bg-[#4f46e5]" aria-hidden="true">
+						<span class="size-2.5 rotate-45 bg-white"></span>
+					</span>
+					<span class="text-base font-semibold tracking-tight text-[#1e1b4b]">Acme</span>
+				</div>
+
+				<!-- Hero image: a product screenshot (reserves its space to prevent layout shift) -->
+				<div class="min-h-[168px] px-6">
 					{#if showImage}
-						<div class="relative flex h-[160px] items-center justify-center overflow-hidden border border-border/30 bg-gradient-to-br from-primary/15 via-primary/5 to-indigo-100/50 image-fade-in">
-							<ImageIcon size={26} class="text-primary/40" />
-							<span class="absolute bottom-2 left-2 bg-white/80 px-1.5 py-0.5 text-[11px] font-medium text-muted">product-update.png</span>
+						<div class="image-fade-in flex h-[168px] items-end gap-3 bg-[#eef2ff] px-5 pt-5">
+							<div class="flex h-full flex-1 flex-col gap-3 bg-white p-3 shadow-[0_1px_2px_rgba(30,27,75,0.08)]">
+								<div class="flex items-center justify-between">
+									<span class="text-[11px] font-semibold text-[#1e1b4b]">Active users</span>
+									<span class="text-[11px] text-[#059669]">+18%</span>
+								</div>
+								<div class="flex flex-1 items-end gap-1.5">
+									{#each [38, 52, 44, 61, 57, 70, 66, 82, 78, 91] as h, i (i)}
+										<span class="flex-1 {i === 9 ? 'bg-[#4f46e5]' : 'bg-[#c7d2fe]'}" style:height="{h}%"></span>
+									{/each}
+								</div>
+							</div>
+							<div class="hidden h-[72%] w-[30%] flex-col gap-2 bg-white p-3 shadow-[0_1px_2px_rgba(30,27,75,0.08)] sm:flex">
+								<span class="text-[11px] font-semibold text-[#1e1b4b]">Live now</span>
+								<span class="text-[22px] leading-none font-semibold text-[#1e1b4b]">1,284</span>
+								<span class="mt-auto h-1.5 w-3/4 bg-[#c7d2fe]"></span>
+								<span class="h-1.5 w-1/2 bg-[#e0e7ff]"></span>
+							</div>
 						</div>
 					{/if}
 				</div>
 
-				<!-- Heading -->
-				<p class="mt-5 font-heading text-[26px] text-surface leading-tight min-h-[24px]">
-					{headingText}{#if cursorTarget === 'heading'}<span class="typing-cursor"></span>{/if}
-				</p>
+				<div class="px-6 pt-6 pb-6">
+					<!-- Heading -->
+					<p class="min-h-[30px] text-[22px] leading-tight font-semibold tracking-tight text-[#1e1b4b]">
+						{headingText}{#if cursorTarget === 'heading'}<span class="typing-cursor"></span>{/if}
+					</p>
 
-				<!-- Body -->
-				<p class="mt-3 text-sm leading-relaxed text-muted min-h-[44px]">
-					{bodyPrefix}{#if showVariable}<span class="inline-flex items-center border border-dashed border-primary/50 bg-primary/[0.04] px-1 font-code text-[13px] text-primary variable-pop">{'{{first_name}}'}</span>{/if}{bodySuffix}{#if cursorTarget === 'body'}<span class="typing-cursor"></span>{/if}
-				</p>
+					<!-- Body -->
+					<p class="mt-3 min-h-[44px] text-sm leading-relaxed text-[#4b5563]">
+						{bodyPrefix}{#if showVariable}<span class="variable-pop inline-flex items-center border border-border/60 bg-gray-50 px-1 font-code text-[12px] text-[#4b5563]">{'{{first_name}}'}</span>{/if}{bodySuffix}{#if cursorTarget === 'body'}<span class="typing-cursor"></span>{/if}
+					</p>
 
-				<!-- CTA button slot (reserves space to prevent layout shift) -->
-				<div class="mt-6 min-h-[44px]">
-					{#if showButton}
-						<div class="bg-surface px-5 py-3 text-center text-sm font-semibold text-white button-drop-in">
-							See what's new
-						</div>
-					{/if}
+					<!-- Feature rows and the button (reserve their space to prevent layout shift) -->
+					<div class="mt-5 min-h-[214px]">
+						{#if showButton}
+							<div class="button-drop-in">
+								<ul class="m-0 flex list-none flex-col gap-3 p-0">
+									{#each updates as item (item.title)}
+										<li class="flex items-start gap-3">
+											<span class="grid size-8 shrink-0 place-items-center text-[13px] font-semibold {item.tint}" aria-hidden="true">✓</span>
+											<span class="flex flex-col">
+												<span class="text-sm font-semibold text-[#1e1b4b]">{item.title}</span>
+												<span class="text-[13px] text-[#6b7280]">{item.body}</span>
+											</span>
+										</li>
+									{/each}
+								</ul>
+								<div class="mt-5 inline-block bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white">See what's new</div>
+								<p class="mt-5 text-sm text-[#4b5563]">Maya, Product at Acme</p>
+							</div>
+						{/if}
+					</div>
 				</div>
 
-				<!-- Footer with unsubscribe (campaign requirement) -->
-				<div class="mt-6 border-t border-border/30 pt-3 text-center">
-					<p class="text-[11px] leading-relaxed text-muted/70">
-						You're receiving this because you have an Acme account.<br />
+				<!-- Footer with address and unsubscribe (campaign requirements) -->
+				<div class="border-t border-[#f3f4f6] px-6 py-4 text-center">
+					<p class="text-[11px] leading-relaxed text-muted/60">
+						Acme Inc., 123 Main Street, Springfield<br />
 						<span class="underline">Unsubscribe</span> · <span class="underline">Update preferences</span>
 					</p>
 				</div>
