@@ -1,9 +1,9 @@
 import type { PageServerLoad } from "./$types";
 
 import { highlightTabs } from "$lib/server/highlight";
-import { codeTabs } from "$lib/utils/shiki";
+import { sendTabs } from "$lib/data/emailApi";
 
-/** Highlights the code samples at prerender time, so the page ships no highlighter. */
+/** The /email-api/ send samples, highlighted at prerender time in the homepage's code theme. */
 export const load: PageServerLoad = async () => ({
-  codeTabs: await highlightTabs(codeTabs),
+  sendTabs: await highlightTabs(sendTabs, "lettr-mint"),
 });
