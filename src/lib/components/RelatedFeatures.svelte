@@ -24,7 +24,7 @@
 			<h2 class="type-h5 text-surface">
 				{heading}
 			</h2>
-			<div class="mt-6 grid gap-4 sm:grid-cols-3">
+			<div class="mt-6 grid gap-4 {links.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}">
 				{#each links as item}
 					<a
 						href={item.href}

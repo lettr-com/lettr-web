@@ -129,7 +129,8 @@ export function providerFaqs(provider: ProviderData): ProviderFaq[] {
   const data: ProviderFaq = {
     question: "Where is my data stored with Lettr?",
     answer:
-      "Account data is stored in the EU, and Lettr is GDPR compliant. A data processing agreement is available from support, and accounts can use two-factor sign-in.",
+      "Account data is stored in the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms, and accounts can use two-factor sign-in.",
+    links: [{ label: "Security and GDPR", href: "/security/" }],
   };
   return [pricing, ...provider.faqs, switching, data];
 }
