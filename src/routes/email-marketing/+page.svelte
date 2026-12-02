@@ -56,9 +56,14 @@
 	let walkthrough: HTMLElement | undefined = $state();
 	let markers: { n: number; x: number; y: number; side: 'left' | 'right' }[] = $state([]);
 
+	// The crop ends just under the email's button, wherever the copy wraps to at this width.
+	let cropHeight = $state(732);
+
 	function placeMarkers() {
 		if (!walkthrough) return;
 		const box = walkthrough.getBoundingClientRect();
+		const end = walkthrough.querySelector('[data-crop-end]')?.getBoundingClientRect();
+		if (end?.height) cropHeight = Math.round(end.bottom - box.top + 12);
 		markers = partKeys.flatMap((key, i) => {
 			const rect = walkthrough?.querySelector(`[data-part="${key}"]`)?.getBoundingClientRect();
 			if (!rect || !rect.width) return [];
@@ -309,9 +314,9 @@
 	     hero already shows the editor. -->
 	<div class="hidden bg-forest px-8 pt-8 sm:block lg:px-12 lg:pt-12">
 		<div bind:this={walkthrough} class="relative">
-			<!-- Cropped by the panel's bottom edge like the hero, at 317px: in the gap between the second and
-			     third rows of blocks and through the product image, so no text is cut. -->
-			<div class="h-[317px] select-none overflow-hidden" aria-hidden="true">
+			<!-- Cropped by the panel's bottom edge like the hero, just under the email's button: the copy and
+			     merge tag stay, and only the sign-off and footer (no numbered part) fall below the edge (owner). -->
+			<div class="select-none overflow-hidden" style:height="{cropHeight}px" aria-hidden="true">
 				<CampaignEditorPreview animate={false} />
 			</div>
 			{#each markers as marker (marker.n)}

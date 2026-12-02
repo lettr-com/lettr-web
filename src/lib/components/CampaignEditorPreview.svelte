@@ -286,7 +286,7 @@
 										</li>
 									{/each}
 								</ul>
-								<div class="mt-5 inline-block bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white">See what's new</div>
+								<div data-crop-end class="mt-5 inline-block bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white">See what's new</div>
 								<p class="mt-5 text-sm text-[#4b5563]">Maya, Product at Acme</p>
 							</div>
 						{/if}
