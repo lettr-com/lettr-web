@@ -1,179 +1,319 @@
 <script lang="ts">
-	import Button from '$lib/components/Button.svelte';
 	import { onMount } from 'svelte';
-	import Seo from '$lib/components/Seo.svelte';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
-	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
+	import Seo from '$lib/components/Seo.svelte';
+	import Button from '$lib/components/Button.svelte';
+	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
+	import FaqSection from '$lib/components/home/FaqSection.svelte';
 	import { maxSavings, providerList } from '$lib/data/providers';
+	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
 
+	/*
+	 * /compare/ on the redesign system (Dec 2026), from page brief 1 in
+	 * docs/design/redesign/strategy/10-page-briefs.md: the comparison hub that also carries the
+	 * switching story (no separate /switch/ URL). Copy comes from concept C's modules (stack table,
+	 * switching steps, fit block), checked against docs.lettr.com on 2 Dec: CSV import keeps
+	 * unsubscribes when a Status column is mapped, Cloudflare Domain Connect, Adamko drafting branded
+	 * templates. "One invoice" is owner-approved. #switching is the homepage's "Running two tools?" target.
+	 * Tracking keeps compare_provider_clicked, compare_guide_clicked and the compare_bottom placement.
+	 */
+
 	// The headline saving is the biggest one on any compare page's price table, so it can't drift from them.
 	const topSavings = Math.max(...providerList.map(maxSavings));
-	const metaDescription = `See how Lettr compares with Resend, Postmark, SendGrid, Mailgun, MailerSend and Brevo on price and features. Transactional email up to ${topSavings}% cheaper.`;
+	const metaDescription = `See how Lettr compares with Resend, Postmark, SendGrid, Mailgun, MailerSend and Brevo, what switching involves, and who it isn't for. Up to ${topSavings}% cheaper.`;
 
-	function trackProviderClick(slug: string, name: string, savings: string | number) {
-		void capturePosthogEvent('compare_provider_clicked', {
-			provider_slug: slug,
-			provider_name: name,
-			average_savings: savings
-		});
-	}
-
-	function trackCompareCta() {
-		void capturePosthogEvent('cta_clicked', {
-			placement: 'compare_bottom',
-			label: 'Try Lettr free',
-			href: registerHref,
-			destination_type: 'internal'
-		});
-		trackSignupClick('compare_bottom', registerHref);
-	}
-
-	function trackGuideClick(slug: string, title: string) {
-		void capturePosthogEvent('compare_guide_clicked', {
-			guide_slug: slug,
-			guide_title: title
-		});
-	}
-
-	// Roundup / "alternatives" landing pages that live alongside the head-to-head
-	// provider comparisons. These target switch-intent searches.
-	const guides = [
-		{
-			slug: 'mailerlite-alternatives',
-			title: 'MailerLite alternatives',
-			description:
-				'MailerLite vs Lettr, Brevo, Resend and MailerSend on transactional support, API quality, analytics and pricing — an honest breakdown for switchers.'
-		},
-		{
-			slug: 'aws-ses-alternatives',
-			title: 'AWS SES alternatives',
-			description:
-				'AWS SES vs Lettr, SendGrid and Postmark on setup, dashboard, analytics, templates and deliverability — where SES makes you build it yourself, and where it still wins.'
-		}
-	];
-
-	let registerHref: string = $state(registerUrl);
+	let registerHref = $state(registerUrl);
 
 	onMount(() => {
 		registerHref = buildRegisterUrl(new URL(window.location.href), document.cookie);
-
 	});
+
+	function trackCta(placement: string, label: string, href: string, variant: 'primary' | 'secondary') {
+		const external = /^https?:\/\//.test(href) && !href.startsWith('https://app.lettr.com');
+		void capturePosthogEvent('cta_clicked', { placement, label, href, variant, destination_type: external ? 'external' : 'internal' });
+		if (variant === 'primary') trackSignupClick(placement, href);
+	}
+
+	function trackProviderClick(slug: string, name: string, savings: number) {
+		void capturePosthogEvent('compare_provider_clicked', { provider_slug: slug, provider_name: name, average_savings: savings });
+	}
+
+	function trackGuideClick(slug: string, title: string) {
+		void capturePosthogEvent('compare_guide_clicked', { guide_slug: slug, guide_title: title });
+	}
+
+	const stackRows = [
+		{ feature: 'Where templates live', today: 'In your code, and in the newsletter tool', lettr: 'In one editor, used by both' },
+		{ feature: 'Who changes the copy', today: 'A developer, for transactional email', lettr: 'Anyone on your team' },
+		{ feature: 'Where you check delivery', today: 'Two dashboards', lettr: 'One timeline per email' },
+		{ feature: 'Contacts for campaigns', today: 'In the newsletter tool', lettr: 'In Lettr, with lists, segments and topics' },
+		{ feature: 'Developer access', today: 'An API for transactional email only', lettr: 'One API for both, with SDKs for six languages' },
+		{ feature: 'Bills', today: 'Two', lettr: 'One invoice' }
+	];
+
+	const guides = [
+		{ slug: 'aws-ses-alternatives', title: 'Amazon SES alternatives', body: "When SES's setup and tooling cost more than its price saves." },
+		{ slug: 'mailerlite-alternatives', title: 'MailerLite alternatives', body: 'Five tools compared for teams that also send from their app.' }
+	];
+
+	const steps = [
+		{
+			title: 'Send a test from the sandbox',
+			body: 'A sandbox key sends only to your own inbox, so you can try Lettr before touching DNS.',
+			link: { label: 'Sandbox keys', href: 'https://docs.lettr.com/learn/api-keys/sandbox' }
+		},
+		{
+			title: 'Verify your domain',
+			body: 'Add a few DNS records, or connect Cloudflare in one click. The domain stays yours.',
+			link: { label: 'Deliverability', href: '/platform/deliverability/' }
+		},
+		{
+			title: 'Move your sending',
+			body: 'Change your SMTP host and credentials, or switch sends to the API. Rebuild templates in the editor, or let Adamko draft them from your website.',
+			link: { label: 'SMTP setup', href: 'https://docs.lettr.com/quickstart/smtp/introduction' }
+		},
+		{
+			title: 'Import your contacts',
+			body: 'Export a CSV from your newsletter tool and map the columns. Map its Status column and unsubscribed contacts stay unsubscribed.',
+			link: { label: 'Importing contacts', href: 'https://docs.lettr.com/learn/audience/importing-and-exporting' }
+		}
+	];
+
+	const fit = {
+		good: [
+			'You run a SaaS product that sends transactional email and campaigns.',
+			'Developers set email up, and other people write it.',
+			'You want public prices and a free start.',
+			'You work in, or sell into, the EU.',
+			'You build with Laravel, Node.js, Python, Go, Rust, Java or PHP.'
+		],
+		notYet: [
+			'You need automated sequences or journeys. Campaigns are one-off or scheduled sends.',
+			'You need hosted sign-up forms or landing pages.',
+			'You A/B test subject lines and content.',
+			'You sell through Shopify or WooCommerce and need store sync.'
+		]
+	};
+
+	const faqs = [
+		{
+			question: 'Can I run Lettr next to my current provider while I switch?',
+			answer:
+				"Yes. Add Lettr's DNS records next to your current provider's and move one kind of email at a time. Nothing stops the old setup until you turn it off."
+		},
+		{
+			question: 'Do I keep my sending domain?',
+			answer: "Yes. You add Lettr's DNS records to your own domain, and Lettr checks SPF, DKIM and DMARC for you."
+		},
+		{
+			question: 'Do I have to change my code?',
+			answer:
+				'Not if you send over SMTP: change the host and credentials. To let your team edit transactional email, move those sends to the API with a template name.',
+			links: [{ label: 'Email API', href: '/email-api/' }]
+		},
+		{
+			question: 'What happens to my unsubscribed contacts?',
+			answer:
+				'Map the Status column when you import your CSV, and they come in as unsubscribed and are never emailed. Without that column, contacts are imported as subscribed.'
+		},
+		{
+			question: 'Do my existing templates come across?',
+			answer:
+				"There's no one-click importer. Rebuild them in the drag-and-drop editor, paste in your own HTML, or let Adamko, Lettr's AI assistant, draft branded templates from your website."
+		},
+		{
+			question: 'Will campaigns slow down my password resets?',
+			answer: "No. Campaigns go through their own queue, so password resets don't line up behind them."
+		},
+		{
+			question: 'How long does switching take?',
+			answer:
+				'Changing credentials takes minutes. Moving a lot of templates and contacts takes longer: Zaptime replaced two email vendors with Lettr in one day of engineering.',
+			links: [{ label: 'The Zaptime story', href: '/blog/zaptime-cut-deliverability-tickets-to-zero/' }]
+		},
+		{
+			question: 'Where is my data stored?',
+			answer: 'Account data is stored in the EU, and Lettr is GDPR compliant. A data processing agreement is available from support.'
+		}
+	];
 </script>
 
+{#snippet bulletList(items: string[], tone: string, text: string)}
+	<ul class="m-0 flex list-none flex-col gap-3 p-0">
+		{#each items as item (item)}
+			<li class="flex items-baseline gap-3 text-base leading-[1.6] {text}">
+				<span class="size-2 shrink-0 translate-y-[-1px] {tone}" aria-hidden="true"></span>
+				{item}
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <Seo
-	title="Best Email APIs Compared – SendGrid, Mailgun, Resend | Lettr"
+	title="Best Email APIs Compared: SendGrid, Mailgun, Resend | Lettr"
 	description={metaDescription}
-	ogTitle="Compare Email Providers | Lettr"
-	ogDescription="See how Lettr compares to other email providers. Switch from Resend, Postmark, SendGrid, Mailgun, or MailerSend."
+	ogTitle="Compare Lettr with the tools you use today"
+	ogDescription={metaDescription}
 />
 
 <svelte:head>
-	{@html jsonLdScript(
-		productPageJsonLd({ path: '/compare/', name: 'Compare', description: metaDescription })
-	)}
+	{@html jsonLdScript(productPageJsonLd({ path: '/compare/', name: 'Compare', description: metaDescription }))}
 </svelte:head>
 
-<section class="pt-page pb-24">
-	<!-- Hero -->
-	<div>
-		<span class="mb-4 inline-block font-heading text-xs tracking-label text-primary uppercase">
-			COMPARE & MIGRATE
-		</span>
-		<h1>
-			Switch to Lettr from<br />any provider
+<section aria-labelledby="compare-title" class="pt-page pb-10">
+	<div class="flex flex-col items-start gap-6">
+		<h1 id="compare-title" class="m-0 flex flex-col items-start type-display text-surface">
+			Compare Lettr
+			<span class="type-accent text-primary">with the tools you use today.</span>
 		</h1>
-		<p class="mt-6 text-body leading-[1.8] text-muted">
-			How Lettr compares with the email tools you use today: features, prices from each provider's own pages, and
-			who each one suits better.
+		<p class="-mt-2 max-w-[600px] type-lead text-surface">
+			Most SaaS teams run an email API for the app and a newsletter tool for campaigns. Here is how Lettr compares
+			with both, what switching involves, what it costs, and who it isn't for yet.
 		</p>
+		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+			<Button size="lg" href={registerHref} onclick={() => trackCta('compare_hero', 'Start free', registerHref, 'primary')}>Start free</Button>
+			<Button size="lg" variant="secondary" href="#switching" onclick={() => trackCta('compare_hero', 'What switching involves', '#switching', 'secondary')}>
+				What switching involves
+			</Button>
+		</div>
+		<p class="m-0 text-sm text-muted">Test with a sandbox key before you change any DNS.</p>
 	</div>
+</section>
 
-	<!-- Provider Grid -->
-	<div class="mt-16">
-		<div class="grid gap-4 sm:grid-cols-2">
-			{#each providerList as provider}
+<section aria-labelledby="stack-heading" class="section-y-sm flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="stack-heading" class="type-h2 m-0 text-surface">Your setup today, and with Lettr.</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">The usual setup is an email API plus a newsletter tool. Here is what changes.</p>
+	</div>
+	<div class="bg-white p-6 md:p-8">
+		<p class="m-0 mb-4 text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</p>
+		<div class="-mx-6 overflow-x-auto px-6 md:-mx-8 md:px-8">
+			<table class="w-full min-w-[600px] border-collapse text-left">
+				<thead>
+					<tr>
+						<th scope="col" class="w-[28%] pb-3.5 text-sm font-normal text-subtle"><span class="sr-only">What</span></th>
+						<th scope="col" class="w-[36%] pb-3.5 text-sm font-normal text-subtle">Two tools</th>
+						<th scope="col" class="pb-3.5 text-sm font-bold text-primary">Lettr</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each stackRows as row (row.feature)}
+						<tr class="border-t border-hairline">
+							<th scope="row" class="py-3.5 pr-4 align-top text-sm font-semibold text-surface">{row.feature}</th>
+							<td class="py-3.5 pr-4 align-top text-sm text-subtle">{row.today}</td>
+							<td class="py-3.5 align-top text-sm text-surface">{row.lettr}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+
+<section aria-labelledby="pick-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="pick-heading" class="type-h2 m-0 text-surface">Comparing a specific tool?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Features and prices from each provider's own pages, with the date we checked.</p>
+	</div>
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+		{#each providerList as provider (provider.slug)}
+			{@const savings = maxSavings(provider)}
+			<li class="flex">
 				<a
 					href="/compare/{provider.slug}/"
-					class="group flex flex-col border border-border/50 bg-white p-6 transition-colors hover:border-primary/30"
-					onclick={() => trackProviderClick(provider.slug, provider.name, maxSavings(provider))}
+					class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8"
+					onclick={() => trackProviderClick(provider.slug, provider.name, savings)}
 				>
-					<div class="mb-4 flex items-center gap-3">
-						<div class="flex h-10 w-10 shrink-0 items-center justify-center border border-border/50 bg-background">
-							<img src={provider.logo} alt={provider.name} class="h-5 w-5" />
-						</div>
-						<span class="text-sm font-semibold text-surface">Lettr vs {provider.name}</span>
-					</div>
-					<p class="mb-4 flex-1 text-sm leading-relaxed text-muted line-clamp-3">
-						{provider.tagline}
-					</p>
-					<div class="mt-auto flex items-center justify-between">
-						<span class="inline-block border border-primary/20 bg-primary/5 px-2 py-1 text-xs font-semibold text-primary">
-							Up to {maxSavings(provider)}% less
-						</span>
-						<span class="flex items-center gap-1 text-sm font-medium text-muted transition-colors group-hover:text-primary">
-							Compare
-							<ArrowRightIcon
-								size={14}
-								class="transition-transform duration-200 group-hover:translate-x-1"
-							/>
-						</span>
-					</div>
+					<span class="type-h6 flex items-center justify-between gap-4 text-surface">
+						Lettr vs {provider.name}
+						<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+					</span>
+					<span class="flex-1 text-base leading-[1.6] text-subtle">{provider.tagline}</span>
+					{#if savings > 0}
+						<span class="mt-2 text-sm text-primary">Up to {savings}% less</span>
+					{/if}
 				</a>
-			{/each}
-		</div>
-	</div>
-
-	<!-- Switching guides -->
-	<div class="mt-20">
-		<h2 class="mb-2">Switching guides</h2>
-		<p class="mb-6 text-sm text-muted">
-			Honest, multi-tool roundups for teams shopping to move off a specific provider.
-		</p>
-		<div class="grid gap-4 sm:grid-cols-2">
-			{#each guides as guide}
+			</li>
+		{/each}
+		{#each guides as guide (guide.slug)}
+			<li class="flex">
 				<a
 					href="/compare/{guide.slug}/"
-					class="group flex flex-col border border-border/50 bg-white p-6 transition-colors hover:border-primary/30"
+					class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8"
 					onclick={() => trackGuideClick(guide.slug, guide.title)}
 				>
-					<span class="text-sm font-semibold text-surface transition-colors group-hover:text-primary">
+					<span class="type-h6 flex items-center justify-between gap-4 text-surface">
 						{guide.title}
+						<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
 					</span>
-					<p class="mt-2 mb-4 flex-1 text-sm leading-relaxed text-muted line-clamp-3">
-						{guide.description}
-					</p>
-					<span class="mt-auto flex items-center gap-1 text-sm font-medium text-muted transition-colors group-hover:text-primary">
-						Read the guide
-						<ArrowRightIcon
-							size={14}
-							class="transition-transform duration-200 group-hover:translate-x-1"
-						/>
-					</span>
+					<span class="flex-1 text-base leading-[1.6] text-subtle">{guide.body}</span>
+					<span class="mt-2 text-sm text-subtle">Roundup</span>
 				</a>
-			{/each}
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<section id="switching" aria-labelledby="switching-heading" class="section-y flex scroll-mt-24 flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="switching-heading" class="type-h2 m-0 text-surface">What does switching involve?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">There's no one-click importer. Here is the actual work, in order.</p>
+	</div>
+	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-2">
+		{#each steps as step, i (step.title)}
+			<li class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<span class="type-h3 text-primary" aria-hidden="true">{i + 1}</span>
+				<div class="flex flex-1 flex-col gap-2">
+					<h3 class="type-h5 m-0 text-surface">{step.title}</h3>
+					<p class="m-0 text-base leading-[1.6] text-subtle">{step.body}</p>
+				</div>
+				<a
+					href={step.link.href}
+					target={step.link.href.startsWith('http') ? '_blank' : undefined}
+					rel={step.link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+					class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+				>
+					{step.link.label}
+				</a>
+			</li>
+		{/each}
+	</ol>
+	<p class="m-0 max-w-measure text-base leading-[1.6] text-subtle">
+		Zaptime replaced two email vendors with Lettr in one day of engineering.
+		<a href="/blog/zaptime-cut-deliverability-tickets-to-zero/" class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">Read how</a>
+	</p>
+</section>
+
+<InvoiceSection heading="What does it cost?" />
+
+<section aria-labelledby="fit-heading" class="section-y">
+	<div class="flex flex-col gap-10 bg-plum p-6 md:p-10">
+		<h2 id="fit-heading" class="type-h2 m-0 max-w-[640px] text-balance text-white">Where Lettr fits, and where it doesn't yet.</h2>
+		<div class="grid gap-10 md:grid-cols-2 md:gap-8">
+			<div class="flex flex-col gap-6">
+				<h3 class="type-h5 m-0 text-white">A good fit</h3>
+				{@render bulletList(fit.good, 'bg-primary', 'text-white/85')}
+			</div>
+			<div class="flex flex-col gap-6">
+				<h3 class="type-h5 m-0 text-white">Not a fit yet</h3>
+				{@render bulletList(fit.notYet, 'bg-white/40', 'text-white/85')}
+			</div>
 		</div>
 	</div>
+</section>
 
-	<!-- CTA -->
-	<div class="mt-20">
-		<div class="border border-border/50 bg-white p-8 text-center md:p-12">
-			<h2>Ready to switch?</h2>
-			<p class="mx-auto mt-3 max-w-lg text-body leading-[1.7] text-muted">
-				Changing your credentials takes minutes; moving a lot of templates can take a day. Verify your domain, swap your
-				mail driver, and keep your old provider running until you're sure.
-			</p>
-			<div class="mt-8">
-				<Button
-					href={registerHref}
-					size="lg"
-					onclick={trackCompareCta}
-				>
-					Try Lettr free &rarr;
-				</Button>
-			</div>
+<FaqSection items={faqs} heading="Before you switch." placement="compare" />
+
+<section aria-labelledby="try-heading" class="section-y">
+	<div class="flex flex-col items-start gap-6 bg-white p-6 md:p-10">
+		<h2 id="try-heading" class="type-h2 m-0 max-w-[560px] text-balance text-surface">Run both from one account.</h2>
+		<p class="type-lead m-0 max-w-[520px] text-pretty text-muted-light">Free for 3,000 emails a month and 500 contacts. No card.</p>
+		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+			<Button size="lg" href={registerHref} onclick={() => trackCta('compare_bottom', 'Try Lettr free', registerHref, 'primary')}>Try Lettr free</Button>
+			<Button size="lg" variant="outline" href="/pricing/" onclick={() => trackCta('compare_bottom', 'See pricing', '/pricing/', 'secondary')}>See pricing</Button>
 		</div>
 	</div>
 </section>
