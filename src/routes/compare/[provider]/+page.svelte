@@ -1,31 +1,24 @@
 <script lang="ts">
-	import Button from '$lib/components/Button.svelte';
 	import { onMount } from 'svelte';
 	import { error } from '@sveltejs/kit';
-	import Seo from '$lib/components/Seo.svelte';
 	import ArrowLeftIcon from 'phosphor-svelte/lib/ArrowLeftIcon';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
-	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
-	import XIcon from 'phosphor-svelte/lib/XIcon';
+	import Seo from '$lib/components/Seo.svelte';
+	import Button from '$lib/components/Button.svelte';
+	import FaqSection from '$lib/components/home/FaqSection.svelte';
+	import { checkedLabel, fillSavings, lettrPrice, maxSavings, priceDifference, providerFaqs, providerList, providers } from '$lib/data/providers';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
-	import { providers } from '$lib/data/providers';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
 
-	function trackProviderCta(label: string, href: string) {
-		void capturePosthogEvent('cta_clicked', {
-			placement: 'compare_provider_bottom',
-			label,
-			href,
-			provider_slug: data.provider,
-			destination_type: /^https?:\/\//.test(href) ? 'external' : 'internal'
-		});
-		if (label === 'Try Lettr free') {
-			trackSignupClick('compare_provider_bottom', href, { provider_slug: data.provider });
-		}
-	}
-
+	/*
+	 * /compare/<provider>/ on the redesign system (Dec 2026). Built from the page matrix row
+	 * "honest head-to-head comparisons" and audit 04: who should switch and who should stay comes
+	 * first, every fact and price is dated with its source, and the savings line is computed from
+	 * the price table on the page, so the two can't disagree. Data: $lib/data/providers.
+	 * The bottom CTA keeps the compare_provider_bottom placement growth reports on.
+	 */
 	let { data } = $props();
 
 	const provider = $derived.by(() => {
@@ -34,201 +27,270 @@
 		return p;
 	});
 
-	const metaDescription = $derived(
-		`Compare Lettr with ${provider.name} on price, deliverability, and features. ${provider.tagline} — save up to ${provider.averageSavings}% on transactional email.`
-	);
+	const savings = $derived(maxSavings(provider));
+	const checked = $derived(checkedLabel(provider.checked));
+	const others = $derived(providerList.filter((p) => p.slug !== provider.slug));
+	const fill = (text: string) => fillSavings(text, provider);
+	const description = $derived(fill(provider.seo.description));
+	const faqs = $derived(providerFaqs(provider));
 
-	const otherProviders = $derived(
-		Object.values(providers).filter((p) => p.slug !== data.provider)
-	);
+	const switching = $derived([
+		{ title: 'Create an API key', body: 'A sandbox key sends only to your own inbox, so you can test before any DNS change.' },
+		{ title: 'Verify your domain', body: `Add Lettr's DNS records next to ${provider.name}'s. The domain stays yours, and both can send while you test.` },
+		{ title: 'Point your app at Lettr', body: 'Swap the API client or the SMTP settings. Rebuild templates in the editor, or keep sending your own HTML.' }
+	]);
 
-	let registerHref: string = $state(registerUrl);
+	const switchLinks = [
+		{ label: 'SMTP setup in the docs', href: 'https://docs.lettr.com/quickstart/smtp/introduction' },
+		{ label: 'Lettr docs', href: 'https://docs.lettr.com/introduction' },
+		{ label: 'Lettr pricing', href: '/pricing/' }
+	];
+
+	let registerHref = $state(registerUrl);
 
 	onMount(() => {
 		registerHref = buildRegisterUrl(new URL(window.location.href), document.cookie);
-
 	});
+
+	function trackCta(placement: string, label: string, href: string, variant: 'primary' | 'secondary') {
+		const external = /^https?:\/\//.test(href) && !href.startsWith('https://app.lettr.com');
+		void capturePosthogEvent('cta_clicked', {
+			placement,
+			label,
+			href,
+			variant,
+			provider_slug: provider.slug,
+			destination_type: external ? 'external' : 'internal'
+		});
+		if (variant === 'primary') trackSignupClick(placement, href, { provider_slug: provider.slug });
+	}
+
+	const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+	const volumeLabel = (n: number) => n.toLocaleString('en-US');
 </script>
 
-<Seo
-	title="{provider.name} Alternative – Lettr vs {provider.name} (2026) | Lettr"
-	description={metaDescription}
-	ogTitle="Lettr vs {provider.name}"
-	ogDescription="{provider.tagline}. Save up to {provider.averageSavings}% on transactional email."
-/>
+<Seo title={provider.seo.title} {description} ogTitle="Lettr vs {provider.name}" ogDescription={description} />
 
 <svelte:head>
 	{@html jsonLdScript(
 		productPageJsonLd({
 			path: `/compare/${provider.slug}/`,
 			name: `Lettr vs ${provider.name}`,
-			description: metaDescription,
+			description,
 			parent: { name: 'Compare', path: '/compare/' }
 		})
 	)}
 </svelte:head>
 
-<section class="pt-page pb-24">
-		<!-- Back Link -->
-		<a
-			href="/compare/"
-			class="mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-surface"
-		>
-			<ArrowLeftIcon size={14} />
+<section aria-labelledby="compare-title" class="pt-page pb-10">
+	<div class="flex flex-col items-start gap-6">
+		<a href="/compare/" class="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors hover:text-surface">
+			<ArrowLeftIcon size={14} aria-hidden="true" />
 			All comparisons
 		</a>
-
-		<!-- Hero -->
-		<div>
-			<!-- Logo vs Logo -->
-			<div class="mb-8 flex items-center gap-4">
-				<div class="flex h-14 w-14 items-center justify-center border border-border/50 bg-background">
-					<img src="/images/logos/lettr-icon.svg" alt="Lettr" class="h-7 w-7" />
-				</div>
-				<span class="font-heading text-lg text-muted">vs</span>
-				<div class="flex h-14 w-14 items-center justify-center border border-border/50 bg-background">
-					<img src={provider.logo} alt={provider.name} class="h-7 w-7" />
-				</div>
-			</div>
-
-			<span class="mb-4 inline-block font-heading text-xs tracking-label text-primary uppercase">
-				COMPARE
-			</span>
-			<h1>
-				Lettr vs {provider.name}
-			</h1>
-			<p class="mt-2 text-lg text-muted">{provider.tagline}</p>
-			<p class="mt-6 text-body leading-[1.8] text-muted">
-				{provider.description}
-			</p>
+		<h1 id="compare-title" class="m-0 flex flex-col items-start type-display text-surface">
+			Lettr vs {provider.name}
+			<span class="type-accent text-primary">side by side.</span>
+		</h1>
+		<p class="-mt-2 max-w-[600px] type-lead text-surface">{fill(provider.verdict)}</p>
+		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+			<Button size="lg" href={registerHref} onclick={() => trackCta('compare_provider_hero', 'Start free', registerHref, 'primary')}>
+				Start free
+			</Button>
+			<Button size="lg" variant="secondary" href="#cost" onclick={() => trackCta('compare_provider_hero', 'Compare prices', '#cost', 'secondary')}>
+				Compare prices
+			</Button>
 		</div>
+		<p class="m-0 text-sm text-muted">Facts and prices from both providers' public pages, checked {checked}.</p>
+	</div>
+</section>
 
-		<!-- Features -->
-		<div class="mt-16">
-			<h2 class="mb-6">Feature comparison</h2>
-			<div class="space-y-3">
-				{#each provider.features as feature}
-					<div class="border border-border/50 bg-white p-5">
-						<div class="mb-3 flex items-start justify-between gap-4">
-							<div>
-								<h3 class="text-base text-surface">{feature.label}</h3>
-								<p class="mt-1 text-sm leading-relaxed text-muted">{feature.description}</p>
-								{#if feature.learnMoreUrl}
-									<a
-										href={feature.learnMoreUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="mt-1 inline-block text-xs text-primary underline underline-offset-4 transition-colors hover:text-primary/80"
-									>
-										Learn more
-									</a>
-								{/if}
-							</div>
-						</div>
-						<div class="flex gap-3">
-							<div class="flex flex-1 items-center gap-2 border border-green-200 bg-green-50 px-3 py-2">
-								<CheckIcon size={16} weight="bold" class="shrink-0 text-green-600" />
-								<span class="text-sm font-medium text-green-700">Lettr</span>
-							</div>
-							<div class="flex flex-1 items-center gap-2 border border-border/50 bg-background px-3 py-2">
-								<XIcon size={16} weight="bold" class="shrink-0 text-muted/60" />
-								<span class="text-sm text-muted">
-									{feature.competitorNote ?? provider.name}
-								</span>
-							</div>
-						</div>
-					</div>
-				{/each}
-			</div>
-		</div>
-
-		<!-- Pricing -->
-		<div class="mt-16">
-			<h2 class="mb-2">Pricing comparison</h2>
-			<p class="mb-6 text-sm text-muted">
-				Monthly pricing at different email volumes. Save up to {provider.averageSavings}% compared to {provider.name}.
-			</p>
-
-			<div class="border border-border/50 bg-white">
-				<!-- Table Header -->
-				<div class="grid grid-cols-3 border-b border-border/50 bg-background px-5 py-3 text-xs font-semibold tracking-wide text-muted uppercase">
-					<span>Volume</span>
-					<span>Lettr</span>
-					<span>{provider.name}</span>
-				</div>
-
-				<!-- Table Rows -->
-				{#each provider.pricingTiers as tier, i}
-					<div class="grid grid-cols-3 items-center px-5 py-4 {i < provider.pricingTiers.length - 1 ? 'border-b border-border/50' : ''}">
-						<span class="text-sm font-medium text-surface">{tier.volume} emails</span>
-						<span class="text-sm font-semibold text-primary">${tier.lettrPrice}/mo</span>
-						<div class="flex items-center gap-2">
-							<span class="text-sm text-muted line-through">${tier.competitorPrice}/mo</span>
-							<span class="border border-primary/20 bg-primary/5 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
-								-{Math.round(((tier.competitorPrice - tier.lettrPrice) / tier.competitorPrice) * 100)}%
-							</span>
-						</div>
-					</div>
-				{/each}
-			</div>
-		</div>
-
-		<!-- Other comparisons -->
-		{#if otherProviders.length}
-			<div class="mt-16">
-				<h2 class="mb-6">Compare with other providers</h2>
-				<div class="grid gap-4 sm:grid-cols-2">
-					{#each otherProviders as other}
-						<a
-							href="/compare/{other.slug}/"
-							class="group flex items-center gap-4 border border-border/50 bg-white p-5 transition-colors hover:border-primary/30"
-						>
-							<div class="flex h-10 w-10 shrink-0 items-center justify-center border border-border/50 bg-background">
-								<img src={other.logo} alt={other.name} class="h-5 w-5" />
-							</div>
-							<div class="min-w-0">
-								<h3 class="text-sm text-surface transition-colors group-hover:text-primary">
-									Lettr vs {other.name}
-								</h3>
-								<p class="truncate text-xs text-muted">{other.tagline}</p>
-							</div>
-							<ArrowRightIcon
-								size={14}
-								class="ml-auto shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
-							/>
-						</a>
+<section aria-labelledby="fit-heading" class="section-y-sm flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="fit-heading" class="type-h2 m-0 text-surface">Should you switch from {provider.name}?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Not always. Here is who each one suits.</p>
+	</div>
+	<div class="grid gap-2 md:grid-cols-2">
+		{#each [{ title: 'Pick Lettr if', items: provider.pickLettr, tone: 'bg-primary' }, { title: `Stay with ${provider.name} if`, items: provider.pickCompetitor, tone: 'bg-surface' }] as side (side.title)}
+			<div class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<h3 class="type-h5 m-0 text-surface">{side.title}</h3>
+				<ul class="m-0 flex list-none flex-col gap-3 p-0">
+					{#each side.items as item (item)}
+						<li class="flex items-baseline gap-3 text-base leading-[1.6] text-surface">
+							<span class="size-2 shrink-0 translate-y-[-1px] {side.tone}" aria-hidden="true"></span>
+							{fill(item)}
+						</li>
 					{/each}
-				</div>
+				</ul>
 			</div>
-		{/if}
+		{/each}
+	</div>
+</section>
 
-		<!-- Migration CTA -->
-		<div class="mt-20">
-			<div class="border border-border/50 bg-white p-8 text-center md:p-12">
-				<h2>Switch from {provider.name} in minutes</h2>
-				<p class="mx-auto mt-3 max-w-lg text-body leading-[1.7] text-muted">
-					Swap your mail driver, verify your domain, and start sending — over our
-					<a href="/email-api/" class="text-primary underline underline-offset-4 hover:text-primary/80">REST email API</a>
-					or a <a href="/smtp-relay/" class="text-primary underline underline-offset-4 hover:text-primary/80">drop-in SMTP relay</a>.
-					No complex migration scripts, no downtime.
-				</p>
-				<div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-					<Button
-						href={registerHref}
-						size="lg"
-						onclick={() => trackProviderCta('Try Lettr free', registerHref)}
-					>
-						Try Lettr free &rarr;
-					</Button>
-					<a
-						href="/compare/"
-						class="flex items-center gap-2 px-4 py-3 text-body-sm font-medium text-muted transition-colors hover:text-surface"
-						onclick={() => trackProviderCta('View all comparisons', '/compare/')}
-					>
-						View all comparisons
-						<ArrowRightIcon size={14} />
-					</a>
-				</div>
-			</div>
+<section aria-labelledby="table-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="table-heading" class="type-h2 m-0 text-surface">How do Lettr and {provider.name} compare?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Sending, campaigns and the account around them.</p>
+	</div>
+	<div class="bg-white p-6 md:p-8">
+		<p class="m-0 mb-4 text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</p>
+		<div class="-mx-6 overflow-x-auto px-6 md:-mx-8 md:px-8">
+			<table class="w-full min-w-[600px] border-collapse text-left">
+				<thead>
+					<tr>
+						<th scope="col" class="w-[24%] pb-3.5 text-sm font-normal text-subtle"><span class="sr-only">Feature</span></th>
+						<th scope="col" class="w-[38%] pb-3.5 text-sm font-bold text-primary">Lettr</th>
+						<th scope="col" class="pb-3.5 text-sm font-normal text-subtle">{provider.name}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each provider.rows as row (row.feature)}
+						<tr class="border-t border-hairline">
+							<th scope="row" class="py-3.5 pr-4 align-top text-sm font-semibold text-surface">{row.feature}</th>
+							<td class="py-3.5 pr-4 align-top text-sm text-surface">{row.lettr}</td>
+							<td class="py-3.5 align-top text-sm text-subtle">{row.competitor}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
 		</div>
+		<p class="m-0 mt-6 text-xs text-subtle">
+			Checked {checked} on
+			{#each provider.sources as source, i (source.url)}
+				<a href={source.url} target="_blank" rel="noopener noreferrer" class="underline decoration-border underline-offset-2 hover:decoration-surface">{source.label}</a>{i < provider.sources.length - 1 ? ', ' : ''}
+			{/each}
+			and docs.lettr.com. {provider.name} is a trademark of its owner.
+		</p>
+	</div>
+</section>
+
+<section id="cost" aria-labelledby="cost-heading" class="section-y flex scroll-mt-24 flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="cost-heading" class="type-h2 m-0 text-surface">What does each cost at your volume?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">
+			{#if savings > 0}
+				Monthly prices for transactional email, billed monthly. Lettr is up to {savings}% cheaper at the volumes below.
+			{:else}
+				Monthly prices for transactional email, billed monthly.
+			{/if}
+		</p>
+	</div>
+	<div class="bg-white p-6 md:p-8">
+		<p class="m-0 mb-4 text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</p>
+		<div class="-mx-6 overflow-x-auto px-6 md:-mx-8 md:px-8">
+			<table class="w-full min-w-[600px] border-collapse text-left">
+				<thead>
+					<tr>
+						<th scope="col" class="w-[24%] pb-3.5 text-sm font-normal text-subtle">Emails a month</th>
+						<th scope="col" class="w-[22%] pb-3.5 text-sm font-bold text-primary">Lettr</th>
+						<th scope="col" class="w-[32%] pb-3.5 text-sm font-normal text-subtle">{provider.name}</th>
+						<th scope="col" class="pb-3.5 text-sm font-normal text-subtle">Difference</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each provider.prices as row (row.volume)}
+						{@const diff = priceDifference(row)}
+						<tr class="border-t border-hairline">
+							<th scope="row" class="py-3.5 pr-4 align-top text-sm font-semibold text-surface">{volumeLabel(row.volume)}</th>
+							<td class="py-3.5 pr-4 align-top text-sm text-surface">{money(lettrPrice(row.volume))}</td>
+							<td class="py-3.5 pr-4 align-top text-sm text-subtle">
+								{row.competitor === null ? 'Custom quote' : money(row.competitor)}
+								<span class="block text-xs">{row.plan}</span>
+							</td>
+							<td class="py-3.5 align-top text-sm {diff !== null && diff > 0 ? 'text-primary' : 'text-subtle'}">
+								{#if diff === null}
+									Not comparable
+								{:else if diff > 0}
+									{diff}% less with Lettr
+								{:else if diff < 0}
+									{Math.abs(diff)}% more with Lettr
+								{:else}
+									Same price
+								{/if}
+							</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		<p class="m-0 mt-6 text-xs text-subtle">
+			Lettr: Pro and Business plans, extra emails $0.80 per 1,000. {provider.priceNote} Checked {checked}.
+			<a href="/pricing/" class="underline decoration-border underline-offset-2 hover:decoration-surface">Lettr pricing</a>
+		</p>
+	</div>
+</section>
+
+<section aria-labelledby="switch-heading" class="section-y flex flex-col gap-10">
+	<div class="flex flex-col gap-4">
+		<h2 id="switch-heading" class="type-h2 m-0 text-surface">What does switching involve?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Credentials take minutes. Plan a day if you have many templates to move.</p>
+	</div>
+	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
+		{#each switching as step, i (step.title)}
+			<li class="flex flex-col gap-6 bg-white p-6 md:p-8">
+				<span class="type-h3 text-primary" aria-hidden="true">{i + 1}</span>
+				<div class="flex flex-col gap-2">
+					<h3 class="type-h5 m-0 text-surface">{step.title}</h3>
+					<p class="m-0 text-base leading-[1.6] text-subtle">{step.body}</p>
+				</div>
+			</li>
+		{/each}
+	</ol>
+	<div class="flex flex-wrap gap-x-6 gap-y-2">
+		{#each switchLinks as link (link.href)}
+			<a
+				href={link.href}
+				target={link.href.startsWith('http') ? '_blank' : undefined}
+				rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+				class="text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+			>
+				{link.label}
+			</a>
+		{/each}
+	</div>
+</section>
+
+<section aria-labelledby="others-heading" class="section-y flex flex-col gap-10">
+	<h2 id="others-heading" class="type-h2 m-0 text-surface">Other comparisons.</h2>
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+		{#each others as other (other.slug)}
+			<li class="flex">
+				<a href="/compare/{other.slug}/" class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8">
+					<span class="type-h6 flex items-center justify-between gap-4 text-surface">
+						Lettr vs {other.name}
+						<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+					</span>
+					<span class="text-base leading-[1.6] text-subtle">{other.tagline}</span>
+				</a>
+			</li>
+		{/each}
+		<li class="flex">
+			<a href="/compare/aws-ses-alternatives/" class="group flex w-full flex-col gap-2 bg-white p-6 transition-colors hover:bg-white/70 md:p-8">
+				<span class="type-h6 flex items-center justify-between gap-4 text-surface">
+					Amazon SES alternatives
+					<ArrowRightIcon size={18} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+				</span>
+				<span class="text-base leading-[1.6] text-subtle">When SES's setup and tooling cost more than its price saves.</span>
+			</a>
+		</li>
+	</ul>
+</section>
+
+<FaqSection items={faqs} heading="Lettr vs {provider.name}: questions." placement="compare_{provider.slug}" />
+
+<section aria-labelledby="try-heading" class="section-y">
+	<div class="flex flex-col items-start gap-6 bg-plum p-6 md:p-10">
+		<h2 id="try-heading" class="type-h2 m-0 max-w-[560px] text-balance text-white">Try Lettr next to {provider.name}.</h2>
+		<p class="type-lead m-0 max-w-[520px] text-pretty text-white/75">
+			Free for 3,000 emails a month, no card. Send from a sandbox key first, and keep {provider.name} running until you're sure.
+		</p>
+		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+			<Button size="lg" href={registerHref} onclick={() => trackCta('compare_provider_bottom', 'Try Lettr free', registerHref, 'primary')}>
+				Try Lettr free
+			</Button>
+			<Button size="lg" variant="ghost" href="/compare/" onclick={() => trackCta('compare_provider_bottom', 'View all comparisons', '/compare/', 'secondary')}>
+				View all comparisons
+			</Button>
+		</div>
+	</div>
 </section>

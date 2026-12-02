@@ -4,13 +4,14 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
-	import { providerList } from '$lib/data/providers';
+	import { maxSavings, providerList } from '$lib/data/providers';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
 
-	const metaDescription =
-		'See how Lettr compares to other email providers. Switch from Resend, Postmark, SendGrid, Mailgun, or MailerSend and save up to 78%.';
+	// The headline saving is the biggest one on any compare page's price table, so it can't drift from them.
+	const topSavings = Math.max(...providerList.map(maxSavings));
+	const metaDescription = `See how Lettr compares with Resend, Postmark, SendGrid, Mailgun, MailerSend and Brevo on price and features. Transactional email up to ${topSavings}% cheaper.`;
 
 	function trackProviderClick(slug: string, name: string, savings: string | number) {
 		void capturePosthogEvent('compare_provider_clicked', {
@@ -85,8 +86,8 @@
 			Switch to Lettr from<br />any provider
 		</h1>
 		<p class="mt-6 text-body leading-[1.8] text-muted">
-			See how Lettr stacks up against the most popular transactional email providers. Better features, better
-			pricing, and a migration path that takes minutes.
+			How Lettr compares with the email tools you use today: features, prices from each provider's own pages, and
+			who each one suits better.
 		</p>
 	</div>
 
@@ -97,7 +98,7 @@
 				<a
 					href="/compare/{provider.slug}/"
 					class="group flex flex-col border border-border/50 bg-white p-6 transition-colors hover:border-primary/30"
-					onclick={() => trackProviderClick(provider.slug, provider.name, provider.averageSavings)}
+					onclick={() => trackProviderClick(provider.slug, provider.name, maxSavings(provider))}
 				>
 					<div class="mb-4 flex items-center gap-3">
 						<div class="flex h-10 w-10 shrink-0 items-center justify-center border border-border/50 bg-background">
@@ -106,11 +107,11 @@
 						<span class="text-sm font-semibold text-surface">Lettr vs {provider.name}</span>
 					</div>
 					<p class="mb-4 flex-1 text-sm leading-relaxed text-muted line-clamp-3">
-						{provider.tagline}. {provider.description.split('.')[0]}.
+						{provider.tagline}
 					</p>
 					<div class="mt-auto flex items-center justify-between">
 						<span class="inline-block border border-primary/20 bg-primary/5 px-2 py-1 text-xs font-semibold text-primary">
-							Save up to {provider.averageSavings}%
+							Up to {maxSavings(provider)}% less
 						</span>
 						<span class="flex items-center gap-1 text-sm font-medium text-muted transition-colors group-hover:text-primary">
 							Compare
@@ -161,8 +162,8 @@
 		<div class="border border-border/50 bg-white p-8 text-center md:p-12">
 			<h2>Ready to switch?</h2>
 			<p class="mx-auto mt-3 max-w-lg text-body leading-[1.7] text-muted">
-				Migrating to Lettr takes less than 5 minutes. Swap out your mail driver, verify your domain, and you're
-				live.
+				Changing your credentials takes minutes; moving a lot of templates can take a day. Verify your domain, swap your
+				mail driver, and keep your old provider running until you're sure.
 			</p>
 			<div class="mt-8">
 				<Button
