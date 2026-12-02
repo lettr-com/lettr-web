@@ -78,6 +78,10 @@ function joinWords(root: HTMLElement) {
 function joinLastWords(root: HTMLElement) {
   for (const block of root.querySelectorAll<HTMLElement>(blocks)) {
     if (block.closest(skip)) continue;
+    // A heading of three words or fewer is left free (owner, 2 Dec 2026): joining its last two
+    // words strands the first one ("Email / deliverability checklist").
+    if (/^H[1-6]$/.test(block.tagName) && (block.textContent ?? "").trim().split(/\s+/).length <= 3)
+      continue;
     const last = textNodes(block).findLast((node) => node.nodeValue?.trim());
     if (!last?.nodeValue) continue;
     // Only when the last word is short enough that joining it can't push the line out of its box.
