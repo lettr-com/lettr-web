@@ -51,7 +51,7 @@
 	];
 </script>
 
-<Seo title="Free Email API for Developers: 3,000 a Month, No Card | Lettr" description={metaDescription} ogDescription={metaDescription} />
+<Seo title="Free Email API for Developers: 3,000/Month, No Card | Lettr" description={metaDescription} ogDescription={metaDescription} />
 
 <svelte:head>
 	{@html jsonLdScript(

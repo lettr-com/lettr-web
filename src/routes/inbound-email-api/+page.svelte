@@ -54,7 +54,7 @@
 		{ href: '/platform/deliverability/', title: 'Deliverability', body: 'Authentication, suppressions and bounce handling.' },
 		{ href: '/free-email-api/', title: 'Free email API', body: 'What the free tier includes, and its limits.' },
 		{ href: '/platform/mcp/', title: 'MCP server', body: 'Send and check emails from Claude, ChatGPT or Cursor.' },
-		{ href: '/compare/', title: 'Compare providers', body: 'Lettr next to SendGrid, Mailgun, Postmark and others.' }
+		{ href: '/compare/mailgun/', title: 'Lettr vs Mailgun', body: 'How the two compare, feature by feature.' }
 	];
 </script>
 

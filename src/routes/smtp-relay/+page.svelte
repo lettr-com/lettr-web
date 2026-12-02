@@ -60,7 +60,7 @@
 		{ href: '/free-email-api/', title: 'Free email API', body: 'What the free tier includes, and its limits.' },
 		{ href: '/platform/deliverability/', title: 'Deliverability', body: 'Authentication, suppressions and bounce handling.' },
 		{ href: '/blog/smtp-relay/', title: 'What is an SMTP relay?', body: 'The longer guide: how relays work and when you need one.' },
-		{ href: '/compare/', title: 'Compare providers', body: 'Lettr next to SendGrid, Mailgun, Postmark and others.' }
+		{ href: '/compare/sendgrid/', title: 'Lettr vs SendGrid', body: 'How the two compare, feature by feature.' }
 	];
 </script>
 
