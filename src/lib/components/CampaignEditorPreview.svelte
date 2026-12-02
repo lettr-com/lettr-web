@@ -31,6 +31,13 @@
 		{ title: 'Faster CSV export', body: 'Large reports now download in seconds.', tint: 'bg-[#fff7ed] text-[#ea580c]' }
 	];
 
+	interface Props {
+		/** Types the email in on large screens. Off for the annotated walkthrough, which needs it all drawn. */
+		animate?: boolean;
+	}
+
+	let { animate = true }: Props = $props();
+
 	let headingText = $state(HEADING);
 	let bodyPrefix = $state(BODY_PREFIX);
 	let bodySuffix = $state(BODY_SUFFIX);
@@ -55,7 +62,7 @@
 
 	onMount(() => {
 		const mq = window.matchMedia('(min-width: 1024px)');
-		if (!mq.matches) return;
+		if (!animate || !mq.matches) return;
 
 		headingText = '';
 		bodyPrefix = '';
@@ -142,7 +149,7 @@
 				<EyeIcon size={11} />
 				<span>Preview</span>
 			</div>
-			<div class="hidden items-center gap-1 border border-primary/40 bg-primary/5 px-2 py-1 text-xs font-medium text-primary md:flex">
+			<div data-part="send" class="hidden items-center gap-1 border border-primary/40 bg-primary/5 px-2 py-1 text-xs font-medium text-primary md:flex">
 				<PaperPlaneTiltIcon size={11} />
 				<span>Schedule send</span>
 				<CaretDownIcon size={10} />
@@ -156,13 +163,13 @@
 
 	<!-- Audience bar -->
 	<div class="hidden items-center justify-between border-b border-border/30 bg-gray-50/70 px-3 py-1.5 text-xs sm:flex">
-		<div class="flex items-center gap-1.5 text-muted">
+		<div data-part="audience" class="flex items-center gap-1.5 text-muted">
 			<UsersThreeIcon size={12} class="text-primary" />
 			<span class="text-surface">To:</span>
 			<span class="border border-border/40 bg-white px-1.5 py-0.5 font-medium text-surface">Segment: Active trials</span>
 			<span>8,920 recipients</span>
 		</div>
-		<div class="flex items-center gap-1.5 text-muted">
+		<div data-part="languages" class="flex items-center gap-1.5 text-muted">
 			<span class="text-surface">Languages:</span>
 			{#each ['EN', 'DE', 'FR'] as lang, i (lang)}
 				<span class="border px-1.5 py-0.5 font-medium {i === 0 ? 'border-primary/50 bg-primary/5 text-surface' : 'border-border/40 bg-white text-muted'}">{lang}</span>
@@ -192,7 +199,7 @@
 				</div>
 
 				<!-- Block grid -->
-				<div class="grid grid-cols-3 gap-1.5 transition-opacity duration-500" style:opacity={blocksRevealed ? 1 : 0}>
+				<div data-part="blocks" class="grid grid-cols-3 gap-1.5 transition-opacity duration-500" style:opacity={blocksRevealed ? 1 : 0}>
 					{#each blocks as block (block.label)}
 						{@const Icon = block.Icon}
 						{@const isActive = activeBlock === block.label}
@@ -258,7 +265,7 @@
 					</p>
 
 					<!-- Body -->
-					<p class="mt-3 min-h-[44px] text-sm leading-relaxed text-[#4b5563]">
+					<p data-part="body" class="mt-3 min-h-[44px] text-sm leading-relaxed text-[#4b5563]">
 						{bodyPrefix}{#if showVariable}<span class="variable-pop inline-flex items-center border border-border/60 bg-gray-50 px-1 font-code text-[12px] text-[#4b5563]">{'{{first_name}}'}</span>{/if}{bodySuffix}{#if cursorTarget === 'body'}<span class="typing-cursor"></span>{/if}
 					</p>
 

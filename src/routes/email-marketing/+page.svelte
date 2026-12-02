@@ -1,13 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
 	import Seo from '$lib/components/Seo.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import CampaignEditorPreview from '$lib/components/CampaignEditorPreview.svelte';
-	import PointCards from '$lib/components/home/PointCards.svelte';
-	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
-	import { campaignSteps, contactPaths, marketingFacts, marketingFaqs, notYet } from '$lib/data/emailMarketing';
+	import { contactPaths, editorParts, languagePoints, marketingFacts, marketingFaqs, notYet, priceTiers } from '$lib/data/emailMarketing';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
@@ -19,7 +18,10 @@
 	 * because "See pricing" is the most clicked button and /pricing/ the most common next page; the
 	 * questions people search for (multilingual campaigns, campaigns from Claude or ChatGPT, both email
 	 * types on one account) as sections and FAQ; automations, forms and A/B tests named as not there yet.
-	 * Facts: $lib/data/emailMarketing. Both hero buttons keep the campaigns_hero placement.
+	 * Growth's section plan (2 Dec, approved by the owner): multilingual and Claude/ChatGPT as their own
+ * questions near the top, an annotated editor instead of steps, a price strip instead of the
+ * calculator, the six feature cards folded into the facts, no Topol banner.
+ * Facts: $lib/data/emailMarketing. Both hero buttons keep the campaigns_hero placement.
 	 * Owner review (2 Dec): green throughout, the hero on forest with the larger campaign editor peeking
  * from its bottom edge, and the facts as a horizontal card under it.
  * SEO data: the description is growth's wording, approved by the owner on 2 Dec 2026 (drops the
@@ -29,7 +31,7 @@
 		'Run marketing campaigns from the same platform as your transactional email: drag-and-drop editor, contact lists, segments and multilingual sends.';
 
 	// Campaigns are the green side of the brand (owner, 2 Dec 2026): sections set the primary tokens to
-	// the campaign greens. The pricing calculator keeps crimson, since its first slider is transactional.
+	// the campaign greens.
 	const green =
 		'--color-primary: var(--color-green); --color-primary-strong: var(--color-green); --color-primary-soft: var(--color-mint); --color-primary-outline: var(--color-mint-outline)';
 
@@ -45,33 +47,57 @@
 		if (variant === 'primary') trackSignupClick(placement, href);
 	}
 
-	const features = [
-		{ tone: 'forest' as const, art: 'card-megaphone', title: 'Campaigns', body: 'One-off or scheduled sends to all contacts, a list or a segment.' },
-		{ tone: 'forest' as const, art: 'card-folder-green', title: 'Segments that update themselves', body: 'Rules on status, lists, topics and your own properties, checked again at send time.' },
-		{ tone: 'forest' as const, art: 'card-document-green', title: 'One editor for every email', body: 'The same drag-and-drop editor as your app email, with synced headers and footers.' },
-		{ tone: 'forest' as const, art: 'card-bell-green', title: 'Topics and preferences', body: 'People choose what they get, pause for 30 days or leave, on a page in 18 languages.' },
-		{ tone: 'forest' as const, art: 'card-chart-green', title: 'A report per campaign', body: 'Deliveries, opens, clicks, bounces and unsubscribes, and who did what.' },
-		{ tone: 'forest' as const, art: 'card-shield-green', title: 'Unsubscribes handled', body: 'One-click unsubscribe headers and an unsubscribe link in every campaign.' }
+	// The annotated editor: markers sit on the parts the list below names, found by their data-part
+	// hooks in CampaignEditorPreview, so they follow the layout at any width. A part that is hidden at
+	// the current width (the sidebar on phones) gets no marker; the list still names it.
+	const partKeys = ['blocks', 'body', 'languages', 'audience', 'send'];
+	let walkthrough: HTMLElement | undefined = $state();
+	let markers: { n: number; x: number; y: number }[] = $state([]);
+
+	function placeMarkers() {
+		if (!walkthrough) return;
+		const box = walkthrough.getBoundingClientRect();
+		markers = partKeys.flatMap((key, i) => {
+			const rect = walkthrough?.querySelector(`[data-part="${key}"]`)?.getBoundingClientRect();
+			if (!rect || !rect.width) return [];
+			// Beside the part, centred on it, so the marker never covers a label: on the right for the send
+			// button (its left neighbour is Preview), on the left for the rest.
+			const x = key === 'send' ? rect.right - box.left + 24 : rect.left - box.left - 24;
+			return [{ n: i + 1, x, y: rect.top - box.top + rect.height / 2 }];
+		});
+	}
+
+	onMount(() => {
+		placeMarkers();
+		const observer = new ResizeObserver(placeMarkers);
+		if (walkthrough) observer.observe(walkthrough);
+		return () => observer.disconnect();
+	});
+
+	const languageVersions = [
+		{ lang: 'EN', subject: 'Three things we shipped in March', count: '5,120 contacts' },
+		{ lang: 'DE', subject: 'Drei Neuerungen im März', count: '2,310 contacts' },
+		{ lang: 'FR', subject: 'Trois nouveautés en mars', count: '1,178 contacts' }
 	];
 
-	const different = [
+	const oneAccount = [
 		{
-			title: 'One campaign, every language',
-			body: 'Each contact gets the version in their language, with its own subject line. No duplicate lists, no copy per language.',
-			href: '/platform/multilingual-campaigns/',
-			link: 'Multilingual campaigns'
-		},
-		{
-			title: 'Run it from Claude or ChatGPT',
-			body: 'Through Lettr’s MCP server an assistant can send, schedule and report on your campaigns, and manage contacts and segments.',
-			href: '/platform/mcp/',
-			link: 'Lettr MCP server'
-		},
-		{
-			title: 'App email and campaigns, one account',
-			body: 'Password resets and newsletters from one account and one invoice. Campaigns go through their own queue, so resets never wait.',
+			title: 'Password resets never wait',
+			body: 'Campaigns go through their own queue, so password resets don’t line up behind a big send.',
 			href: '/email-api/',
 			link: 'Email API'
+		},
+		{
+			title: 'Reputations kept apart',
+			body: 'Send campaigns from their own subdomain, like news.yourapp.com, so a newsletter never touches the domain your app sends from.',
+			href: '/platform/deliverability/',
+			link: 'Deliverability'
+		},
+		{
+			title: 'What SaaS teams send',
+			body: 'Product updates, changelog emails, feature announcements and newsletters, next to the receipts and resets your app already sends.',
+			href: '/pricing/',
+			link: 'One invoice for both'
 		}
 	];
 
@@ -160,48 +186,134 @@
 	</dl>
 </section>
 
-<InvoiceSection heading="What does it cost?" />
-
-<section aria-labelledby="how-heading" class="section-y flex flex-col gap-10" style={green}>
+<!-- A price strip, not the calculator (growth, 2 Dec): marketers came for the per-contact price, and
+     "See pricing" in the hero jumps here. Tiers come from the /pricing/ data. -->
+<section id="pricing" aria-labelledby="price-heading" class="section-y flex scroll-mt-24 flex-col gap-10" style={green}>
 	<div class="flex flex-col gap-3 md:gap-4">
-		<h2 id="how-heading" class="type-h2 m-0 text-surface">How does a campaign go out?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">Three steps in the dashboard, and nobody writes code.</p>
+		<h2 id="price-heading" class="type-h2 m-0 text-surface">How much does email marketing cost?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Priced per stored contact, with unlimited campaigns. No card to start.</p>
 	</div>
-	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
-		{#each campaignSteps as step, i (step.title)}
-			<li class="flex flex-col gap-6 bg-white p-6 md:p-8">
-				<span class="type-h3 text-primary" aria-hidden="true">{i + 1}</span>
-				<div class="flex flex-col gap-2">
-					<h3 class="type-h5 m-0 text-surface">{step.title}</h3>
-					<p class="m-0 text-base leading-[1.6] text-subtle">{step.body}</p>
-				</div>
-			</li>
-		{/each}
-	</ol>
-</section>
-
-<section aria-labelledby="features-heading" class="section-y flex flex-col gap-10" style={green}>
-	<div class="flex flex-col gap-3 md:gap-4">
-		<h2 id="features-heading" class="type-h2 m-0 text-surface">What do you get?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">What a SaaS team needs to send product news and newsletters.</p>
-	</div>
-	<PointCards cards={features} columns={3} label="Email marketing features" padded={false} />
-</section>
-
-<section aria-labelledby="different-heading" class="section-y flex flex-col gap-10" style={green}>
-	<div class="flex flex-col gap-3 md:gap-4">
-		<h2 id="different-heading" class="type-h2 m-0 text-surface">What can it do that a newsletter tool can’t?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">Three things teams ask about most.</p>
-	</div>
-	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
-		{#each different as item (item.title)}
-			<li class="flex flex-col gap-4 bg-white p-6 md:p-8">
-				<h3 class="type-h5 m-0 text-surface">{item.title}</h3>
-				<p class="m-0 flex-1 text-base leading-[1.6] text-subtle">{item.body}</p>
-				<a href={item.href} class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">{item.link}</a>
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-4">
+		{#each priceTiers as tier (tier.contacts)}
+			<li class="flex flex-col gap-1 bg-white p-6 md:p-8">
+				<span class="type-h3 text-surface">{tier.price}</span>
+				<span class="text-base text-subtle">{tier.contacts}</span>
 			</li>
 		{/each}
 	</ul>
+	<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+		<p class="m-0 text-sm text-subtle">Every stored contact counts, unsubscribed and bounced ones included. Plans go up to 40,000 contacts.</p>
+		<a
+			href="/pricing/"
+			class="group inline-flex shrink-0 items-center gap-2 text-base text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
+			onclick={() => trackCta('campaigns_pricing', 'Add transactional email', '/pricing/', 'secondary')}
+		>
+			Add transactional email on the same invoice
+			<ArrowRightIcon size={16} class="text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+		</a>
+	</div>
+</section>
+
+<!-- Multilingual campaigns: the strongest marketing search evidence on the site (growth, 2 Dec). -->
+<section aria-labelledby="languages-heading" class="section-y" style={green}>
+	<div class="grid grid-cols-1 gap-2 md:grid-cols-12">
+		<div class="flex flex-col gap-6 bg-white p-6 md:col-span-6 md:p-8 lg:col-span-5">
+			<div class="flex flex-col gap-3 md:gap-4">
+				<h2 id="languages-heading" class="type-h2 m-0 text-surface">Can I send one campaign in several languages?</h2>
+				<p class="type-lead m-0 text-muted-light">Yes, without a list or a copy per language.</p>
+			</div>
+			<ul class="m-0 flex list-none flex-col gap-3 p-0">
+				{#each languagePoints as point (point)}
+					<li class="flex items-baseline gap-3 text-base leading-[1.6] text-surface">
+						<span class="size-2 shrink-0 translate-y-[-1px] bg-green" aria-hidden="true"></span>
+						{point}
+					</li>
+				{/each}
+			</ul>
+			<a href="/platform/multilingual-campaigns/" class="mt-auto self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">
+				How multilingual campaigns work
+			</a>
+		</div>
+		<div class="flex min-w-0 flex-col justify-center gap-2 bg-forest p-6 md:col-span-6 md:p-8 lg:col-span-7" aria-hidden="true" data-markdown="skip">
+			<p class="m-0 mb-2 text-sm text-white/60">march-product-update · one send, three versions</p>
+			{#each languageVersions as version (version.lang)}
+				<div class="flex items-center gap-4 bg-white px-4 py-3">
+					<span class="grid size-9 shrink-0 place-items-center bg-mint text-sm font-semibold text-forest">{version.lang}</span>
+					<span class="min-w-0 flex-1 truncate text-base text-surface">{version.subject}</span>
+					<span class="hidden shrink-0 text-sm text-subtle sm:inline">{version.count}</span>
+				</div>
+			{/each}
+			<p class="m-0 mt-2 text-sm text-white/60">312 contacts without a matching language get the English version.</p>
+		</div>
+	</div>
+</section>
+
+<!-- Campaigns from an AI assistant, as far as the MCP tools go: send, schedule, report, manage the audience. -->
+<section aria-labelledby="mcp-heading" class="section-y" style={green}>
+	<div class="grid grid-cols-1 gap-2 md:grid-cols-12">
+		<div class="order-2 flex min-w-0 flex-col justify-center gap-3 bg-forest p-6 md:order-1 md:col-span-6 md:p-8 lg:col-span-7" aria-hidden="true" data-markdown="skip">
+			<div class="max-w-[85%] self-end bg-white/10 px-4 py-3 text-base text-white">Schedule the March product update for Active trials, tomorrow at 9:00.</div>
+			<div class="flex max-w-[90%] flex-col gap-2 bg-white px-4 py-3">
+				<span class="inline-flex items-center gap-1.5 self-start bg-mint px-2 py-0.5 text-xs text-forest">
+					<CheckIcon size={12} weight="bold" aria-hidden="true" />
+					Lettr · campaign scheduled
+				</span>
+				<span class="text-base text-surface">Done: “march-product-update” goes to Active trials (8,920 contacts) tomorrow at 09:00. I’ll pull the report once it’s sent.</span>
+			</div>
+			<div class="max-w-[85%] self-end bg-white/10 px-4 py-3 text-base text-white">How did last week’s newsletter do?</div>
+			<div class="max-w-[90%] bg-white px-4 py-3 text-base text-surface">Delivered to 7,940 contacts: 41% opened, 6.3% clicked, 12 unsubscribed.</div>
+		</div>
+		<div class="order-1 flex flex-col gap-6 bg-white p-6 md:order-2 md:col-span-6 md:p-8 lg:col-span-5">
+			<div class="flex flex-col gap-3 md:gap-4">
+				<h2 id="mcp-heading" class="type-h2 m-0 text-surface">Can Claude or ChatGPT send my campaigns?</h2>
+				<p class="type-lead m-0 text-muted-light">
+					Yes, through Lettr’s MCP server. Build the campaign in the dashboard, then ask your assistant to send or schedule it and report back.
+				</p>
+			</div>
+			<ul class="m-0 flex list-none flex-col gap-3 p-0">
+				{#each ['Send, schedule and report on campaigns', 'Manage contacts, lists, topics and segments', 'Sends and deletions wait for your OK'] as point (point)}
+					<li class="flex items-baseline gap-3 text-base leading-[1.6] text-surface">
+						<span class="size-2 shrink-0 translate-y-[-1px] bg-green" aria-hidden="true"></span>
+						{point}
+					</li>
+				{/each}
+			</ul>
+			<a href="/platform/mcp/" class="mt-auto self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">Lettr MCP server</a>
+		</div>
+	</div>
+</section>
+
+<!-- The editor, annotated (growth, 2 Dec: the page's main job is "can my marketer send without me?"). -->
+<section aria-labelledby="editor-heading" class="section-y flex flex-col gap-10" style={green}>
+	<div class="flex flex-col gap-3 md:gap-4">
+		<h2 id="editor-heading" class="type-h2 m-0 text-surface">How does the campaign editor work?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Five parts, in the order you use them. Nobody on the team needs to write code.</p>
+	</div>
+	<div class="bg-forest p-4 sm:p-8 lg:p-12">
+		<div bind:this={walkthrough} class="relative select-none" role="img" aria-label="The Lettr campaign editor, with its five parts numbered">
+			<CampaignEditorPreview animate={false} />
+			{#each markers as marker (marker.n)}
+				<span
+					class="absolute hidden size-8 -translate-x-1/2 -translate-y-1/2 place-items-center bg-green sm:grid text-sm font-semibold text-white shadow-[0_0_0_3px_white]"
+					style:left="{marker.x}px"
+					style:top="{marker.y}px"
+					aria-hidden="true"
+				>
+					{marker.n}
+				</span>
+			{/each}
+		</div>
+	</div>
+	<ol class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-5">
+		{#each editorParts as part, i (part.title)}
+			<li class="flex flex-col gap-3 bg-white p-6">
+				<span class="grid size-8 place-items-center bg-green text-sm font-semibold text-white" aria-hidden="true">{i + 1}</span>
+				<h3 class="type-h6 m-0 text-surface">{part.title}</h3>
+				<p class="m-0 text-base leading-[1.6] text-subtle">{part.body}</p>
+			</li>
+		{/each}
+	</ol>
+	<p class="m-0 text-sm text-subtle">The editor is built by Topol, from the team behind Ecomail (since 2014).</p>
 </section>
 
 <section aria-labelledby="contacts-heading" class="section-y flex flex-col gap-10" style={green}>
@@ -222,6 +334,22 @@
 				>
 					{path.link}
 				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<section aria-labelledby="account-heading" class="section-y flex flex-col gap-10" style={green}>
+	<div class="flex flex-col gap-3 md:gap-4">
+		<h2 id="account-heading" class="type-h2 m-0 text-surface">Can app email and campaigns share one account?</h2>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Yes, and neither gets in the other’s way.</p>
+	</div>
+	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
+		{#each oneAccount as item (item.title)}
+			<li class="flex flex-col gap-4 bg-white p-6 md:p-8">
+				<h3 class="type-h5 m-0 text-surface">{item.title}</h3>
+				<p class="m-0 flex-1 text-base leading-[1.6] text-subtle">{item.body}</p>
+				<a href={item.href} class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">{item.link}</a>
 			</li>
 		{/each}
 	</ul>
