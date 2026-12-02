@@ -13,7 +13,7 @@
 <section aria-labelledby="case-heading" class="section-y">
 	<div class="grid gap-2 md:grid-cols-12">
 		<div class="flex flex-col gap-10 bg-white p-6 md:col-span-7 md:p-8">
-			<div class="flex flex-col gap-4">
+			<div class="flex flex-col gap-3 md:gap-4">
 				<h2 id="case-heading" class="type-h2 m-0 text-surface">Dozens of tickets.<br /> Now zero.</h2>
 				<p class="type-lead m-0 max-w-[44ch] text-pretty text-muted-light">
 					Clients of Zaptime's customers weren't getting their booking confirmations, and Amazon SES couldn't say why. The

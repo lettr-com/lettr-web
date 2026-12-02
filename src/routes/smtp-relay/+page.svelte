@@ -150,7 +150,7 @@
 </div>
 
 <section aria-labelledby="what-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="what-heading" class="type-h2 m-0 text-surface">How does Lettr's SMTP relay work?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">
 			An SMTP relay takes email from your app and delivers it, so you don't run a mail server of your own.
@@ -171,7 +171,7 @@
 </section>
 
 <section aria-labelledby="features-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="features-heading" class="type-h2 m-0 text-surface">What do you get with Lettr's relay?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">The protocol your app already speaks, with the parts a mail server of your own doesn't have.</p>
 	</div>
@@ -179,7 +179,7 @@
 </section>
 
 <section aria-labelledby="setup-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="setup-heading" class="type-h2 m-0 text-surface">How do you set it up?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Three steps, and the last one takes a minute.</p>
 	</div>
@@ -197,7 +197,7 @@
 </section>
 
 <section aria-labelledby="apps-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="apps-heading" class="type-h2 m-0 text-surface">Which apps can use it?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Anything that sends email over SMTP, for your app rather than your inbox.</p>
 	</div>
@@ -205,7 +205,7 @@
 </section>
 
 <section aria-labelledby="choose-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="choose-heading" class="type-h2 m-0 text-surface">Should you use SMTP or the API?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Either, or both. They share one account, one quota and one set of logs.</p>
 	</div>
@@ -233,7 +233,7 @@
 </section>
 
 <section aria-labelledby="know-heading" class="section-y flex flex-col gap-10">
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="know-heading" class="type-h2 m-0 text-surface">What should you know before switching?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Four details from the docs that save a support ticket.</p>
 	</div>

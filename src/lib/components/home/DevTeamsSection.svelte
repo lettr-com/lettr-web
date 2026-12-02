@@ -55,7 +55,7 @@
 </script>
 
 <section id="features" aria-labelledby="dev-teams-heading" class="section-y min-[1200px]:pt-0">
-	<div class="dev-head mb-10 flex flex-col items-start gap-4">
+	<div class="dev-head mb-10 flex flex-col items-start gap-3 md:gap-4">
 		<h2 id="dev-teams-heading" class="type-h2 m-0 text-surface">
 			Make all your emails<br class="hidden md:block" />
 			<TooltipWord tip="Everyone on your team can edit, send, and track all emails.">accessible</TooltipWord> to everyone.

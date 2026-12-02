@@ -659,22 +659,48 @@
   }
 
   /* Article rhythm (BlogPost only; glossary pages keep the .blog-prose spacing).
-     Tighter between paragraphs, more air before a section, and a heading stays
-     close to the text it introduces. */
+     Redesign, Dec 2026 (owner: "everything blends together"): on the 8px grid, a
+     section opens with 64px of air, a subsection with 40px, and each heading sits
+     16px (12px on phones) from its own text, so it reads with what follows, never with what came
+     before. Blocks within a section are 24px apart. */
   .article-prose > * + * {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
   }
 
   .article-prose > h2 {
-    margin-top: 2.75rem;
+    margin-top: 4rem;
   }
 
   .article-prose > h3 {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
 
+  /* 12px on phones, like the rest of the site's headings (owner, 2 Dec 2026); 16px from md up. */
   .article-prose > :is(h2, h3) + * {
-    margin-top: 0.875rem;
+    margin-top: 0.75rem;
+  }
+
+  @media (width >= 48rem) {
+    .article-prose > :is(h2, h3) + * {
+      margin-top: 1rem;
+    }
+  }
+
+  .article-prose > h2 + h3 {
+    margin-top: 1.5rem;
+  }
+
+  /* Tables sit in a white card like the site's other comparison tables, so a
+     reader skimming past the prose sees them as one block. */
+  .article-prose .table-scroll {
+    background-color: var(--color-white);
+    padding: 1rem 1.5rem;
+  }
+
+  @media (width >= 48rem) {
+    .article-prose .table-scroll {
+      padding: 1.5rem 2rem;
+    }
   }
 
   .blog-prose a {
@@ -852,10 +878,14 @@
    One utility per role sets family, weight, size, line height and tracking, with
    the mobile → desktop step at md. Pair with colour and text-balance/pretty as
    needed; single-property utilities (leading-*, text-*) still override a role. */
+/* Phone sizes (below 48rem) lowered a step on 2 Dec 2026 (owner: headings kept breaking on phones):
+   display and h1 36px to 32px, h2 28px to 24px. Tablet and desktop sizes are unchanged. They also
+   balance their lines, so a wrap splits evenly instead of leaving one word on the last line. */
 @utility type-display {
   font-family: var(--font-heading);
+  text-wrap: balance;
   font-weight: 400;
-  font-size: 2.25rem;
+  font-size: 2rem;
   line-height: var(--text-display--line-height);
   letter-spacing: -0.025em;
 
@@ -866,8 +896,9 @@
 
 @utility type-h1 {
   font-family: var(--font-heading);
+  text-wrap: balance;
   font-weight: 400;
-  font-size: 2.25rem;
+  font-size: 2rem;
   line-height: var(--text-h1--line-height);
   letter-spacing: -0.025em;
 
@@ -878,8 +909,9 @@
 
 @utility type-h2 {
   font-family: var(--font-heading);
+  text-wrap: balance;
   font-weight: 400;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: var(--text-h2--line-height);
   letter-spacing: -0.02em;
 

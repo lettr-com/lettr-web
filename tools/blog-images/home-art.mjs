@@ -174,6 +174,14 @@ const scenes = {
     palette: "green",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
+  // The whole sealed envelope with room around it, for the closing card's background (owner, 2 Dec 2026:
+  // not cropped).
+  "closing-full": {
+    object: "envelope-sealed",
+    rotate: 10,
+    palette: "plum",
+    layout: { cols: 120, rows: 96, x: 0.5, y: 0.5, scale: 0.8 },
+  },
   "zaptime-dither": {
     file: zaptimeMark,
     rotate: 0,
