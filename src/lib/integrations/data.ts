@@ -311,7 +311,7 @@ const { data, error } = await client.emails.send({
       listingLabel: "Package on npm",
     },
     featured: true,
-    related: ["rest-api", "agent-skills", "php"],
+    related: ["nextjs", "rest-api", "agent-skills"],
     seo: {
       title: "Node.js Email Integration: TypeScript SDK Setup | Lettr",
       description:
@@ -322,6 +322,142 @@ const { data, error } = await client.emails.send({
     status: "live",
     lastChecked: checked,
     logo: "/images/icons/node-js.svg",
+  },
+  {
+    // New-pages shortlist #1 (growth and brand sessions, 2 Dec 2026): "nextjs send email", "next js
+    // vercel send email", AI benchmark q18 "best email platform for a Next.js SaaS". Checked against
+    // docs.lettr.com/quickstart/nodejs/nextjs and quickstart/serverless/vercel-* on 2026-12-02.
+    name: "Next.js",
+    slug: "nextjs",
+    type: "Framework",
+    category: "sdks",
+    builtBy: "Lettr",
+    statement:
+      "Lettr works with Next.js through the lettr package on npm, from Route Handlers and Server Actions.",
+    summary: "Send from Route Handlers and Server Actions with the Node SDK.",
+    canDo: [
+      "Send transactional email from a Route Handler or a Server Action",
+      "Send a contact form straight from a Server Action, with no API route",
+      "Send HTML you render yourself, React Email included, or a template from the Lettr editor",
+      "Keep the API key on the server, in .env.local or your Vercel environment variables",
+      "Receive delivery and bounce webhooks in a Route Handler",
+    ],
+    setup: [
+      { kind: "code", label: "Terminal", lang: "bash", code: "npm install lettr" },
+      {
+        kind: "code",
+        label: ".env.local",
+        lang: "bash",
+        note: "On Vercel, add the same variable under Settings, then Environment Variables.",
+        code: "LETTR_API_KEY=lttr_your_api_key",
+      },
+      {
+        kind: "code",
+        label: "app/api/email/route.ts",
+        lang: "typescript",
+        note: "A Route Handler runs on the server, so the key never reaches the browser.",
+        code: `import { NextResponse } from "next/server";
+import { Lettr } from "lettr";
+
+const lettr = new Lettr(process.env.LETTR_API_KEY!);
+
+export async function POST(request: Request) {
+  const { to, subject, html } = await request.json();
+
+  const { data, error } = await lettr.emails.send({
+    from: "hello@yourdomain.com",
+    to: [to],
+    subject,
+    html,
+  });
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json(data);
+}`,
+      },
+      {
+        kind: "code",
+        label: "app/actions/contact.ts",
+        lang: "typescript",
+        note: "Or skip the route: pass this Server Action to a form's action prop.",
+        code: `"use server";
+
+import { Lettr } from "lettr";
+
+const lettr = new Lettr(process.env.LETTR_API_KEY!);
+
+export async function sendContact(formData: FormData) {
+  await lettr.emails.send({
+    from: "contact@yourdomain.com",
+    to: ["team@yourdomain.com"],
+    subject: \`Message from \${formData.get("name")}\`,
+    text: String(formData.get("message")),
+  });
+}`,
+      },
+    ],
+    auth: "API key",
+    requirements: [
+      "Node.js 18 or later",
+      "A Next.js app (App Router or Pages Router)",
+      "A sending domain verified in Lettr",
+    ],
+    links: {
+      docs: "https://docs.lettr.com/quickstart/nodejs/nextjs",
+      listing: "https://www.npmjs.com/package/lettr",
+      listingLabel: "Package on npm",
+    },
+    related: ["nodejs", "supabase", "rest-api"],
+    faq: [
+      {
+        question: "What's the best way to send email from Next.js?",
+        answer:
+          "Call an email API from server code: a Route Handler or a Server Action. With Lettr that's the lettr package from npm and one emails.send call. Never send from a Client Component, because the API key has to stay on the server.",
+      },
+      {
+        question: "Can I send email from a Next.js Server Action?",
+        answer:
+          'Yes. Mark the file with "use server", call lettr.emails.send inside the action and pass the action to a form. A contact form then sends without a separate API route.',
+      },
+      {
+        question: "Does it work on Vercel?",
+        answer:
+          "Yes. Route Handlers and Server Actions run as Vercel Functions on the Node.js runtime with the lettr package; add LETTR_API_KEY in your Vercel environment variables. On the Edge runtime, the docs call the REST API with fetch instead.",
+      },
+      {
+        question: "Can I use React Email templates?",
+        answer:
+          "Yes. Render the component to HTML with @react-email/render and send it as html. If your team wants to edit emails without a deploy, build them in the Lettr editor and send them by template instead.",
+      },
+      {
+        question: "Does it work with the Pages Router?",
+        answer:
+          "Yes. Call the same lettr.emails.send from an API route in pages/api. The SDK only needs server-side Node.js.",
+      },
+      {
+        question: "Can I test before verifying a domain?",
+        answer:
+          "Yes. Create a sandbox API key: every email goes to your own inbox from a pre-verified sandbox domain, with no DNS setup.",
+      },
+    ],
+    seo: {
+      title: "Next.js Email Integration: Send from Server Actions | Lettr",
+      description:
+        "Lettr works with Next.js through the lettr npm package. Send email from Route Handlers and Server Actions. Built by Lettr. Setup takes 4 steps.",
+      heading: "Send email from Next.js with Lettr",
+    },
+    keywords: [
+      "nextjs",
+      "next js",
+      "vercel",
+      "react",
+      "server actions",
+      "app router",
+      "react email",
+    ],
+    status: "live",
+    lastChecked: "2026-12-02",
+    logo: "/images/icons/nextjs.svg",
   },
   {
     name: "PHP",
