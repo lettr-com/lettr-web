@@ -192,30 +192,36 @@
 		{#each providerList as provider (provider.slug)}
 			{@const savings = maxSavings(provider)}
 			<li class="flex">
+				<!-- Card B from the lab round (owner pick, 2 Dec): both logos on a plum stage after beehiiv and
+				     Kajabi, the saving spelled out in the footer. Hover lightens the stage and underlines Compare; text colours never change. -->
 				<a
 					href="/compare/{provider.slug}/"
-					class="group flex w-full flex-col gap-6 border-l-[3px] border-transparent bg-white p-6 transition-colors hover:border-primary hover:bg-primary-soft md:p-8"
+					class="group flex w-full flex-col bg-white"
 					onclick={() => trackProviderClick(provider.slug, provider.name, savings)}
 				>
-					<span class="flex items-center gap-3" aria-hidden="true" data-markdown="skip">
-						<span class="flex size-12 items-center justify-center bg-background">
-							<img src="/images/logos/lettr-icon.svg" alt="" class="size-6" />
-						</span>
-						<span class="text-sm text-subtle">vs</span>
-						<span class="flex size-12 items-center justify-center bg-background">
-							<img src={provider.logo} alt="" class="size-6 {provider.slug === 'resend' ? 'scale-[1.8]' : ''}" />
+					<span class="flex h-42 items-center justify-center bg-plum transition-colors group-hover:bg-plum-raised">
+						<!-- data-markdown="skip" keeps typeset from turning the space after "vs" into an extra grid item. -->
+						<span class="inline-grid grid-cols-[72px_48px_72px] items-center" aria-hidden="true" data-markdown="skip">
+							<span class="flex size-18 items-center justify-center bg-white">
+								<span class="size-9 bg-primary [mask:url(/images/logos/lettr-icon.svg)_center/contain_no-repeat]"></span>
+							</span>
+							<span class="text-center text-sm text-white/70">vs</span>
+							<span class="flex size-18 items-center justify-center bg-white">
+								<img src={provider.logo} alt="" class="size-9 {provider.slug === 'resend' ? 'scale-[1.8]' : ''}" />
+							</span>
 						</span>
 					</span>
-					<span class="flex flex-1 flex-col gap-2">
-						<span class="type-h5 flex items-center justify-between gap-4 text-surface">
-							Lettr vs {provider.name}
-							<ArrowRightIcon size={20} class="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-						</span>
+					<span class="flex flex-1 flex-col gap-2 p-6">
+						<span class="type-h5 text-surface">Lettr vs {provider.name}</span>
 						<span class="text-base leading-[1.6] text-subtle">{provider.tagline}</span>
 					</span>
-					{#if savings > 0}
-						<span class="self-start bg-primary-soft px-2 py-1 text-sm text-primary group-hover:bg-white">Up to {savings}% less</span>
-					{/if}
+					<span class="flex items-center justify-between gap-4 border-t border-hairline px-6 py-4">
+						<span class="text-sm text-surface">{savings > 0 ? `Up to ${savings}% cheaper to send email` : 'See how they compare'}</span>
+						<span class="flex items-center gap-1 text-sm font-semibold text-primary underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-primary">
+							Compare
+							<ArrowRightIcon size={16} class="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+						</span>
+					</span>
 				</a>
 			</li>
 		{/each}
