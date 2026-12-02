@@ -39,7 +39,7 @@
 		     the card grows to keep it clear of the copy. -->
 		<div class="relative flex min-h-[560px] flex-col overflow-hidden bg-plum p-6 sm:min-h-[480px] md:col-span-7 md:min-h-[520px] md:p-10">
 			<Art name="closing" ground="transparent" ratio="120 / 96" mode="scale" class="absolute right-0 bottom-[84px] aspect-[120/96] w-[70%] sm:bottom-0 sm:w-[56%]" />
-			<div class="relative flex max-w-[320px] flex-col gap-4">
+			<div class="relative flex max-w-[320px] flex-col gap-3 md:gap-4">
 				<h2 id="closing-heading" class="type-h2 m-0 text-white">Your first email<br /> is one API call away.</h2>
 				<p class="type-lead m-0 text-pretty text-white/75">
 					Connect your domain, call the API, and see the record. Free up to 3,000 emails a month, no card.

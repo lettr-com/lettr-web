@@ -11,7 +11,7 @@
 
 <section id="record" aria-labelledby="record-heading" class="section-y-lg bleed bg-plum">
 	<div class="mx-auto flex max-w-page flex-col gap-10 px-6">
-		<div class="flex max-w-content flex-col gap-4">
+		<div class="flex max-w-content flex-col gap-3 md:gap-4">
 			<h2 id="record-heading" class="type-h2 m-0 text-white">Sent isn't delivered.<br /> <span class="text-muted-plum">See what happened.</span></h2>
 			<p class="type-lead m-0 text-white/70">
 				Every message keeps its record: when it was accepted,<br class="max-md:hidden" />
