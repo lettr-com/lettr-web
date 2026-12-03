@@ -42,7 +42,7 @@
 	const features = [
 		{ art: 'card-plug', title: 'Drop-in setup', body: 'Change the host, port and credentials in your app. No code to rewrite.' },
 		{ art: 'card-padlock', title: 'Encrypted on every port', body: 'TLS on 465 and 2465, STARTTLS on 587 and 2587. Your API key is the password.' },
-		{ art: 'card-inbox', title: 'Every message logged', body: 'Each SMTP send gets a timeline in the logs, kept 7 to 90 days by plan.' },
+		{ art: 'card-inbox', title: 'Every message logged', body: 'Each SMTP send gets a timeline in the logs, kept for about 10 days.' },
 		{ art: 'card-bell', title: 'Webhooks', body: 'Deliveries, bounces and complaints posted to your endpoint, like API sends.' },
 		{ art: 'card-shield', title: 'Deliverability built in', body: 'SPF, DKIM and DMARC set up with guided DNS, with bounces suppressed for you.', href: '/platform/deliverability/' },
 		{ art: 'card-chart', title: 'Opens and clicks', body: 'Tracked by default, and switched off per message with a header.' }

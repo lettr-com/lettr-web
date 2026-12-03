@@ -263,7 +263,7 @@
 	<List>
 		<li>
 			<strong>How long the plan keeps your logs.</strong> A free plan stores sending history for
-			days rather than months (Lettr, for example, keeps 7 days of data).
+			days rather than months (Lettr, for example, keeps about 10 days of data).
 		</li>
 		<li>
 			<strong>Caps underneath the caps.</strong> Some plans limit by the hour as well as by the day,
@@ -293,8 +293,8 @@
 	<Paragraph>
 		Lettr, our sending platform for transactional and marketing email, gives every account a
 		<strong>free tier of 3,000 emails a month</strong>, capped at 100 a day. The free tier includes
-		one sending domain, both the REST API and the SMTP relay, basic analytics, and 7 days of data
-		retention, with no credit card and no end date.
+		one sending domain, both the REST API and the SMTP relay, basic analytics, and about 10 days of
+		data retention, with no credit card and no end date.
 	</Paragraph>
 
 	<Paragraph>
@@ -314,9 +314,9 @@
 	</Paragraph>
 
 	<Paragraph>
-		The limits to plan around are the <strong>100-a-day cap</strong> and the 7-day retention. The
-		Pro plan, at $15 a month for 50,000 emails, removes the daily cap, keeps logs for 30 days, and
-		allows up to 10 sending domains.
+		The limit to plan around is the <strong>100-a-day cap</strong>. Logs are kept for about 10 days
+		on every plan. The Pro plan, at $15 a month for 50,000 emails, removes the daily cap and allows
+		up to 10 sending domains.
 	</Paragraph>
 
 	<Paragraph>
@@ -515,7 +515,7 @@
 		</li>
 		<li>
 			<strong>Homelab and server alerts:</strong> Lettr or Mailtrap for delivery logs on a no-card
-			tier (7 and 3 days of them, respectively), or SMTP2GO if 1,000 a month is enough and a domain-based address
+			tier (10 and 3 days of them, respectively), or SMTP2GO if 1,000 a month is enough and a domain-based address
 			is available to sign up with.
 		</li>
 		<li>

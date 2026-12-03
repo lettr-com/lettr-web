@@ -384,7 +384,7 @@
 				<div class="flex flex-col gap-4 bg-background p-6">
 					<span class="type-label text-subtle">Plan</span>
 					<p class="type-h4 text-surface">Pro <span class="font-code text-base text-subtle">$15/mo</span></p>
-					<p class="text-body-sm text-subtle">50k emails, 10 sending domains, 30-day retention.</p>
+					<p class="text-body-sm text-subtle">50k emails, 10 sending domains, 1 inbound route.</p>
 					<Button size="md" class="w-full">Choose Pro</Button>
 					<p class="text-caption text-subtle">Cards and forms take the md button.</p>
 				</div>

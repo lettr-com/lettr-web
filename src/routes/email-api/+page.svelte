@@ -47,7 +47,7 @@
 		{ art: 'card-document', title: 'Official SDKs', body: 'Node.js, PHP and Laravel, Python, Go, Rust and Java, typed and documented.' },
 		{ art: 'card-clock', title: 'No double sends', body: 'Retry with the same Idempotency-Key within 24 hours and get the first result back.' },
 		{ art: 'card-bell', title: 'Webhooks', body: '22 event types, from delivery to bounce, posted to your endpoint as they happen.' },
-		{ art: 'card-inbox', title: 'Searchable logs', body: 'Every send and event on one timeline, kept 7 to 90 days by plan.' },
+		{ art: 'card-inbox', title: 'Searchable logs', body: 'Every send and event on one timeline, kept for about 10 days.' },
 		{ art: 'card-cursor', title: 'Templates your team edits', body: 'Built in a drag-and-drop editor and sent by template ID, so copy changes need no deploy.', href: '/platform/templates/' }
 	];
 
