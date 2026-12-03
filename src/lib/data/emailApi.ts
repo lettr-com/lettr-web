@@ -97,7 +97,7 @@ export const apiFacts: { term: string; value: string; code?: boolean }[] = [
   { term: "SMTP", value: "smtp.lettr.com, port 465 or 587 (STARTTLS)" },
   { term: "Per request", value: "Up to 50 recipients" },
   { term: "Webhooks", value: "22 event types, retried for about 35 hours" },
-  { term: "Logs", value: "Kept 7 to 90 days, by plan" },
+  { term: "Logs", value: "Kept for about 10 days" },
   { term: "Free tier", value: "3,000 emails a month, no card" },
   { term: "Data", value: "Account data stored in the EU" },
 ];
