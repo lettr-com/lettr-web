@@ -3,7 +3,7 @@
 <span class="mark">issued by **TOPOL.io s.r.o.**, ID No.: 10956123, with
 its registered seat at Na příkopě 388/1, Staré Město, 110 00 Prague,
 Czech Republic, registered in the Commercial Register maintained by the
-Municipal Court in Prague, file No. C 241239 (hereinafter referred to as
+Municipal Court in Prague, file No. C 351306 (hereinafter referred to as
 “**us**” or “**Controller**” or “**Lettr**”).</span>
 
 **<span class="mark">We take the protection of your personal data very
