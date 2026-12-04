@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import Button from '$lib/components/Button.svelte';
-	import DitherEdge from '$lib/components/home/DitherEdge.svelte';
+	import DitherWordmark from '$lib/components/DitherWordmark.svelte';
 	import EnvelopeSimpleIcon from 'phosphor-svelte/lib/EnvelopeSimpleIcon';
 	import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
 	import LinkedinLogoIcon from 'phosphor-svelte/lib/LinkedinLogoIcon';
@@ -131,28 +131,28 @@
 		</div>
 
 		<!-- Brand + columns -->
-		<div class="flex flex-col gap-8 border-t border-white/15 py-9 md:gap-10 md:py-14 lg:flex-row">
-			<div class="flex shrink-0 flex-col gap-3.5 md:gap-5 lg:w-[300px]">
+		<div class="flex flex-col gap-8 border-t border-white/15 py-9 md:gap-10 md:py-14 xl:flex-row">
+			<div class="flex shrink-0 flex-col gap-3.5 md:gap-5 xl:w-[200px]">
 				<a href="/" class="flex items-center" aria-label="Lettr home">
 					<svg class="h-5 w-auto md:h-[25px]" viewBox="0 0 90 19" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 						<path d="M55.4609 15.4534H51.9756V10.137H55.4609V15.4534ZM67.4053 15.4534H63.9209V10.137H67.4053V15.4534ZM50.5371 6.13599H41.3896V8.10376H48.9297V10.6526H41.3896V12.7727L41.3887 12.7737H50.7246V15.4426H37.9531V3.46704H50.5371V6.13599ZM84.1914 3.46704C87.2512 3.46704 89.6277 4.81888 89.6279 7.55591C89.6279 9.55745 88.3629 10.8233 86.4824 11.3704L90.0049 15.4426H85.9521L82.7891 11.6614H79.2676V15.4426H75.7959V3.46704H84.1914ZM29.5 12.637H36.6406V15.4417H26.0117V3.46704H29.5V12.637ZM62.5967 6.10767H58.9453V10.136H55.4609V6.10767H51.9678V3.44849H62.5967V6.10767ZM74.5371 3.44849V6.10767H70.8867V10.136H67.4014V6.10767H63.9082V3.44849H74.5371ZM79.25 9.13013H83.9346C85.1832 9.13007 86.0887 8.78776 86.0889 7.62524C86.0889 6.46252 85.1833 6.12042 83.9346 6.12036H79.25V9.13013Z" fill="#fff" />
 						<path d="M4.73047 16.5615L2.36523 18.9268L0 16.5615L2.36523 14.1963L4.73047 16.5615ZM11.0898 13.4551L14.1953 16.5615L11.8301 18.9268L9.46387 16.5615L7.09863 18.9268L4.73145 16.5615L7.09863 14.1953L9.46387 11.8301L11.0898 13.4551ZM18.9268 16.5615L16.5605 18.9268L14.1953 16.5615L16.5605 14.1963L18.9268 16.5615ZM4.73047 11.8291L2.36523 14.1943L0 11.8291L2.36523 9.46387L4.73047 11.8291ZM18.9268 11.8291L16.5605 14.1943L14.1953 11.8291L16.5605 9.46387L18.9268 11.8291ZM11.8281 9.46387L9.46289 11.8291L7.09766 9.46387L9.46289 7.09863L11.8281 9.46387ZM4.73047 7.09766L2.36523 9.46289L0 7.09766L2.36523 4.73242L4.73047 7.09766ZM18.9268 7.09766L16.5615 9.46289L14.1953 7.09766L16.5615 4.73242L18.9268 7.09766ZM14.1953 2.36523L11.3975 5.16309L9.46387 7.09766L7.09863 4.73145L4.73145 2.36523L7.09863 0L9.46387 2.36523L11.8301 0L14.1953 2.36523ZM4.73047 2.36621L2.36523 4.73145L0 2.36621L2.36523 0.000976562L4.73047 2.36621ZM18.9268 2.36621L16.5615 4.73145L14.1953 2.36621L16.5615 0.000976562L18.9268 2.36621Z" fill="#EC104B" />
 					</svg>
 				</a>
-				<p class="m-0 max-w-[240px] text-body-sm leading-[1.5] text-white/70">
-					The email platform built for SaaS.
-				</p>
 			</div>
 
-			<div class="grid flex-1 grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 md:gap-10">
+			<!-- Links in the heading face at h4 size, each list hung on a hairline (redesign, 4 Dec, after Retool's footer).
+			     Columns only as many as fit the longest link on one line: one on phones, two from sm, three from lg,
+			     with the logo beside them from xl. -->
+			<div class="grid flex-1 grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
 				{#each columns as column, i}
-					<div class="flex flex-col gap-4 md:gap-4 {i === 0 ? 'row-span-2 md:row-span-1' : ''}">
+					<div class="flex flex-col gap-4 {i === 0 ? 'sm:row-span-2 lg:row-span-1' : ''}">
 						<span class="text-sm leading-5 font-semibold text-primary-outline">{column.title}</span>
-						<div class="flex flex-col gap-3">
+						<div class="flex flex-col items-start gap-2 border-l border-white/15 pl-3 md:gap-2.5 md:pl-4">
 							{#each column.links as link}
 								<a
 									href={link.href}
-									class="text-body-sm leading-5 text-white/85 transition-colors hover:text-white"
+									class="type-h4 text-white/85 transition-colors hover:text-white"
 									target={link.external ? '_blank' : undefined}
 									rel={link.external ? 'noopener noreferrer' : undefined}
 									onclick={() => trackFooterLinkClick(column.title, link.label, link.href)}
@@ -197,23 +197,17 @@
 		</div>
 	</div>
 
-	<!-- The wordmark is made of the dither (redesign, 1 Dec): an even field, the same density top to
-	     bottom, in crimson, slow, in 10px cells (6 on phones), masked to the letter shapes
-	     (static/home/lettr-wordmark.svg). The invisible SVG sizes it. -->
+	<!-- The wordmark in the illustration style (4 Dec): inflated, lit from the top left and dithered in the
+	     plum palette like the sprites, with a band of light sweeping through now and then. About 3px cells
+	     on desktop and phones (384 and 128 cells wide). The invisible SVG sizes it. -->
 	<div class="wordmark-raise relative z-[56] overflow-hidden" aria-hidden="true">
 		<div class="mx-auto max-w-page px-6">
 			<div class="relative">
 				<svg class="invisible block h-auto w-full" viewBox="26 3.4 64 12.1" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<path d={wordmarkPath} />
 				</svg>
-				<div class="wordmark-dither absolute inset-0 overflow-hidden">
-					<div class="absolute inset-0 md:hidden">
-						<DitherEdge mode="field" color="#ec104b" placement="inside" height={72} cell={6} speed={0.2} />
-					</div>
-					<div class="absolute inset-0 hidden md:block">
-						<DitherEdge mode="field" color="#ec104b" placement="inside" height={240} cell={10} speed={0.2} />
-					</div>
-				</div>
+				<div class="absolute inset-0 md:hidden"><DitherWordmark cols={128} /></div>
+				<div class="absolute inset-0 hidden md:block"><DitherWordmark cols={384} /></div>
 			</div>
 		</div>
 	</div>
@@ -224,8 +218,5 @@
 	   bottom padding and the wordmark paints above the frame (z 55), except under an open menu. */
 	:global(html:has(header [aria-expanded="true"])) .wordmark-raise {
 		z-index: auto;
-	}
-	.wordmark-dither {
-		mask: url('/home/lettr-wordmark.svg') center / 100% 100% no-repeat;
 	}
 </style>

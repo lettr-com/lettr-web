@@ -41,6 +41,7 @@ Operational guide for coding agents working in `lettr-web`.
 - Render the homepage accordion art from the scenes in `tools/blog-images/accordion.mjs`: `vp run accordion:images`. Commit the files it writes to `static/home/accordion/`.
 - Render the About page card art from the scenes in `tools/blog-images/about.mjs`: `vp run about:images`. Commit the files it writes to `static/about/`.
 - Render the homepage art (point cards, record band, closing, the editor accordion row, the dithered Zaptime mark) from the scenes in `tools/blog-images/home-art.mjs`: `vp run home:art`. Commit the files it writes to `static/home/art/`.
+- Render the footer wordmark (inflated, lit and dithered like the illustrations) with `vp run footer:wordmark`. Re-run it if the wordmark or the plum palette changes, and commit the files it writes to `static/home/wordmark/`.
 - Render the integrations page art from the scenes in `tools/blog-images/integrations.mjs`: `vp run integrations:images`. Commit the files it writes to `static/integrations/`.
 
 ## Lint / Typecheck / Test Commands
