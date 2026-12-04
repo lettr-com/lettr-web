@@ -7,7 +7,7 @@
  * - Retool docs, "Connect to SMTP": Host, Port, Username and password, a Test connection button,
  *   no TLS setting. Works in apps, workflows and agent tools through a Resource query.
  * - docs.lettr.com SMTP quickstart and pricing.ts for Lettr's settings and plans.
- * Port 587 is untested in Retool's form; if 465 wins, change the tab, step 3 and FAQ 3.
+ * Port test (owner, 4 Dec 2026): Test connection passes in Retool's form on both 587 and 465.
  * Held back: shared-domain blocking, Gmail and SendGrid limits, "integration", "official", "partner".
  */
 import type { SwitcherTab } from "$lib/home/codeSamples";
@@ -183,7 +183,7 @@ export const retoolFaqs: {
   {
     question: "Which port should I use?",
     answer:
-      "Start with 587. Retool's SMTP form has no separate TLS setting, so click Test connection after saving. If 587 fails, try 465. Ports 2587 and 2465 work when the standard ones are blocked.",
+      "Use 587. Port 465 works too: both pass Retool's Test connection. Retool's SMTP form has no separate TLS setting, so click Test connection before you save. Ports 2587 and 2465 work when the standard ones are blocked.",
   },
   {
     question: "Can I send more than Retool Email's 120 emails an hour?",
