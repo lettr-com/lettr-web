@@ -279,10 +279,10 @@
 			<p class="type-lead m-0 max-w-measure text-white/75">Create a free account, verify your domain, and give each device its own login.</p>
 		</div>
 		<div class="flex shrink-0 flex-col gap-3 sm:flex-row">
-			<Button size="md" href={registerHref} onclick={() => trackCta('smtp_m365_closing', 'Create a free SMTP login', registerHref, 'primary')}>
+			<Button size="lg" href={registerHref} onclick={() => trackCta('smtp_m365_closing', 'Create a free SMTP login', registerHref, 'primary')}>
 				Create a free SMTP login
 			</Button>
-			<Button size="md" variant="ghost" href={talkHref} onclick={() => trackCta('smtp_m365_closing', 'Talk to us about many devices', talkHref, 'secondary')}>
+			<Button size="lg" variant="ghost" href={talkHref} onclick={() => trackCta('smtp_m365_closing', 'Talk to us about many devices', talkHref, 'secondary')}>
 				Talk to us about many devices
 			</Button>
 		</div>
