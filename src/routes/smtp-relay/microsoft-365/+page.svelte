@@ -5,6 +5,7 @@
 	import CodeSwitcher from '$lib/components/home/CodeSwitcher.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
 	import PrinterSmtpPreview from '$lib/components/PrinterSmtpPreview.svelte';
+	import Art from '$lib/components/home/Art.svelte';
 	import {
 		affectedDevices,
 		exampleErrors,
@@ -141,7 +142,7 @@
 
 <!-- The dated timeline as a 2x2 grid: the date leads every card at the same height (the tag sits beside it,
      not above), the change reads as the main line, and what it means sits at the card's bottom edge, so the
-     cards line up however long each text is. The end-of-December card is dark: the page is written for it. -->
+     cards line up however long each text is. The end-of-December card is plum, the brand's dark red: the page is written for it. -->
 <section aria-labelledby="timeline-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="timeline-heading" class="type-h2 m-0 text-surface">What is Microsoft changing, and when?</h2>
@@ -149,7 +150,7 @@
 	</div>
 	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-2">
 		{#each m365Timeline as step (step.when)}
-			<li class="flex flex-col gap-4 p-6 sm:min-h-[280px] md:p-10 {step.now ? 'bg-surface' : 'bg-white'}">
+			<li class="flex flex-col gap-4 p-6 sm:min-h-[280px] md:p-10 {step.now ? 'bg-plum' : 'bg-white'}">
 				<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 					<h3 class="type-h3 m-0 {step.now ? 'text-white' : 'text-primary'}">{step.when}</h3>
 					{#if step.now}
@@ -165,7 +166,7 @@
 	</ol>
 	<div class="flex flex-col gap-2">
 		<p class="m-0 max-w-measure text-base text-surface">
-			Turning Basic auth back on buys time, not a fix. Plan the move before Microsoft sets the final date.
+			Turning Basic auth back on buys time, not a fix.<br />Plan the move before Microsoft sets the final date.
 		</p>
 		<p class="m-0 text-sm text-subtle">
 			Source: <a href={microsoftTimelineHref} target="_blank" rel="noopener noreferrer" class={linkClass}>Microsoft Exchange Team blog</a>,
@@ -272,13 +273,22 @@
 	{@render factGrid(m365Gotchas, 3)}
 </section>
 
+<!-- The closing call on plum like the homepage's, with the dithered plug cropped by the corner (the envelope's
+     treatment). On phones it gets its own room under the buttons. -->
 <section aria-labelledby="closing-heading" class="section-y">
-	<div class="flex flex-col gap-8 bg-surface p-6 md:flex-row md:items-end md:justify-between md:p-10">
-		<div class="flex flex-col gap-3 md:gap-4">
-			<h2 id="closing-heading" class="type-h2 m-0 max-w-[640px] text-white">Move your devices before Microsoft does it for you.</h2>
+	<div class="relative flex flex-col gap-10 overflow-hidden bg-plum p-6 pb-56 sm:min-h-[420px] sm:pb-6 md:p-10">
+		<Art
+			name="closing-plug"
+			ground="transparent"
+			ratio="120 / 96"
+			mode="scale"
+			class="pointer-events-none absolute right-0 bottom-0 aspect-[120/96] w-[80%] sm:w-[52%] lg:w-[44%]"
+		/>
+		<div class="relative flex max-w-[520px] flex-col gap-3 md:gap-4">
+			<h2 id="closing-heading" class="type-h2 m-0 text-white">Move your devices before Microsoft does it for you.</h2>
 			<p class="type-lead m-0 max-w-measure text-white/75">Create a free account, verify your domain, and give each device its own login.</p>
 		</div>
-		<div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+		<div class="relative flex flex-col gap-3 sm:mt-auto sm:flex-row sm:self-start">
 			<Button size="lg" href={registerHref} onclick={() => trackCta('smtp_m365_closing', 'Create a free SMTP login', registerHref, 'primary')}>
 				Create a free SMTP login
 			</Button>
