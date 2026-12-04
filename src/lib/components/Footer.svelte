@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import Button from '$lib/components/Button.svelte';
-	import DitherEdge from '$lib/components/home/DitherEdge.svelte';
+	import DitherWordmark from '$lib/components/DitherWordmark.svelte';
 	import EnvelopeSimpleIcon from 'phosphor-svelte/lib/EnvelopeSimpleIcon';
 	import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
 	import LinkedinLogoIcon from 'phosphor-svelte/lib/LinkedinLogoIcon';
@@ -197,23 +197,17 @@
 		</div>
 	</div>
 
-	<!-- The wordmark is made of the dither (redesign, 1 Dec): an even field, the same density top to
-	     bottom, in crimson, slow, in 10px cells (6 on phones), masked to the letter shapes
-	     (static/home/lettr-wordmark.svg). The invisible SVG sizes it. -->
+	<!-- The wordmark in the illustration style (4 Dec): inflated, lit from the top left and dithered in the
+	     plum palette like the sprites, with a band of light sweeping through now and then. About 3px cells
+	     on desktop and phones (384 and 128 cells wide). The invisible SVG sizes it. -->
 	<div class="wordmark-raise relative z-[56] overflow-hidden" aria-hidden="true">
 		<div class="mx-auto max-w-page px-6">
 			<div class="relative">
 				<svg class="invisible block h-auto w-full" viewBox="26 3.4 64 12.1" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<path d={wordmarkPath} />
 				</svg>
-				<div class="wordmark-dither absolute inset-0 overflow-hidden">
-					<div class="absolute inset-0 md:hidden">
-						<DitherEdge mode="field" color="#ec104b" placement="inside" height={72} cell={6} speed={0.2} />
-					</div>
-					<div class="absolute inset-0 hidden md:block">
-						<DitherEdge mode="field" color="#ec104b" placement="inside" height={240} cell={10} speed={0.2} />
-					</div>
-				</div>
+				<div class="absolute inset-0 md:hidden"><DitherWordmark cols={128} /></div>
+				<div class="absolute inset-0 hidden md:block"><DitherWordmark cols={384} /></div>
 			</div>
 		</div>
 	</div>
@@ -224,8 +218,5 @@
 	   bottom padding and the wordmark paints above the frame (z 55), except under an open menu. */
 	:global(html:has(header [aria-expanded="true"])) .wordmark-raise {
 		z-index: auto;
-	}
-	.wordmark-dither {
-		mask: url('/home/lettr-wordmark.svg') center / 100% 100% no-repeat;
 	}
 </style>

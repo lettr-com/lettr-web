@@ -17,6 +17,7 @@
     "accordion:images": "node tools/blog-images/accordion.mjs",
     "about:images": "node tools/blog-images/about.mjs",
     "home:art": "node tools/blog-images/home-art.mjs",
+    "footer:wordmark": "node tools/blog-images/footer-wordmark.mjs",
     "integrations:images": "node tools/blog-images/integrations.mjs",
     "hero:bake": "node tools/dither/bake-hero.mjs"
   },
