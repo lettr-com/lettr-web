@@ -131,8 +131,8 @@
 		</div>
 
 		<!-- Brand + columns -->
-		<div class="flex flex-col gap-8 border-t border-white/15 py-9 md:gap-10 md:py-14 lg:flex-row">
-			<div class="flex shrink-0 flex-col gap-3.5 md:gap-5 lg:w-[300px]">
+		<div class="flex flex-col gap-8 border-t border-white/15 py-9 md:gap-10 md:py-14 xl:flex-row">
+			<div class="flex shrink-0 flex-col gap-3.5 md:gap-5 xl:w-[200px]">
 				<a href="/" class="flex items-center" aria-label="Lettr home">
 					<svg class="h-5 w-auto md:h-[25px]" viewBox="0 0 90 19" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 						<path d="M55.4609 15.4534H51.9756V10.137H55.4609V15.4534ZM67.4053 15.4534H63.9209V10.137H67.4053V15.4534ZM50.5371 6.13599H41.3896V8.10376H48.9297V10.6526H41.3896V12.7727L41.3887 12.7737H50.7246V15.4426H37.9531V3.46704H50.5371V6.13599ZM84.1914 3.46704C87.2512 3.46704 89.6277 4.81888 89.6279 7.55591C89.6279 9.55745 88.3629 10.8233 86.4824 11.3704L90.0049 15.4426H85.9521L82.7891 11.6614H79.2676V15.4426H75.7959V3.46704H84.1914ZM29.5 12.637H36.6406V15.4417H26.0117V3.46704H29.5V12.637ZM62.5967 6.10767H58.9453V10.136H55.4609V6.10767H51.9678V3.44849H62.5967V6.10767ZM74.5371 3.44849V6.10767H70.8867V10.136H67.4014V6.10767H63.9082V3.44849H74.5371ZM79.25 9.13013H83.9346C85.1832 9.13007 86.0887 8.78776 86.0889 7.62524C86.0889 6.46252 85.1833 6.12042 83.9346 6.12036H79.25V9.13013Z" fill="#fff" />
@@ -141,15 +141,18 @@
 				</a>
 			</div>
 
-			<div class="grid flex-1 grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 md:gap-10">
+			<!-- Links in the heading face at h4 size, each list hung on a hairline (redesign, 4 Dec, after Retool's footer).
+			     Columns only as many as fit the longest link on one line: one on phones, two from sm, three from lg,
+			     with the logo beside them from xl. -->
+			<div class="grid flex-1 grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
 				{#each columns as column, i}
-					<div class="flex flex-col gap-4 md:gap-4 {i === 0 ? 'row-span-2 md:row-span-1' : ''}">
+					<div class="flex flex-col gap-4 {i === 0 ? 'sm:row-span-2 lg:row-span-1' : ''}">
 						<span class="text-sm leading-5 font-semibold text-primary-outline">{column.title}</span>
-						<div class="flex flex-col gap-3">
+						<div class="flex flex-col items-start gap-2 border-l border-white/15 pl-3 md:gap-2.5 md:pl-4">
 							{#each column.links as link}
 								<a
 									href={link.href}
-									class="text-body-sm leading-5 text-white/85 transition-colors hover:text-white"
+									class="type-h4 text-white/85 transition-colors hover:text-white"
 									target={link.external ? '_blank' : undefined}
 									rel={link.external ? 'noopener noreferrer' : undefined}
 									onclick={() => trackFooterLinkClick(column.title, link.label, link.href)}
