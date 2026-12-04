@@ -47,3 +47,5 @@ The relay validates the address in the `From:` header against the account's veri
 A message can carry at most 50 recipients across to, cc and bcc, and exceeding the limit returns `452 Too many recipients`. Five failed authentication attempts within five minutes block the client's IP address for 15 minutes on every port. Invalid credentials return `535 Authentication credentials invalid`, and a key restricted to other IP addresses returns `535 Access denied. Your IP address is not allowed.`
 
 Sends through the relay are recorded in the dashboard alongside API sends. Lettr templates are not supported over SMTP and require the HTTP API. The [SMTP Getting Started](https://docs.lettr.com/quickstart/smtp/introduction) guide includes a `swaks` connection test and setup guides for Laravel, PHPMailer and Supabase.
+
+Microsoft 365 is switching off password logins for SMTP AUTH by default at the end of December 2026, which moves many printers, scanners and business apps to a separate relay. [SMTP relay for Microsoft 365](/smtp-relay/microsoft-365/) covers the timeline and the options.
