@@ -49,3 +49,5 @@ A message can carry at most 50 recipients across to, cc and bcc, and exceeding t
 Sends through the relay are recorded in the dashboard alongside API sends. Lettr templates are not supported over SMTP and require the HTTP API. The [SMTP Getting Started](https://docs.lettr.com/quickstart/smtp/introduction) guide includes a `swaks` connection test and setup guides for Laravel, PHPMailer and Supabase.
 
 Microsoft 365 is switching off password logins for SMTP AUTH by default at the end of December 2026, which moves many printers, scanners and business apps to a separate relay. [SMTP relay for Microsoft 365](/smtp-relay/microsoft-365/) covers the timeline and the options.
+
+Retool Email stops working on Retool's Free plan on 1 January 2027, and Retool points those organisations to an SMTP resource instead. [SMTP relay for Retool](/smtp-relay/retool/) shows the settings.
