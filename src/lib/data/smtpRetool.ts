@@ -122,7 +122,7 @@ export const retoolSteps = [
   { title: "Click Test connection,", body: "then save the resource." },
   {
     title: "Switch your queries.",
-    body: "In each app or workflow that used Retool Email, pick the Lettr resource and fill in From with an address on your verified domain. Send a test and find it in the Lettr log.",
+    body: "In each app or workflow that used Retool Email, pick the Lettr resource and fill in From with an address on your verified domain. Send a test and find it in the Lettr log. In Retool's AI app builder, mention @Lettr in the chat instead.",
   },
 ];
 
