@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import PrinterIcon from 'phosphor-svelte/lib/PrinterIcon';
-	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
 	import XCircleIcon from 'phosphor-svelte/lib/XCircleIcon';
 	import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
 
@@ -10,7 +8,7 @@
 	 * admin opens when scanning stops. No Microsoft or printer-brand logos (trademarks): the familiar
 	 * parts are smtp.office365.com and the 550 5.7.30 error people search for. The loop shows the
 	 * failure, the fields retyped to Lettr, and the test email going through. Reduced motion, or no
-	 * JavaScript after the first frame, shows the finished state with both attempts in the log.
+	 * JavaScript after the first frame, shows the finished state.
 	 */
 	const before = { server: 'smtp.office365.com', user: 'scanner@yourcompany.com', password: '••••••••••' };
 	const after = { server: 'smtp.lettr.com', user: 'lettr', password: '••••••••••••••••' };
@@ -116,77 +114,70 @@
 	});
 
 	const fieldClass = (field: Field) =>
-		`flex h-9 min-w-0 items-center border bg-white px-3 font-code text-[0.8125rem] text-surface ${
-			focused === field ? 'border-surface shadow-[0_0_0_2px_rgba(17,24,39,0.12)]' : 'border-border'
+		`flex h-10 min-w-0 items-center border bg-white px-3 font-code text-[0.8125rem] text-surface transition-colors ${
+			focused === field ? 'border-surface' : 'border-border'
 		}`;
 </script>
 
-<div bind:this={root} class="w-full border border-border/70 bg-white text-left shadow-[0_24px_60px_-28px_rgba(17,24,39,0.35)]">
-	<!-- The device header, as on a printer's web settings page. -->
-	<div class="flex items-center justify-between gap-3 bg-surface px-4 py-3 text-white">
-		<div class="flex min-w-0 items-center gap-2.5">
-			<PrinterIcon size={20} weight="regular" class="shrink-0" />
-			<span class="truncate text-sm">Reception printer</span>
-		</div>
-		<span class="flex shrink-0 items-center gap-1.5 text-xs text-white/70">
-			<span class="size-1.5 {phase === 'failed' ? 'bg-warning' : 'bg-green'}"></span>
-			{phase === 'failed' ? 'Scan to email failed' : 'Ready'}
+<div bind:this={root} class="w-full bg-white text-left">
+	<!-- The printer's own settings page: device name, its scan to email status. -->
+	<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-hairline px-5 py-4 sm:px-8 sm:py-5">
+		<span class="min-w-0 text-base text-surface"><span class="text-subtle">Scan to email:</span> Reception printer</span>
+		<span class="flex shrink-0 items-center gap-2 text-sm transition-colors {phase === 'failed' ? 'text-warning' : phase === 'sent' ? 'text-live' : 'text-subtle'}">
+			<span class="size-2 transition-colors {phase === 'failed' ? 'bg-warning' : phase === 'sent' ? 'bg-live' : 'bg-border'}"></span>
+			{phase === 'failed' ? 'Sending failed' : phase === 'sent' ? 'Ready' : 'Editing'}
 		</span>
 	</div>
-	<div class="flex items-center gap-1 border-b border-hairline px-4 py-2.5 text-xs text-subtle">
-		Settings <CaretRightIcon size={10} /> Scan to email <CaretRightIcon size={10} /> <span class="text-surface">SMTP server</span>
-	</div>
 
-	<div class="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 px-4 py-4 text-sm sm:grid-cols-[104px_minmax(0,1fr)]">
-		<span class="text-subtle">SMTP server</span>
+	<div class="grid grid-cols-1 gap-x-4 gap-y-1.5 px-5 py-6 text-sm sm:grid-cols-[104px_minmax(0,1fr)] sm:items-center sm:gap-y-3 sm:px-8 sm:py-8">
+		<span class="pt-2 text-caption text-subtle first:pt-0 sm:pt-0 sm:text-sm">SMTP server</span>
 		<span class={fieldClass('server')}>
-			<span class="truncate">{server}</span>{#if focused === 'server'}<span class="caret ml-px h-4 w-px bg-surface"></span>{/if}
+			<span class="truncate">{server}</span>{#if focused === 'server'}<span class="caret ml-px h-4 w-px shrink-0 bg-surface"></span>{/if}
 		</span>
-		<span class="text-subtle">Port</span>
+		<span class="pt-2 text-caption text-subtle first:pt-0 sm:pt-0 sm:text-sm">Port</span>
 		<div class="flex items-center gap-2">
-			<span class="flex h-9 w-16 items-center border border-border bg-white px-3 font-code text-[0.8125rem] text-surface">587</span>
-			<span class="flex h-9 items-center border border-border bg-inset px-3 text-[0.8125rem] text-surface">STARTTLS</span>
+			<span class="flex h-10 w-20 items-center border border-border bg-white px-3 font-code text-[0.8125rem] text-surface">587</span>
+			<span class="flex h-10 items-center border border-border bg-inset px-3 text-[0.8125rem] text-surface">STARTTLS</span>
 		</div>
-		<span class="text-subtle">Username</span>
+		<span class="pt-2 text-caption text-subtle first:pt-0 sm:pt-0 sm:text-sm">Username</span>
 		<span class={fieldClass('user')}>
-			<span class="truncate">{user}</span>{#if focused === 'user'}<span class="caret ml-px h-4 w-px bg-surface"></span>{/if}
+			<span class="truncate">{user}</span>{#if focused === 'user'}<span class="caret ml-px h-4 w-px shrink-0 bg-surface"></span>{/if}
 		</span>
-		<span class="text-subtle">Password</span>
+		<span class="pt-2 text-caption text-subtle first:pt-0 sm:pt-0 sm:text-sm">Password</span>
 		<span class={fieldClass('password')}>
-			<span class="truncate tracking-[0.08em]">{password}</span>{#if focused === 'password'}<span class="caret ml-px h-4 w-px bg-surface"></span>{/if}
+			<span class="truncate tracking-[0.08em]">{password}</span>{#if focused === 'password'}<span class="caret ml-px h-4 w-px shrink-0 bg-surface"></span>{/if}
 		</span>
-		<span></span>
+		<span class="hidden sm:block"></span>
+		<!-- One button that reports its own result, so no message row has to wait below. -->
 		<span
-			class="flex h-9 items-center justify-self-start px-4 text-[0.8125rem] text-white transition-colors {phase === 'sending'
-				? 'bg-surface/70'
-				: 'bg-surface'}"
+			class="mt-2 flex h-10 items-center gap-2 justify-self-start border px-4 transition-colors {phase === 'sent'
+				? 'border-live/30 bg-live-soft text-live'
+				: phase === 'sending'
+					? 'border-border bg-inset text-subtle'
+					: 'border-surface bg-surface text-white'}"
 		>
-			{phase === 'sending' ? 'Sending test email…' : 'Send test email'}
+			{#if phase === 'sent'}<CheckCircleIcon size={16} weight="fill" class="shrink-0" />{/if}
+			{phase === 'sent' ? 'Test email sent' : phase === 'sending' ? 'Sending…' : 'Send test email'}
 		</span>
 	</div>
 
-	<!-- The attempt log: the failure stays listed once the Lettr attempt succeeds. -->
-	<div class="flex flex-col gap-2 border-t border-hairline bg-inset px-4 py-3.5">
-		<span class="text-xs text-subtle">Last attempts</span>
-		<div class="flex items-start gap-2 text-[0.8125rem] leading-[1.45] {phase === 'failed' ? 'text-surface' : 'text-subtle'}">
-			<XCircleIcon size={16} weight="fill" class="mt-0.5 shrink-0 text-warning" />
-			<span class="min-w-0">
-				<span class="font-code">smtp.office365.com</span>
-				<span class="block font-code text-warning">550 5.7.30 Basic authentication is not supported for Client Submission</span>
+	<!-- The last attempt: the Microsoft 365 failure, then the Lettr success in the same place. Both share one
+	     cell, so the card keeps the height of the longer one. -->
+	<div class="flex items-start gap-3 border-t border-hairline bg-inset px-5 py-5 text-sm sm:px-8 sm:py-6">
+		<span class="mt-px grid shrink-0 [&>*]:[grid-area:1/1]">
+			<CheckCircleIcon size={18} weight="fill" class="text-live transition-opacity {phase === 'sent' ? 'opacity-100' : 'opacity-0'}" />
+			<XCircleIcon size={18} weight="fill" class="text-warning transition-opacity {phase === 'sent' ? 'opacity-0' : 'opacity-100'}" />
+		</span>
+		<span class="grid min-w-0 [&>*]:[grid-area:1/1]">
+			<span class="flex flex-col gap-0.5 transition-opacity {phase === 'sent' ? 'opacity-0' : 'opacity-100'}">
+				<span class="text-surface">Last attempt: smtp.office365.com</span>
+				<span class="font-code text-[0.8125rem] leading-[1.5] text-warning">550 5.7.30 Basic authentication is not supported for Client Submission</span>
 			</span>
-		</div>
-		<!-- Always laid out, so the card keeps its height through the loop. -->
-		<div
-			class="flex items-start gap-2 text-[0.8125rem] leading-[1.45] text-surface transition-opacity duration-300 {phase === 'sent'
-				? 'opacity-100'
-				: 'opacity-0'}"
-		>
-			<CheckCircleIcon size={16} weight="fill" class="mt-0.5 shrink-0 text-live" />
-			<span class="min-w-0">
-				<span class="font-code">smtp.lettr.com</span>
-				<span class="block text-live">Test email sent. Delivered.</span>
+			<span class="flex flex-col gap-0.5 transition-opacity {phase === 'sent' ? 'opacity-100' : 'opacity-0'}">
+				<span class="text-surface">Last attempt: smtp.lettr.com</span>
+				<span class="text-live">Test email sent. Delivered.</span>
 			</span>
-		</div>
+		</span>
 	</div>
 </div>
 

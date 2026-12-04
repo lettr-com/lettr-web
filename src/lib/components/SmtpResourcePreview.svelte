@@ -1,17 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import PlugsConnectedIcon from 'phosphor-svelte/lib/PlugsConnectedIcon';
-	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
 	import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
 	import WarningCircleIcon from 'phosphor-svelte/lib/WarningCircleIcon';
 
 	/*
-	 * Hero art for /smtp-relay/retool/: a generic SMTP resource form, the four fields Retool's own form asks
-	 * for (host, port, username, password) plus a connection test. No Retool logo or screen copy (no
-	 * official mark, and Lettr isn't a Retool partner): the recognising comes from the fields and the
-	 * "Retool Email" query that moves over. The loop types the fields, tests the connection, and switches
-	 * the query to the new resource. Reduced motion, or no JavaScript after the first frame, shows the
-	 * finished state.
+	 * Art for /smtp-relay/retool/: a generic SMTP resource form with the four fields Retool's own form asks
+	 * for (host, port, username, password) and a connection test. No Retool logo or screen copy (no official
+	 * mark, and Lettr isn't a Retool partner): the fields and the "Retool Email" query do the recognising.
+	 * The loop types the fields, tests the connection, and the query below swaps from Retool Email to
+	 * Lettr. Every row is laid out from the first frame, so nothing jumps and no empty row waits for a
+	 * message. Reduced motion, or no JavaScript after the first frame, shows the finished state.
 	 */
 	const filled = { host: 'smtp.lettr.com', user: 'lettr', password: '••••••••••••••••' };
 
@@ -91,7 +89,7 @@
 				await wait(1400);
 				if (!running) return;
 				phase = 'switched';
-				await wait(4800);
+				await wait(5200);
 			}
 		}
 
@@ -120,8 +118,8 @@
 	});
 
 	const fieldClass = (field: Field) =>
-		`flex h-9 min-w-0 items-center border bg-white px-3 font-code text-[0.8125rem] text-surface ${
-			focused === field ? 'border-surface shadow-[0_0_0_2px_rgba(17,24,39,0.12)]' : 'border-border'
+		`flex h-10 min-w-0 items-center border bg-white px-3 font-code text-[0.8125rem] text-surface transition-colors ${
+			focused === field ? 'border-surface' : 'border-border'
 		}`;
 </script>
 
@@ -134,70 +132,52 @@
 	{#if focused === field}<span class="caret ml-px h-4 w-px shrink-0 bg-surface"></span>{/if}
 {/snippet}
 
-<div bind:this={root} class="w-full border border-border/70 bg-white text-left shadow-[0_24px_60px_-28px_rgba(17,24,39,0.35)]">
-	<!-- The resource header: a new SMTP resource, connected once the test passes. -->
-	<div class="flex items-center justify-between gap-3 bg-surface px-4 py-3 text-white">
-		<div class="flex min-w-0 items-center gap-2.5">
-			<PlugsConnectedIcon size={20} weight="regular" class="shrink-0" />
-			<span class="truncate text-sm">Lettr</span>
-		</div>
-		<span class="flex shrink-0 items-center gap-1.5 text-xs text-white/70">
-			<span class="size-1.5 {isConnected ? 'bg-green' : 'bg-white/40'}"></span>
+<div bind:this={root} class="w-full bg-white text-left">
+	<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-hairline px-5 py-4 sm:px-8 sm:py-5">
+		<span class="min-w-0 text-base text-surface"><span class="text-subtle">SMTP resource:</span> Lettr</span>
+		<span class="flex shrink-0 items-center gap-2 text-sm transition-colors {isConnected ? 'text-live' : 'text-subtle'}">
+			<span class="size-2 transition-colors {isConnected ? 'bg-live' : 'bg-border'}"></span>
 			{isConnected ? 'Connected' : 'Not connected'}
 		</span>
 	</div>
-	<div class="flex items-center gap-1 border-b border-hairline px-4 py-2.5 text-xs text-subtle">
-		Resources <CaretRightIcon size={10} /> New resource <CaretRightIcon size={10} /> <span class="text-surface">SMTP</span>
-	</div>
 
-	<div class="grid grid-cols-[80px_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 px-4 py-4 text-sm sm:grid-cols-[96px_minmax(0,1fr)]">
-		<span class="text-subtle">Host</span>
+	<div class="grid grid-cols-1 gap-x-4 gap-y-1.5 px-5 py-6 text-sm sm:grid-cols-[96px_minmax(0,1fr)] sm:items-center sm:gap-y-3 sm:px-8 sm:py-8">
+		<span class="pt-2 text-caption text-subtle first:pt-0 sm:pt-0 sm:text-sm">Host</span>
 		<span class={fieldClass('host')}>{@render value(host, 'smtp.example.com', 'host')}</span>
-		<span class="text-subtle">Port</span>
-		<span class="flex h-9 w-16 items-center border border-border bg-white px-3 font-code text-[0.8125rem] text-surface">587</span>
-		<span class="text-subtle">Username</span>
+		<span class="pt-2 text-caption text-subtle first:pt-0 sm:pt-0 sm:text-sm">Port</span>
+		<span class="flex h-10 w-20 items-center border border-border bg-white px-3 font-code text-[0.8125rem] text-surface">587</span>
+		<span class="pt-2 text-caption text-subtle first:pt-0 sm:pt-0 sm:text-sm">Username</span>
 		<span class={fieldClass('user')}>{@render value(user, 'username', 'user')}</span>
-		<span class="text-subtle">Password</span>
+		<span class="pt-2 text-caption text-subtle first:pt-0 sm:pt-0 sm:text-sm">Password</span>
 		<span class={fieldClass('password')}>{@render value(password, 'password', 'password', true)}</span>
-		<span></span>
-		<div class="flex flex-wrap items-center gap-2">
-			<span
-				class="flex h-9 items-center border px-3 text-[0.8125rem] sm:px-4 transition-colors {phase === 'testing'
-					? 'border-surface bg-inset text-surface'
-					: 'border-border bg-white text-surface'}"
-			>
-				{phase === 'testing' ? 'Testing…' : 'Test connection'}
-			</span>
-			<span class="flex h-9 items-center bg-surface px-3 sm:px-4 text-[0.8125rem] text-white">Save</span>
-		</div>
+		<span class="hidden sm:block"></span>
+		<!-- One button that reports its own result, so no message row has to wait below. -->
+		<span
+			class="mt-2 flex h-10 items-center gap-2 justify-self-start border px-4 transition-colors {isConnected
+				? 'border-live/30 bg-live-soft text-live'
+				: phase === 'testing'
+					? 'border-border bg-inset text-subtle'
+					: 'border-surface bg-surface text-white'}"
+		>
+			{#if isConnected}<CheckCircleIcon size={16} weight="fill" class="shrink-0" />{/if}
+			{isConnected ? 'Connection successful' : phase === 'testing' ? 'Testing…' : 'Test connection'}
+		</span>
 	</div>
 
-	<!-- The test result and the query that moves over. Both rows are always laid out, so the card keeps its height. -->
-	<div class="flex flex-col gap-2 border-t border-hairline bg-inset px-4 py-3.5">
-		<div
-			class="flex items-center gap-2 text-[0.8125rem] leading-[1.45] text-live transition-opacity duration-300 {isConnected
-				? 'opacity-100'
-				: 'opacity-0'}"
-		>
-			<CheckCircleIcon size={16} weight="fill" class="shrink-0" />
-			Connection successful
-		</div>
-		<span class="mt-1 text-xs text-subtle">Query: send approval email</span>
-		<div class="flex items-start gap-2 text-[0.8125rem] leading-[1.45] text-surface">
-			{#if phase === 'switched'}
-				<CheckCircleIcon size={16} weight="fill" class="mt-0.5 shrink-0 text-live" />
-				<span class="min-w-0">
-					Resource: <span class="font-code">Lettr</span>
-					<span class="block text-live">Sent to dana@yourcompany.com. Delivered.</span>
-				</span>
-			{:else}
-				<WarningCircleIcon size={16} weight="fill" class="mt-0.5 shrink-0 text-warning" />
-				<span class="min-w-0">
-					Resource: <span class="font-code">Retool Email</span>
-					<span class="block text-warning">Not on the Free plan from 1 January 2027</span>
-				</span>
-			{/if}
-		</div>
+	<!-- The query that used Retool Email: the same two lines before and after, so the card never changes height. -->
+	<div class="flex items-start gap-3 border-t border-hairline bg-inset px-5 py-5 text-sm sm:px-8 sm:py-6">
+		<span class="mt-px grid shrink-0 [&>*]:[grid-area:1/1]">
+			<CheckCircleIcon size={18} weight="fill" class="text-live transition-opacity {phase === 'switched' ? 'opacity-100' : 'opacity-0'}" />
+			<WarningCircleIcon size={18} weight="fill" class="text-warning transition-opacity {phase === 'switched' ? 'opacity-0' : 'opacity-100'}" />
+		</span>
+		<span class="flex min-w-0 flex-col gap-0.5">
+			<span class="text-surface">Query: send approval email</span>
+			<!-- Both lines share one cell, so the row is as tall as the longer one. -->
+			<span class="grid [&>*]:[grid-area:1/1]">
+				<span class="text-warning transition-opacity {phase === 'switched' ? 'opacity-0' : 'opacity-100'}">Through Retool Email. Not on the Free plan from 1 January 2027.</span>
+				<span class="text-live transition-opacity {phase === 'switched' ? 'opacity-100' : 'opacity-0'}">Through Lettr. Delivered to dana@yourcompany.com.</span>
+			</span>
+		</span>
 	</div>
 </div>
 

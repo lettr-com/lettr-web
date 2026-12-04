@@ -76,9 +76,9 @@
 	)}
 </svelte:head>
 
-<!-- Copy left, the SMTP resource form right from lg; the art drops under the copy below that. -->
-<section aria-labelledby="retool-title" class="grid grid-cols-1 items-center gap-12 pt-page pb-10 lg:grid-cols-12 lg:gap-10">
-	<div class="flex flex-col items-start gap-6 lg:col-span-7">
+<!-- The hero is copy only; the art gets its own plum band below, so neither has to squeeze. -->
+<section aria-labelledby="retool-title" class="pt-page pb-16 md:pb-24">
+	<div class="flex flex-col items-start gap-6">
 		<h1 id="retool-title" class="m-0 flex flex-col items-start type-display text-surface">
 			Keep your Retool apps sending
 			<span class="type-accent text-primary">after Retool Email leaves the Free plan.</span>
@@ -105,18 +105,15 @@
 		</div>
 		<p class="m-0 text-sm text-muted">3,000 emails a month free. No credit card.</p>
 	</div>
-	<div
-		class="w-full max-w-[520px] select-none lg:col-span-5 lg:max-w-none"
-		role="img"
-		aria-label="An SMTP resource form filled in with host smtp.lettr.com, port 587 and username lettr: the connection test succeeds, and a query that sent with Retool Email switches to the Lettr resource and sends"
-		data-markdown="skip"
-	>
-		<div aria-hidden="true"><SmtpResourcePreview /></div>
-	</div>
 </section>
 
+<!-- The art alone on plum, full width of the page, centred with room around it. -->
+<div class="flex justify-center bg-plum px-4 py-12 select-none sm:px-10 sm:py-16 md:py-24" role="img" aria-label="An SMTP resource form filled in with host smtp.lettr.com, port 587 and username lettr: the connection test succeeds, and a query that sent with Retool Email switches to the Lettr resource and sends" data-markdown="skip">
+	<div class="w-full max-w-[560px]" aria-hidden="true"><SmtpResourcePreview /></div>
+</div>
+
 <!-- The settings and the facts side by side, like /smtp-relay/microsoft-365/. -->
-<div class="grid grid-cols-1 gap-2 md:grid-cols-12">
+<div class="mt-16 grid grid-cols-1 gap-2 md:mt-24 md:grid-cols-12">
 	<section aria-labelledby="settings-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
 		<h2 id="settings-heading" class="type-h3 m-0 text-white">Add Lettr as an SMTP resource.</h2>
 		<div class="flex min-w-0 flex-1 items-center">

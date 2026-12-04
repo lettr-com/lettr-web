@@ -79,9 +79,9 @@
 	)}
 </svelte:head>
 
-<!-- Copy left, the printer settings art right from lg; the art drops under the copy below that. -->
-<section aria-labelledby="m365-title" class="grid grid-cols-1 items-center gap-12 pt-page pb-10 lg:grid-cols-12 lg:gap-10">
-	<div class="flex flex-col items-start gap-6 lg:col-span-7">
+<!-- The hero is copy only; the art gets its own plum band below, so neither has to squeeze. -->
+<section aria-labelledby="m365-title" class="pt-page pb-16 md:pb-24">
+	<div class="flex flex-col items-start gap-6">
 		<h1 id="m365-title" class="m-0 flex flex-col items-start type-display text-surface">
 			Keep your printers and apps sending
 			<span class="type-accent text-primary">after Microsoft turns off password SMTP.</span>
@@ -101,18 +101,15 @@
 		</div>
 		<p class="m-0 text-sm text-muted">3,000 emails a month free. No credit card.</p>
 	</div>
-	<div
-		class="w-full max-w-[520px] select-none lg:col-span-5 lg:max-w-none"
-		role="img"
-		aria-label="A printer's scan to email settings: sending through smtp.office365.com fails with error 550 5.7.30, and the same test email goes through after switching the server to smtp.lettr.com"
-		data-markdown="skip"
-	>
-		<div aria-hidden="true"><PrinterSmtpPreview /></div>
-	</div>
 </section>
 
+<!-- The art alone on plum, full width of the page, centred with room around it. -->
+<div class="flex justify-center bg-plum px-4 py-12 select-none sm:px-10 sm:py-16 md:py-24" role="img" aria-label="A printer's scan to email settings: sending through smtp.office365.com fails with error 550 5.7.30, and the same test email goes through after switching the server to smtp.lettr.com" data-markdown="skip">
+	<div class="w-full max-w-[560px]" aria-hidden="true"><PrinterSmtpPreview /></div>
+</div>
+
 <!-- The settings and the facts side by side, like /smtp-relay/. -->
-<div class="grid grid-cols-1 gap-2 md:grid-cols-12">
+<div class="mt-16 grid grid-cols-1 gap-2 md:mt-24 md:grid-cols-12">
 	<section aria-labelledby="settings-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
 		<h2 id="settings-heading" class="type-h3 m-0 text-white">Point your devices at Lettr.</h2>
 		<div class="flex min-w-0 flex-1 items-center">
