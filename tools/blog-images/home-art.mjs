@@ -182,6 +182,14 @@ const scenes = {
     palette: "plum",
     layout: { cols: 120, rows: 96, x: 0.5, y: 0.5, scale: 0.8 },
   },
+  // /smtp-relay/microsoft-365/ closing band (Dec 2026): the plug, cropped by the corner like the homepage
+  // envelope, for devices plugging into a new SMTP server.
+  "closing-plug": {
+    object: "plug",
+    rotate: -12,
+    palette: "plum",
+    layout: { cols: 120, rows: 96, x: 0.7, y: 0.62, scale: 1.25 },
+  },
   "zaptime-dither": {
     file: zaptimeMark,
     rotate: 0,

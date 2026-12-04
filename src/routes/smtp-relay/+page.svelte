@@ -202,6 +202,9 @@
 		<p class="type-lead m-0 max-w-measure text-muted-light">Anything that sends email over SMTP, for your app rather than your inbox.</p>
 	</div>
 	{@render factGrid(smtpApps, 3)}
+	<a href="/smtp-relay/microsoft-365/" class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface">
+		Moving printers and scanners off Microsoft 365 SMTP?
+	</a>
 </section>
 
 <section aria-labelledby="choose-heading" class="section-y flex flex-col gap-10">

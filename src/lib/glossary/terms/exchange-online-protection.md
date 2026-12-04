@@ -48,3 +48,5 @@ Complaint rates below 0.3% keep mail out of complaint-based filtering, and remov
 Lettr signs every message with a DKIM key for the sending domain, and the domain's verification status for SPF, DKIM and DMARC is shown on the Domains page. The sending IPs used for a message appear in its `Received` headers, which is what SNDS asks for when registering IP ranges, and senders on Lettr's shared IP pool can get the current ranges from Lettr support.
 
 A `message.delivery` event confirms that Microsoft's servers accepted the message, not that EOP placed it in the inbox rather than Junk. The [Outlook / Microsoft 365 Delivery Issues](https://docs.lettr.com/knowledge-base/troubleshooting/outlook-delivery) guide covers SNDS, common Microsoft errors and delisting requests.
+
+EOP filters mail coming in to Microsoft 365. Mail that devices send out through Microsoft 365 is a separate change: Exchange Online turns off Basic authentication for SMTP AUTH by default at the end of December 2026, and [SMTP relay for Microsoft 365](/smtp-relay/microsoft-365/) covers the options for printers and apps.
