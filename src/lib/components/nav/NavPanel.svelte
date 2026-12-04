@@ -37,57 +37,45 @@
 		target={item.external ? '_blank' : undefined}
 		rel={item.external ? 'noopener noreferrer' : undefined}
 		aria-current={isCurrent ? 'page' : undefined}
-		class="block px-3 py-2.5 transition-colors hover:bg-background active:bg-primary-soft {focusRing} {isCurrent
-			? 'bg-background shadow-[inset_2px_0_0_var(--color-primary)]'
-			: ''}"
+		class="-ml-px flex items-center gap-1.5 border-l py-1.5 pl-4 type-h4 transition-colors hover:border-primary hover:text-primary {focusRing} {isCurrent
+			? 'border-primary text-primary'
+			: 'border-transparent text-surface'}"
 		onclick={() => onLinkClick(item)}
 	>
-		<span class="flex items-center gap-1.5 text-sm leading-5 font-semibold text-surface">
-			{item.label}
-			{#if item.external}
-				<ArrowUpRight size={11} class="text-subtle" aria-hidden="true" />
-				<span class="sr-only">(opens in a new tab)</span>
-			{/if}
-		</span>
-		{#if item.description}
-			<span class="mt-0.5 block text-caption leading-[19px] text-subtle">{item.description}</span>
+		{item.label}
+		{#if item.external}
+			<ArrowUpRight size={14} class="text-subtle" aria-hidden="true" />
+			<span class="sr-only">(opens in a new tab)</span>
 		{/if}
 	</a>
 {/snippet}
 
 {#snippet columnLabel(text: string)}
-	<p class="px-3 pb-2.5 font-code text-[11px] tracking-label text-subtle uppercase">{text}</p>
+	<p class="pb-3 text-sm leading-5 font-semibold text-subtle">{text}</p>
+{/snippet}
+
+{#snippet linkList(items: NavItem[])}
+	<ul class="flex flex-col border-l border-surface/10">
+		{#each items as item (item.href)}
+			<li>{@render itemLink(item)}</li>
+		{/each}
+	</ul>
 {/snippet}
 
 <div {id}>
 	{#if menu.key === 'product'}
-		<div class="mx-auto grid max-w-page grid-cols-[1fr_1fr_1.85fr] gap-10 px-6 py-7">
+		<!-- Links in the heading face at h4 size, each column's list hung on a hairline (redesign, 4 Dec, after Retool's menus). -->
+		<div class="mx-auto grid max-w-page grid-cols-3 gap-10 px-6 pt-8 pb-9">
 			{#each menu.sections as lane (lane.id)}
-				<div class="flex flex-col gap-1 {lane.lane === 'shared' ? 'border-l border-hairline pl-10' : ''}">
-					<div class="flex items-center gap-3 px-3 pb-3.5">
-						<LaneMark lane={lane.lane ?? 'shared'} />
+				<div class="flex flex-col">
+					<div class="flex items-center gap-3 pb-4">
+						<LaneMark lane={lane.lane ?? 'shared'} size="sm" />
 						<div>
-							<p
-								class="text-surface {lane.lane === 'transactional'
-									? 'font-heading text-lg leading-[22px] tracking-[-0.02em]'
-									: lane.lane === 'marketing'
-										? 'font-serif text-[22px] leading-[22px] tracking-[-0.02em]'
-										: 'text-base leading-[22px] font-semibold tracking-[-0.01em]'}"
-							>
-								{lane.title}
-							</p>
+							<p class="text-sm leading-5 font-semibold text-surface">{lane.title}</p>
 							<p class="text-xs leading-4 text-subtle">{lane.subtitle}</p>
 						</div>
 					</div>
-					<ul
-						class={lane.lane === 'shared'
-							? 'grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-2 gap-y-1'
-							: 'flex flex-col gap-1'}
-					>
-						{#each lane.items as item (item.href)}
-							<li>{@render itemLink(item)}</li>
-						{/each}
-					</ul>
+					{@render linkList(lane.items)}
 				</div>
 			{/each}
 		</div>
@@ -120,7 +108,7 @@
 		{@const docs = section('docs')?.items[0]}
 		{@const reference = section('reference')}
 		{@const quickstarts = section('quickstarts')}
-		<div class="mx-auto grid max-w-page grid-cols-[1fr_1fr_1.4fr] gap-10 px-6 pt-7 pb-8">
+		<div class="mx-auto grid max-w-page grid-cols-[1fr_1fr_1.4fr] gap-10 px-6 pt-8 pb-9">
 			{#if docs}
 				<!-- Most Developers links land in the docs, so the docs get the panel's one solid button. -->
 				<div class="flex flex-col justify-between gap-5 bg-plum p-6">
@@ -150,28 +138,22 @@
 				</div>
 			{/if}
 			{#if reference}
-				<div class="flex flex-col gap-1">
+				<div class="flex flex-col">
 					{@render columnLabel(reference.title)}
-					<ul class="flex flex-col gap-1">
-						{#each reference.items as item (item.href)}
-							<li>{@render itemLink(item)}</li>
-						{/each}
-					</ul>
+					{@render linkList(reference.items)}
 				</div>
 			{/if}
 			{#if quickstarts}
-				<div class="flex flex-col gap-1">
-					<p class="pb-2.5 font-code text-[11px] tracking-label text-subtle uppercase">
-						{quickstarts.title}
-					</p>
-					<ul class="grid grid-cols-2 gap-2 xl:grid-cols-3">
+				<div class="flex flex-col">
+					{@render columnLabel(quickstarts.title)}
+					<ul class="grid grid-cols-2 border-l border-surface/10">
 						{#each quickstarts.items as item (item.href)}
 							<li>
 								<a
 									href={item.href}
 									target={item.external ? '_blank' : undefined}
 									rel={item.external ? 'noopener noreferrer' : undefined}
-									class="flex h-13 items-center gap-2.5 border border-hairline px-3.5 text-sm font-semibold text-surface transition-colors hover:border-primary-outline hover:bg-background {focusRing}"
+									class="-ml-px flex items-center gap-2.5 border-l border-transparent py-1.5 pl-4 type-h4 text-surface transition-colors hover:border-primary hover:text-primary {focusRing}"
 									onclick={() => onLinkClick(item)}
 								>
 									{#if item.icon}
@@ -185,7 +167,7 @@
 							</li>
 						{/each}
 					</ul>
-					<p class="pt-3 text-caption leading-[19px] text-subtle">
+					<p class="pt-4 text-caption leading-[19px] text-subtle">
 						Another language? The <a
 							href="{docsUrl}/api-reference/introduction"
 							target="_blank"
@@ -200,15 +182,11 @@
 			{/if}
 		</div>
 	{:else}
-		<div class="mx-auto grid max-w-page grid-cols-[1fr_1fr_1.6fr] gap-10 px-6 pt-7 pb-8">
+		<div class="mx-auto grid max-w-page grid-cols-[1fr_1fr_1.6fr] gap-10 px-6 pt-8 pb-9">
 			{#each menu.sections as group (group.id)}
-				<div class="flex flex-col gap-1">
+				<div class="flex flex-col">
 					{@render columnLabel(group.title)}
-					<ul class="flex flex-col gap-1">
-						{#each group.items as item (item.href)}
-							<li>{@render itemLink(item)}</li>
-						{/each}
-					</ul>
+					{@render linkList(group.items)}
 				</div>
 			{/each}
 			<div class="flex flex-col gap-4">
@@ -218,7 +196,7 @@
 						class="group flex flex-col gap-3 bg-background p-6 transition-colors hover:bg-primary-soft {focusRing}"
 						onclick={() => onLinkClick({ label: post.title, href: `/blog/${post.slug}/` })}
 					>
-						<span class="font-code text-[11px] tracking-label text-primary uppercase">
+						<span class="text-sm leading-5 font-semibold text-primary">
 							From the blog · {post.readTime}
 						</span>
 						<span class="font-heading text-xl leading-[27px] tracking-[-0.02em] text-surface">
