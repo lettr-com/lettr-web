@@ -9,7 +9,6 @@
 	import IntegrationLetterFilter from '$lib/components/integrations/IntegrationLetterFilter.svelte';
 	import IntegrationRow from '$lib/components/integrations/IntegrationRow.svelte';
 	import IntegrationSearch from '$lib/components/integrations/IntegrationSearch.svelte';
-	import IntegrationsHeroArt from '$lib/components/integrations/IntegrationsHeroArt.svelte';
 	import ViewSwitch, { type IntegrationView } from '$lib/components/integrations/ViewSwitch.svelte';
 	import type { Ground } from '$lib/components/integrations/grounds';
 	import { filterByLetter, letterOf, searchIntegrations, type Letter } from '$lib/integrations/search';
@@ -114,58 +113,50 @@
 </svelte:head>
 
 <section class="pt-page">
-	<div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
-		<div>
-			<h1 class="type-display">
-				Everything Lettr
-				<span class="type-accent block text-primary">connects to</span>
-			</h1>
-			<p class="mt-6 max-w-measure type-lead text-pretty text-muted">
-				Lettr is the email platform for SaaS: transactional email and campaigns in one account. It
-				connects through SDKs, a hosted MCP server, SMTP, webhooks and connectors built by partners.
-			</p>
-			<div class="mt-8">
-				<Button size="lg" href="#get-listed" class="w-full sm:w-auto">
-					Get listed
-					<ArrowDownIcon aria-hidden="true" />
-				</Button>
-			</div>
+	<h1 class="type-display">
+		Everything Lettr
+		<span class="type-accent block text-primary">connects to</span>
+	</h1>
+	<p class="mt-6 max-w-measure type-lead text-pretty text-muted">
+		Lettr is the email platform for SaaS: transactional email and campaigns in one account. It
+		connects through SDKs, a hosted MCP server, SMTP, webhooks and connectors built by partners.
+	</p>
+	<!-- The search is the page's main action: as tall as the large button beside it, and much wider. -->
+	<div class="mt-8 flex w-full max-w-[880px] flex-col gap-3 sm:flex-row">
+		<div class="min-w-0 sm:flex-1">
+			<IntegrationSearch bind:value={query} controls="integration-results" size="lg" />
 		</div>
-		<IntegrationsHeroArt sections={data.sections} />
+		<Button size="lg" href="#get-listed" class="w-full sm:w-auto">
+			Get listed
+			<ArrowDownIcon aria-hidden="true" />
+		</Button>
 	</div>
 
-	<div class="mt-10 flex flex-col gap-3 border-y border-border/50 py-3 md:flex-row md:items-center md:justify-between md:gap-8">
-		<IntegrationSearch bind:value={query} controls="integration-results" />
-		<nav aria-label="Integration categories" class="md:order-first">
-			<ul class="flex flex-wrap gap-x-6 gap-y-2">
-				{#each categoryCounts as category (category.id)}
-					<li>
-						{#if category.count > 0}
-							<a
-								href="#{category.id}"
-								class="inline-flex items-baseline gap-1.5 text-sm text-surface transition-colors hover:text-primary"
-							>
-								{category.heading}
-								<span class="text-caption text-muted">{category.count}</span>
-							</a>
-						{:else}
-							<span class="inline-flex items-baseline gap-1.5 text-sm text-border" aria-disabled="true">
-								{category.heading}
-								<span class="text-caption">0</span>
-							</span>
-						{/if}
-					</li>
-				{/each}
+	<!-- Categories as tags on one line; on narrow screens the row scrolls sideways instead of wrapping. -->
+	<nav aria-label="Integration categories" class="mt-12 -mx-6 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:px-0 md:mt-16 [&::-webkit-scrollbar]:hidden">
+		<ul class="flex w-max gap-2">
+			{#each categoryCounts as category (category.id)}
 				<li>
-					<a href="#get-listed" class="text-sm text-surface transition-colors hover:text-primary">
-						Get listed
-					</a>
+					{#if category.count > 0}
+						<a
+							href="#{category.id}"
+							class="inline-flex h-9 shrink-0 items-center gap-2 border px-3 text-sm whitespace-nowrap border-border bg-white text-surface transition-colors hover:border-surface"
+						>
+							{category.heading}
+							<span class="text-caption text-subtle">{category.count}</span>
+						</a>
+					{:else}
+						<span class="inline-flex h-9 shrink-0 items-center gap-2 border px-3 text-sm whitespace-nowrap border-border/50 text-muted-ink" aria-disabled="true">
+							{category.heading}
+							<span class="text-caption">0</span>
+						</span>
+					{/if}
 				</li>
-			</ul>
-		</nav>
-	</div>
+			{/each}
+		</ul>
+	</nav>
 
-	<div class="mt-3 flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-4">
+	<div class="mt-4 flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-4">
 		<div class="w-full min-w-0 md:flex-1">
 			<IntegrationLetterFilter bind:value={letter} available={availableLetters} controls="integration-results" />
 		</div>
