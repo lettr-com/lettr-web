@@ -273,10 +273,10 @@ export const emailApiFaqs: {
   {
     question: "How does Lettr protect deliverability?",
     answer:
-      "SPF, DKIM, DMARC and BIMI with guided DNS, one-click setup through Cloudflare's Domain Connect, custom return-path and tracking domains, automatic suppression of bounces, complaints and unsubscribes, and alerts for DNS problems and API failures. Live status is on status.lettr.com.",
+      "SPF, DKIM, DMARC and BIMI with guided DNS, one-click setup through Cloudflare's Domain Connect, custom return-path and tracking domains, automatic suppression of bounces, complaints and unsubscribes, and alerts for DNS problems and API failures. Live status is on uptime.lettr.com.",
     links: [
       { label: "Deliverability", href: "/platform/deliverability/" },
-      { label: "Status page", href: "https://status.lettr.com" },
+      { label: "Status page", href: "https://uptime.lettr.com" },
     ],
   },
   {

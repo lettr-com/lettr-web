@@ -21,7 +21,7 @@
 		{
 			title: 'Public status page',
 			body: 'Check sending health any time, without asking us.',
-			link: { label: 'status.lettr.com', href: 'https://status.lettr.com/', external: true }
+			link: { label: 'uptime.lettr.com', href: 'https://uptime.lettr.com/', external: true }
 		}
 	];
 </script>

@@ -177,7 +177,7 @@ const developersMenu: NavMenu = {
         {
           label: "Status",
           description: "Uptime and incidents",
-          href: "https://status.lettr.com",
+          href: "https://uptime.lettr.com",
           external: true,
         },
       ],

@@ -33,7 +33,7 @@
 			title: 'Response Time',
 			description: 'We aim to respond to all inquiries within 4 hours during business days.',
 			action: 'Check status',
-			actionHref: 'https://status.lettr.com',
+			actionHref: 'https://uptime.lettr.com',
 			external: true
 		}
 	];
