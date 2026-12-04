@@ -42,17 +42,12 @@ Password:      the mailbox password
   },
 ];
 
-export const m365Facts: { term: string; value: string; code?: boolean }[] = [
-  {
-    term: "Microsoft's change",
-    value: "Basic auth for SMTP AUTH off by default, end of December 2026",
-  },
+/** The short facts beside the settings. Microsoft's change sits in the timeline, server and login in the settings tabs. */
+export const m365Facts: { term: string; value: string }[] = [
   {
     term: "Who is affected",
     value: "Printers, scanners, ERP and business apps, scripts that send with a mailbox password",
   },
-  { term: "Lettr server", value: "smtp.lettr.com, port 587 or 465" },
-  { term: "Login", value: "Username lettr, an API key as the password" },
   { term: "Per message", value: "Up to 50 recipients, up to 50 MB" },
   { term: "Free plan", value: "3,000 emails a month, 100 a day" },
 ];
@@ -126,7 +121,7 @@ export const m365Options = [
     goodFor: "Internal notifications at volume",
   },
   {
-    option: "An SMTP relay service such as Lettr",
+    option: "SMTP relay, like Lettr",
     outside: "Yes",
     change: "New server, username and password",
     need: "DNS records on your sending domain",
@@ -154,18 +149,22 @@ export const m365Steps = [
 
 export const m365Benefits = [
   {
+    art: "card-padlock",
     title: "A login per device",
     body: "Each device has its own API key. Revoke one without touching the rest.",
   },
   {
+    art: "card-shield",
     title: "Keys you can lock down",
     body: "Sending Only keys, limited to your domains and to the IP addresses you list.",
   },
   {
+    art: "card-inbox",
     title: "A log of every message",
     body: "Search by recipient and see whether it was delivered, bounced or suppressed.",
   },
   {
+    art: "card-stamp",
     title: "A free plan that covers most offices",
     body: "3,000 emails a month (100 a day), then $15 for 50,000.",
   },

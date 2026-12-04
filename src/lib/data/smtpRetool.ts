@@ -39,17 +39,12 @@ Body:      HTML, Markdown or plain text`,
   },
 ];
 
+/** The short facts beside the settings. Retool's change sits in the timeline, server and login in the settings tabs. */
 export const retoolFacts: { term: string; value: string }[] = [
-  {
-    term: "Retool's change",
-    value: "Retool Email off on the Free plan from 1 January 2027",
-  },
   {
     term: "Who is affected",
     value: "Free plan apps and workflows that send with Retool Email",
   },
-  { term: "Lettr server", value: "smtp.lettr.com, port 587" },
-  { term: "Login", value: "Username lettr, an API key as the password" },
   { term: "Per message", value: "Up to 50 recipients, up to 50 MB" },
   { term: "Free plan", value: "3,000 emails a month, 100 a day" },
 ];
@@ -83,7 +78,7 @@ export const retoolOptions: {
   lettr?: boolean;
 }[] = [
   {
-    option: "Upgrade to a paid Retool plan",
+    option: "Paid Retool plan",
     sendsFrom: "Retool's sending service",
     need: "A paid plan; up to 120 emails an hour on cloud",
     goodFor: "Teams already paying for Retool with light email",
@@ -101,7 +96,7 @@ export const retoolOptions: {
     goodFor: "Teams already on SendGrid",
   },
   {
-    option: "An SMTP resource such as Lettr",
+    option: "SMTP, like Lettr",
     sendsFrom: "Your domain, through any SMTP relay",
     need: "DNS records on your sending domain",
     goodFor: "Apps and workflows that email customers or many people, on any Retool plan",
@@ -128,18 +123,22 @@ export const retoolSteps = [
 
 export const retoolBenefits = [
   {
+    art: "card-mailbox",
     title: "Your own domain",
     body: "Emails come from your address, with SPF, DKIM and DMARC set up, so replies and reputation stay with you.",
   },
   {
+    art: "card-inbox",
     title: "A log of every message",
     body: "Search by recipient and see whether it was delivered, bounced or suppressed.",
   },
   {
+    art: "card-padlock",
     title: "A key per app",
     body: "Give each Retool resource its own API key and revoke one without touching the others.",
   },
   {
+    art: "card-stamp",
     title: "A free plan for internal tools",
     body: "3,000 emails a month (100 a day), then $15 for 50,000 with no daily limit.",
   },

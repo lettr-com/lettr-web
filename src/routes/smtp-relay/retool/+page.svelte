@@ -6,6 +6,7 @@
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
 	import SmtpResourcePreview from '$lib/components/SmtpResourcePreview.svelte';
 	import Art from '$lib/components/home/Art.svelte';
+	import PointCards from '$lib/components/home/PointCards.svelte';
 	import {
 		lastChecked,
 		retoolBenefits,
@@ -107,46 +108,39 @@
 	</div>
 </section>
 
-<!-- The art alone on plum, full width of the page, centred with room around it. -->
-<div class="flex justify-center bg-plum px-4 py-12 select-none sm:px-10 sm:py-16 md:py-24" role="img" aria-label="An SMTP resource form filled in with host smtp.lettr.com, port 587 and username lettr: the connection test succeeds, and a query that sent with Retool Email switches to the Lettr resource and sends" data-markdown="skip">
+<!-- The art alone on plum, edge to edge of the page frame, centred with room around it. -->
+<div class="-mx-6 flex justify-center bg-plum px-4 py-12 select-none sm:px-10 sm:py-16 md:py-24" role="img" aria-label="An SMTP resource form filled in with host smtp.lettr.com, port 587 and username lettr: the connection test succeeds, and a query that sent with Retool Email switches to the Lettr resource and sends" data-markdown="skip">
 	<div class="w-full max-w-[560px]" aria-hidden="true"><SmtpResourcePreview /></div>
 </div>
 
-<!-- The settings and the facts side by side, like /smtp-relay/microsoft-365/. -->
-<div class="mt-16 grid grid-cols-1 gap-2 md:mt-24 md:grid-cols-12">
-	<section aria-labelledby="settings-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
+<!-- One dark block: the settings to copy, and the three facts nothing else on the page says at a glance. -->
+<section aria-labelledby="settings-heading" class="mt-16 grid grid-cols-1 gap-10 bg-surface p-6 md:mt-24 md:grid-cols-12 md:gap-10 md:p-10">
+	<div class="flex min-w-0 flex-col gap-6 md:col-span-7">
 		<h2 id="settings-heading" class="type-h3 m-0 text-white">Add Lettr as an SMTP resource.</h2>
-		<div class="flex min-w-0 flex-1 items-center">
-			<div class="w-full min-w-0">
-				<CodeSwitcher tabs={data.retoolTabs} label="Retool SMTP settings" />
+		<CodeSwitcher tabs={data.retoolTabs} label="Retool SMTP settings" />
+		<p class="m-0 text-sm text-white/60">Retool's SMTP form has no TLS switch. Use port 587 and click Test connection before you save.</p>
+	</div>
+	<dl class="m-0 flex flex-col self-center md:col-span-5">
+		{#each retoolFacts as fact (fact.term)}
+			<div class="flex flex-col gap-1 border-t border-white/10 py-5 first:border-t-0 first:pt-0 last:pb-0">
+				<dt class="text-sm text-white/60">{fact.term}</dt>
+				<dd class="m-0 text-base text-white">{fact.value}</dd>
 			</div>
-		</div>
-		<p class="m-0 pr-6 text-sm text-white/60 md:pr-8">
-			Retool's SMTP form has no TLS switch. Use port 587 and click Test connection before you save.
-		</p>
-	</section>
-	<section aria-labelledby="facts-heading" class="flex flex-col gap-6 bg-white p-6 md:col-span-5 md:p-8">
-		<h2 id="facts-heading" class="type-h3 m-0 text-surface">At a glance.</h2>
-		<table class="w-full border-collapse text-left text-sm">
-			<tbody>
-				{#each retoolFacts as fact (fact.term)}
-					<tr class="border-t border-hairline first:border-t-0">
-						<th scope="row" class="w-[120px] py-3 pr-4 align-top font-normal text-subtle">{fact.term}</th>
-						<td class="py-3 align-top text-surface">{fact.value}</td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</section>
-</div>
+		{/each}
+	</dl>
+</section>
 
-<!-- Three dated cards in a row from xl (stacked below, where a third of the width can't hold the dates), built like the Microsoft 365 timeline: the date leads every card at the same
-     height, the change is the main line, and what it means sits at the bottom edge. 1 January is plum. -->
+<!-- Two dated cards side by side, then paid plans across the full width, built like the Microsoft 365 timeline: the
+     date leads every card, the change is the main line, and what it means sits at the bottom edge. 1 January is plum. -->
 <section aria-labelledby="timeline-heading" class="section-y flex flex-col gap-10">
 	<h2 id="timeline-heading" class="type-h2 m-0 text-surface">What is Retool changing, and when?</h2>
-	<ol class="m-0 grid list-none gap-2 p-0 xl:grid-cols-3">
-		{#each retoolTimeline as step (step.when)}
-			<li class="flex flex-col gap-4 p-6 md:p-8 xl:min-h-[280px] xl:p-10 {step.now ? 'bg-plum' : 'bg-white'}">
+	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-2">
+		{#each retoolTimeline as step, i (step.when)}
+			<li
+				class="flex flex-col gap-4 p-6 md:p-8 lg:p-10 {i === retoolTimeline.length - 1 ? 'md:col-span-2' : 'md:min-h-[280px]'} {step.now
+					? 'bg-plum'
+					: 'bg-white'}"
+			>
 				<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 					<h3 class="type-h3 m-0 {step.now ? 'text-white' : 'text-primary'}">{step.when}</h3>
 					{#if step.now}
@@ -187,7 +181,7 @@
 			<tbody class="block md:table-row-group">
 				{#each retoolOptions as row (row.option)}
 					<tr class="block border-t border-hairline px-6 py-5 align-top first:border-t-0 md:table-row md:px-0 md:py-0 md:first:border-t {row.lettr ? 'bg-primary-soft' : ''}">
-						<th scope="row" class="block pb-3 text-base font-normal text-surface md:table-cell md:px-6 md:py-4">{row.option}</th>
+						<th scope="row" class="block pb-3 text-base font-semibold text-surface md:table-cell md:px-6 md:py-4 md:whitespace-nowrap">{row.option}</th>
 						{#each [{ label: 'Sends from', value: row.sendsFrom }, { label: 'What you need', value: row.need }, { label: 'Good for', value: row.goodFor }] as cell, i (cell.label)}
 							<td class="block py-1 text-sm leading-[1.5] text-subtle md:table-cell md:px-4 md:py-4 {i === 2 ? 'md:pr-6' : ''}">
 								<span class="text-surface md:hidden">{cell.label}: </span>{cell.value}
@@ -217,7 +211,7 @@
 
 <section aria-labelledby="get-heading" class="section-y flex flex-col gap-10">
 	<h2 id="get-heading" class="type-h2 m-0 text-surface">What do you get with Lettr?</h2>
-	{@render factGrid(retoolBenefits)}
+	<PointCards cards={retoolBenefits} columns={4} label="What you get with Lettr" padded={false} />
 </section>
 
 <section aria-labelledby="know-heading" class="section-y flex flex-col gap-10">
