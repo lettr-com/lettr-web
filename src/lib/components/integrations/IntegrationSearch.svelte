@@ -7,9 +7,13 @@
 		value: string;
 		/** Id of the element the results render into, for aria-controls. */
 		controls: string;
+		/** lg: the hero search, as tall as a large button. md: a compact bar. */
+		size?: 'md' | 'lg';
 	}
 
-	let { value = $bindable(), controls }: Props = $props();
+	let { value = $bindable(), controls, size = 'md' }: Props = $props();
+
+	const isLarge = $derived(size === 'lg');
 
 	let input: HTMLInputElement | undefined = $state();
 
@@ -39,11 +43,11 @@
 	});
 </script>
 
-<div class="relative w-full md:w-72" role="search" data-markdown="skip">
+<div class="relative w-full {isLarge ? '' : 'md:w-72'}" role="search" data-markdown="skip">
 	<label for="integration-search" class="sr-only">Search integrations</label>
 	<MagnifyingGlassIcon
-		size={16}
-		class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-subtle"
+		size={isLarge ? 22 : 16}
+		class="pointer-events-none absolute top-1/2 -translate-y-1/2 text-subtle {isLarge ? 'left-5 sm:left-6' : 'left-3'}"
 		aria-hidden="true"
 	/>
 	<input
@@ -56,20 +60,20 @@
 		spellcheck="false"
 		aria-controls={controls}
 		onkeydown={onKeydown}
-		class="h-10 w-full border border-border bg-white pr-10 pl-9 text-sm text-surface placeholder:text-subtle focus-visible:border-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 [&::-webkit-search-cancel-button]:appearance-none"
+		class="w-full border border-border bg-white text-surface placeholder:text-subtle {isLarge ? 'h-17 pr-14 pl-14 text-lg sm:h-19 sm:pl-16' : 'h-10 pr-10 pl-9 text-sm'} focus-visible:border-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 [&::-webkit-search-cancel-button]:appearance-none"
 	/>
 	{#if value}
 		<button
 			type="button"
 			onclick={clear}
-			class="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 items-center justify-center text-subtle transition-colors hover:text-surface focus-visible:outline-2 focus-visible:outline-surface"
+			class="absolute top-1/2 flex -translate-y-1/2 {isLarge ? 'right-3 size-11' : 'right-1 size-8'} items-center justify-center text-subtle transition-colors hover:text-surface focus-visible:outline-2 focus-visible:outline-surface"
 			aria-label="Clear search"
 		>
-			<XIcon size={14} aria-hidden="true" />
+			<XIcon size={isLarge ? 18 : 14} aria-hidden="true" />
 		</button>
 	{:else}
 		<kbd
-			class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 border border-border px-1.5 font-code text-caption leading-5 text-subtle md:block"
+			class="pointer-events-none absolute top-1/2 hidden -translate-y-1/2 border {isLarge ? 'right-5 sm:right-6' : 'right-3'} border-border px-1.5 font-code text-caption leading-5 text-subtle md:block"
 			aria-hidden="true">/</kbd
 		>
 	{/if}
