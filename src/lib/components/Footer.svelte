@@ -80,7 +80,6 @@
 				{ label: 'SMTP Relay', href: '/smtp-relay/' },
 				{ label: 'Inbound Email API', href: '/inbound-email-api/' },
 				{ label: 'Laravel', href: '/laravel/' },
-				{ label: 'Email Channel', href: '/channels/email/' },
 				{ label: 'MCP Server', href: '/platform/mcp/' }
 			]
 		},

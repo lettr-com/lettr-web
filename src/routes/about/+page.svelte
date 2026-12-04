@@ -83,9 +83,9 @@
 				'Product and marketing change templates and send campaigns themselves, without a developer ticket.'
 		},
 		{
-			title: 'Your data stays in the EU.',
+			title: 'Account data stored in the EU.',
 			description:
-				'Every plan runs on EU-hosted infrastructure, including the free one, so your data stays under EU jurisdiction.'
+				'Your team, settings, billing contacts and usage are stored in the EU on every plan, including the free one. The security page lists who else processes your data.'
 		}
 	];
 

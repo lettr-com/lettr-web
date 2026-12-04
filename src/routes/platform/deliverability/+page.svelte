@@ -6,7 +6,7 @@
 	import ListChecksIcon from 'phosphor-svelte/lib/ListChecksIcon';
 	import LockKeyIcon from 'phosphor-svelte/lib/LockKeyIcon';
 	import FeaturePageLayout from '$lib/components/FeaturePageLayout.svelte';
-	import { ecomailOrganizations, emailInfraYears } from '$lib/data/company';
+	import { emailInfraYears } from '$lib/data/company';
 
 	const scorePercentage = 99.9;
 	const circumference = 2 * Math.PI * 80;
@@ -57,15 +57,15 @@
 		},
 		{
 			icon: ChartLineUpIcon,
-			title: 'DMARC Monitoring',
+			title: 'Suppressed email analytics',
 			description:
-				'Receive and parse DMARC aggregate reports. See who is sending email on your behalf and detect unauthorized senders.'
+				'See every suppressed email in your analytics, so you know which addresses stopped receiving mail and when.'
 		},
 		{
 			icon: HardDrivesIcon,
 			title: 'Dedicated IPs',
 			description:
-				'Get your own dedicated sending IP with full reputation control. Warm up automatically and monitor your sender score over time.'
+				'Get your own dedicated sending IP on Business and Enterprise. We warm it up with you on request.'
 		},
 		{
 			icon: ProhibitIcon,
@@ -75,9 +75,9 @@
 		},
 		{
 			icon: ListChecksIcon,
-			title: 'Blocklist Monitoring',
+			title: 'TLS where supported',
 			description:
-				'Continuous monitoring across major blocklists. Get alerted immediately if your sending IPs or domains appear on any blocklist.'
+				'Email goes out over TLS whenever the receiving server supports it, which is almost every server.'
 		},
 		{
 			icon: LockKeyIcon,
@@ -93,7 +93,7 @@
 	seoTitle="Email Deliverability – Authentication Set Up for You"
 	metaDescription="Enterprise-grade email deliverability from {emailInfraYears} years of infrastructure: guided DNS setup, DMARC monitoring, dedicated IPs, and custom tracking domains."
 	label="DELIVERABILITY"
-	description="Enterprise-grade infrastructure backed by {emailInfraYears} years of Ecomail operations. Guided DNS setup, dedicated IPs, and first-party domain control from day one."
+	description="Built by the team behind Ecomail, sending email for {emailInfraYears} years. Guided DNS setup, dedicated IPs, and first-party domain control from day one."
 	related={[
 		{ href: '/email-api/', label: 'Transactional Email', description: 'Send via REST API and SMTP, billed per email.' },
 		{ href: '/platform/analytics/', label: 'Analytics & Logs', description: 'Delivery metrics, searchable logs, and webhooks.' },
@@ -146,7 +146,7 @@
 						<p class="text-xs font-medium tracking-wider text-muted uppercase">Deliverability Score</p>
 						<p class="mt-2 font-heading text-2xl text-surface">Inbox Placement</p>
 						<p class="mt-2 text-sm leading-relaxed text-muted">
-							Based on authentication, reputation, and infrastructure health. Backed by the same infrastructure serving {ecomailOrganizations} organizations for {emailInfraYears} years.
+							Based on authentication, reputation, and infrastructure health.
 						</p>
 						<div class="mt-4 flex flex-wrap justify-center gap-4 sm:justify-start">
 							<div class="flex items-center gap-1.5">

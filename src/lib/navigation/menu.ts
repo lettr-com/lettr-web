@@ -116,11 +116,6 @@ const productMenu: NavMenu = {
           description: "Lettr in Claude and Cursor",
           href: "/platform/mcp/",
         },
-        {
-          label: "Multi-region sending",
-          description: "Nearest data center",
-          href: "/channels/email/",
-        },
       ],
     },
   ],
