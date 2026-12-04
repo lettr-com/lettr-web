@@ -8,10 +8,6 @@
 	import FeaturePageLayout from '$lib/components/FeaturePageLayout.svelte';
 	import { emailInfraYears } from '$lib/data/company';
 
-	const scorePercentage = 99.9;
-	const circumference = 2 * Math.PI * 80;
-	const dashOffset = circumference - (scorePercentage / 100) * circumference;
-
 	const dnsRecords = [
 		{
 			type: 'DKIM',
@@ -28,7 +24,7 @@
 		{
 			type: 'DMARC',
 			record: '_dmarc.yourapp.com',
-			value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@lettr.com',
+			value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@yourapp.com',
 			status: 'verified'
 		},
 		{
@@ -37,15 +33,6 @@
 			value: 'tracking.lettr.com',
 			status: 'pending'
 		}
-	];
-
-	const blocklists = [
-		{ name: 'Spamhaus ZEN', status: 'clean' },
-		{ name: 'Barracuda BRBL', status: 'clean' },
-		{ name: 'SpamCop', status: 'clean' },
-		{ name: 'SORBS', status: 'clean' },
-		{ name: 'UCEProtect L1', status: 'clean' },
-		{ name: 'Invaluement', status: 'clean' }
 	];
 
 	const features = [
@@ -77,7 +64,7 @@
 			icon: ListChecksIcon,
 			title: 'TLS where supported',
 			description:
-				'Email goes out over TLS whenever the receiving server supports it, which is almost every server.'
+				'Email goes out over TLS whenever the receiving server supports it.'
 		},
 		{
 			icon: LockKeyIcon,
@@ -91,7 +78,7 @@
 <FeaturePageLayout
 	title="Deliverability"
 	seoTitle="Email Deliverability – Authentication Set Up for You"
-	metaDescription="Enterprise-grade email deliverability from {emailInfraYears} years of infrastructure: guided DNS setup, DMARC monitoring, dedicated IPs, and custom tracking domains."
+	metaDescription="Email deliverability set up for you: guided SPF, DKIM and DMARC, automatic suppression, dedicated IPs with warm-up on request, and custom tracking domains."
 	label="DELIVERABILITY"
 	description="Built by the team behind Ecomail, sending email for {emailInfraYears} years. Guided DNS setup, dedicated IPs, and first-party domain control from day one."
 	related={[
@@ -106,69 +93,8 @@
 	{/snippet}
 
 	{#snippet children()}
-		<!-- Deliverability Score -->
-		<div class="mx-auto max-w-3xl">
-			<div class="border border-border/50 bg-white p-8 md:p-12">
-				<div class="flex flex-col items-center gap-8 sm:flex-row sm:gap-12">
-					<div class="shrink-0">
-						<svg width="180" height="180" viewBox="0 0 200 200" class="block">
-							<!-- Background circle -->
-							<circle
-								cx="100"
-								cy="100"
-								r="80"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="6"
-								class="text-border/20"
-							/>
-							<!-- Score arc -->
-							<circle
-								cx="100"
-								cy="100"
-								r="80"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="6"
-								stroke-linecap="round"
-								stroke-dasharray={circumference}
-								stroke-dashoffset={dashOffset}
-								transform="rotate(-90 100 100)"
-								class="text-primary"
-							/>
-							<!-- Score text -->
-							<text x="100" y="96" text-anchor="middle" dominant-baseline="central" class="fill-surface font-heading text-[2.75rem]">
-								{scorePercentage}%
-							</text>
-						</svg>
-					</div>
-					<div class="text-center sm:text-left">
-						<p class="text-xs font-medium tracking-wider text-muted uppercase">Deliverability Score</p>
-						<p class="mt-2 font-heading text-2xl text-surface">Inbox Placement</p>
-						<p class="mt-2 text-sm leading-relaxed text-muted">
-							Based on authentication, reputation, and infrastructure health.
-						</p>
-						<div class="mt-4 flex flex-wrap justify-center gap-4 sm:justify-start">
-							<div class="flex items-center gap-1.5">
-								<div class="h-1.5 w-1.5 rounded-full bg-green-500"></div>
-								<span class="text-xs text-muted">SPF verified</span>
-							</div>
-							<div class="flex items-center gap-1.5">
-								<div class="h-1.5 w-1.5 rounded-full bg-green-500"></div>
-								<span class="text-xs text-muted">DKIM verified</span>
-							</div>
-							<div class="flex items-center gap-1.5">
-								<div class="h-1.5 w-1.5 rounded-full bg-green-500"></div>
-								<span class="text-xs text-muted">DMARC pass</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
 		<!-- DNS Setup Card -->
-		<div class="mx-auto mt-20 max-w-3xl md:mt-28">
+		<div class="mx-auto max-w-3xl">
 			<h2 class="mb-3 text-center">DNS authentication</h2>
 			<p class="mx-auto mb-8 max-w-lg text-center text-body text-muted">
 				All your email authentication records in one place. Guided setup with real-time verification.
@@ -202,25 +128,6 @@
 						</div>
 					{/each}
 				</div>
-			</div>
-		</div>
-
-		<!-- Blocklist Monitor -->
-		<div class="mx-auto mt-20 max-w-3xl md:mt-28">
-			<h2 class="mb-3 text-center">Blocklist monitoring</h2>
-			<p class="mx-auto mb-8 max-w-lg text-center text-body text-muted">
-				Continuous scanning across major blocklists. Get alerted the moment something changes.
-			</p>
-			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{#each blocklists as list}
-					<div class="flex items-center justify-between border border-border/50 bg-white px-5 py-4">
-						<span class="text-sm font-medium text-surface">{list.name}</span>
-						<div class="flex items-center gap-1.5">
-							<div class="h-2 w-2 bg-green-500"></div>
-							<span class="text-xs font-medium text-green-600 capitalize">{list.status}</span>
-						</div>
-					</div>
-				{/each}
 			</div>
 		</div>
 

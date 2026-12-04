@@ -165,9 +165,8 @@
 
 	<Paragraph>
 		Alerts fire when your API error rate jumps, and sending domains get a daily DNS check, by email
-		or webhook. Marketing audiences and campaigns sit in the same account, and campaigns go through
-		their own queue, so password resets never wait behind a newsletter; sending each kind from its
-		own subdomain keeps domain reputation apart. Typed SDKs cover PHP and Laravel, Node.js, Go, Java,
+		or webhook. Marketing audiences and campaigns sit in the same account, and sending each kind
+		from its own subdomain keeps domain reputation apart. Typed SDKs cover PHP and Laravel, Node.js, Go, Java,
 		and Rust, and an MCP server lets teams manage templates and sending straight from AI assistants.
 		Account data is stored in the EU, and the <a href="/security/">security page</a> lists every
 		subprocessor.

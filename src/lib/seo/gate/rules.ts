@@ -36,7 +36,6 @@ export const PRODUCT_PATHS = [
   "/platform/deliverability/",
   "/platform/mcp/",
   "/platform/multilingual-campaigns/",
-  "/channels/email/",
 ];
 
 /** Product pages that must also lead on to the docs and a comparison. */

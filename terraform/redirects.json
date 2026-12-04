@@ -5,6 +5,7 @@
   "/blog/introducing-audiences-and-campaigns/": "/blog/introducing-lettr-marketing-audiences-and-campaigns/",
   "/blog/lettr-best-practices/": "/blog/onboarding-email-best-practices/",
   "/blog/lettr-mcp-server-77-tools/": "/blog/lettr-mcp-server-tools/",
+  "/channels/email/": "/platform/deliverability/",
   "/email-api/laravel/": "/laravel/",
   "/email-api/mcp/": "/platform/mcp/",
   "/email-api/sync/": "/",

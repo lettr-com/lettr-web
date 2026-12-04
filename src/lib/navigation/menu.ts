@@ -126,7 +126,6 @@ const productMenu: NavMenu = {
     "/free-email-api/",
     "/email-marketing/",
     "/platform/",
-    "/channels/",
   ],
 };
 
