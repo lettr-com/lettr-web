@@ -355,9 +355,9 @@ Receiving server: 250 2.0.0 OK`;
 	</Paragraph>
 
 	<Paragraph>
-		Lettr surfaces every step in <a href="/platform/analytics/">delivery logs and analytics</a>, on a
-		multi-region <a href="/channels/email/">email channel</a> built for it, so DKIM alignment and
-		feedback-loop handling are not something to run yourself.
+		Lettr surfaces every step in <a href="/platform/analytics/">delivery logs and analytics</a> and
+		takes care of <a href="/platform/deliverability/">DKIM alignment and feedback-loop handling</a>,
+		so they are not something to run yourself.
 		<a href="https://app.lettr.com/register">Create a free account</a> to send on it.
 	</Paragraph>
 </BlogPost>

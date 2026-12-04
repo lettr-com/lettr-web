@@ -164,7 +164,6 @@ export const comparisonRows: {
   { feature: "Team members", values: [true, true, true, true] },
   { feature: "Dedicated IPs", values: [false, false, "Add-on", true] },
   { feature: "Priority support", values: [false, false, true, true] },
-  { feature: "SLA guarantee", values: [false, false, false, true] },
 ];
 
 // ---- Marketing ----
@@ -203,7 +202,7 @@ export interface ComparisonGroup {
   rows: CompareRow[];
 }
 
-const teamFeatures = ["Team members", "Dedicated IPs", "Priority support", "SLA guarantee"];
+const teamFeatures = ["Team members", "Dedicated IPs", "Priority support"];
 const row = (feature: string): CompareRow => {
   const found = comparisonRows.find((r) => r.feature === feature);
   if (!found) throw new Error(`No comparison row for ${feature}`);
@@ -242,8 +241,6 @@ export const comparisonGroups: ComparisonGroup[] = [
       row("Priority support"),
       { feature: "Dedicated account manager", values: [false, false, true, true] },
       { feature: "Deliverability consultation", values: [false, false, true, true] },
-      { feature: "SSO / SAML", values: [false, false, false, true] },
-      row("SLA guarantee"),
     ],
   },
 ];

@@ -178,8 +178,9 @@
 		</FaqItem>
 
 		<FaqItem question="Where does Lettr host its data?">
-			<strong>Lettr runs on EU-hosted infrastructure.</strong> EU data processing was one of Zaptime's
-			requirements, and it ruled out the other transactional email API the team tested.
+			<strong>Account data is stored in the EU.</strong> EU data processing was one of Zaptime's
+			requirements, and it ruled out the other transactional email API the team tested. The
+			<a href="/security/">security page</a> lists every subprocessor and where it can process data.
 		</FaqItem>
 	</Faq>
 

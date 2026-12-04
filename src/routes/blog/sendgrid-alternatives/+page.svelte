@@ -148,12 +148,12 @@
 	<Heading level={3}>Key features</Heading>
 
 	<Paragraph>
-		<a href="/platform/deliverability/">Deliverability in Lettr</a> is treated as infrastructure
-		rather than an add-on, as Lettr runs on the proven sending systems of
-		<a href="https://ecomail.cz/">Ecomail</a>, its sister company and major Central European
-		emailing platform. Lettr walks you through SPF, DKIM, and DMARC with real-time validation,
-		suppresses bounces and complaints automatically, and monitors six major blocklists so you hear
-		about a listing before your customers do. Dedicated IPs come with automatic warm-up.
+		<a href="/platform/deliverability/">Deliverability in Lettr</a> is part of the product rather
+		than an add-on. Lettr is built by the team behind <a href="https://ecomail.cz/">Ecomail</a>, a
+		Central European emailing platform running since 2014. It walks you through SPF, DKIM, and DMARC
+		with real-time validation, suppresses bounces and complaints automatically, and shows suppressed
+		emails in its analytics. Dedicated IPs are available on Business and Enterprise, with warm-up on
+		request.
 	</Paragraph>
 
 	<Paragraph>
@@ -164,11 +164,12 @@
 	</Paragraph>
 
 	<Paragraph>
-		Alerting is real time, firing when bounce rates jump or a domain lands on a blocklist.
-		Marketing Audiences and Campaigns sit in the same account, on their own sending streams, so a
-		campaign that draws complaints leaves password reset reputation alone. Typed SDKs cover PHP and
-		Laravel, Node.js, Go, Java, and Rust, and an MCP server lets teams manage templates and sending
-		straight from AI assistants. The whole platform is EU-hosted, and GDPR and CCPA compliant.
+		Alerts fire when your API error rate jumps, and sending domains get a daily DNS check, by email
+		or webhook. Marketing audiences and campaigns sit in the same account, and sending each kind
+		from its own subdomain keeps domain reputation apart. Typed SDKs cover PHP and Laravel, Node.js, Go, Java,
+		and Rust, and an MCP server lets teams manage templates and sending straight from AI assistants.
+		Account data is stored in the EU, and the <a href="/security/">security page</a> lists every
+		subprocessor.
 	</Paragraph>
 
 	<Heading level={3}>Pricing</Heading>

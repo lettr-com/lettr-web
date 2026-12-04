@@ -6,11 +6,7 @@
 	import ListChecksIcon from 'phosphor-svelte/lib/ListChecksIcon';
 	import LockKeyIcon from 'phosphor-svelte/lib/LockKeyIcon';
 	import FeaturePageLayout from '$lib/components/FeaturePageLayout.svelte';
-	import { ecomailOrganizations, emailInfraYears } from '$lib/data/company';
-
-	const scorePercentage = 99.9;
-	const circumference = 2 * Math.PI * 80;
-	const dashOffset = circumference - (scorePercentage / 100) * circumference;
+	import { emailInfraYears } from '$lib/data/company';
 
 	const dnsRecords = [
 		{
@@ -28,7 +24,7 @@
 		{
 			type: 'DMARC',
 			record: '_dmarc.yourapp.com',
-			value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@lettr.com',
+			value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@yourapp.com',
 			status: 'verified'
 		},
 		{
@@ -37,15 +33,6 @@
 			value: 'tracking.lettr.com',
 			status: 'pending'
 		}
-	];
-
-	const blocklists = [
-		{ name: 'Spamhaus ZEN', status: 'clean' },
-		{ name: 'Barracuda BRBL', status: 'clean' },
-		{ name: 'SpamCop', status: 'clean' },
-		{ name: 'SORBS', status: 'clean' },
-		{ name: 'UCEProtect L1', status: 'clean' },
-		{ name: 'Invaluement', status: 'clean' }
 	];
 
 	const features = [
@@ -57,15 +44,15 @@
 		},
 		{
 			icon: ChartLineUpIcon,
-			title: 'DMARC Monitoring',
+			title: 'Suppressed email analytics',
 			description:
-				'Receive and parse DMARC aggregate reports. See who is sending email on your behalf and detect unauthorized senders.'
+				'See every suppressed email in your analytics, so you know which addresses stopped receiving mail and when.'
 		},
 		{
 			icon: HardDrivesIcon,
 			title: 'Dedicated IPs',
 			description:
-				'Get your own dedicated sending IP with full reputation control. Warm up automatically and monitor your sender score over time.'
+				'Get your own dedicated sending IP on Business and Enterprise. We warm it up with you on request.'
 		},
 		{
 			icon: ProhibitIcon,
@@ -75,15 +62,15 @@
 		},
 		{
 			icon: ListChecksIcon,
-			title: 'Blocklist Monitoring',
+			title: 'TLS where supported',
 			description:
-				'Continuous monitoring across major blocklists. Get alerted immediately if your sending IPs or domains appear on any blocklist.'
+				'Email goes out over TLS whenever the receiving server supports it.'
 		},
 		{
 			icon: LockKeyIcon,
 			title: 'First-Party Domain Control',
 			description:
-				'Custom tracking domains and hosted asset domains from day one. Links and open tracking come from your domain, not a third party — rare among competitors at this price point.'
+				'Custom tracking domains and hosted asset domains from day one, so links and open tracking come from your domain, not a shared one.'
 		}
 	];
 </script>
@@ -91,9 +78,9 @@
 <FeaturePageLayout
 	title="Deliverability"
 	seoTitle="Email Deliverability – Authentication Set Up for You"
-	metaDescription="Enterprise-grade email deliverability from {emailInfraYears} years of infrastructure: guided DNS setup, DMARC monitoring, dedicated IPs, and custom tracking domains."
+	metaDescription="Email deliverability set up for you: guided SPF, DKIM and DMARC, automatic suppression, dedicated IPs with warm-up on request, and custom tracking domains."
 	label="DELIVERABILITY"
-	description="Enterprise-grade infrastructure backed by {emailInfraYears} years of Ecomail operations. Guided DNS setup, dedicated IPs, and first-party domain control from day one."
+	description="Built by the team behind Ecomail, sending email for {emailInfraYears} years. Guided DNS setup, dedicated IPs, and first-party domain control from day one."
 	related={[
 		{ href: '/email-api/', label: 'Transactional Email', description: 'Send via REST API and SMTP, billed per email.' },
 		{ href: '/platform/analytics/', label: 'Analytics & Logs', description: 'Delivery metrics, searchable logs, and webhooks.' },
@@ -106,69 +93,8 @@
 	{/snippet}
 
 	{#snippet children()}
-		<!-- Deliverability Score -->
-		<div class="mx-auto max-w-3xl">
-			<div class="border border-border/50 bg-white p-8 md:p-12">
-				<div class="flex flex-col items-center gap-8 sm:flex-row sm:gap-12">
-					<div class="shrink-0">
-						<svg width="180" height="180" viewBox="0 0 200 200" class="block">
-							<!-- Background circle -->
-							<circle
-								cx="100"
-								cy="100"
-								r="80"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="6"
-								class="text-border/20"
-							/>
-							<!-- Score arc -->
-							<circle
-								cx="100"
-								cy="100"
-								r="80"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="6"
-								stroke-linecap="round"
-								stroke-dasharray={circumference}
-								stroke-dashoffset={dashOffset}
-								transform="rotate(-90 100 100)"
-								class="text-primary"
-							/>
-							<!-- Score text -->
-							<text x="100" y="96" text-anchor="middle" dominant-baseline="central" class="fill-surface font-heading text-[2.75rem]">
-								{scorePercentage}%
-							</text>
-						</svg>
-					</div>
-					<div class="text-center sm:text-left">
-						<p class="text-xs font-medium tracking-wider text-muted uppercase">Deliverability Score</p>
-						<p class="mt-2 font-heading text-2xl text-surface">Inbox Placement</p>
-						<p class="mt-2 text-sm leading-relaxed text-muted">
-							Based on authentication, reputation, and infrastructure health. Backed by the same infrastructure serving {ecomailOrganizations} organizations for {emailInfraYears} years.
-						</p>
-						<div class="mt-4 flex flex-wrap justify-center gap-4 sm:justify-start">
-							<div class="flex items-center gap-1.5">
-								<div class="h-1.5 w-1.5 rounded-full bg-green-500"></div>
-								<span class="text-xs text-muted">SPF verified</span>
-							</div>
-							<div class="flex items-center gap-1.5">
-								<div class="h-1.5 w-1.5 rounded-full bg-green-500"></div>
-								<span class="text-xs text-muted">DKIM verified</span>
-							</div>
-							<div class="flex items-center gap-1.5">
-								<div class="h-1.5 w-1.5 rounded-full bg-green-500"></div>
-								<span class="text-xs text-muted">DMARC pass</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
 		<!-- DNS Setup Card -->
-		<div class="mx-auto mt-20 max-w-3xl md:mt-28">
+		<div class="mx-auto max-w-3xl">
 			<h2 class="mb-3 text-center">DNS authentication</h2>
 			<p class="mx-auto mb-8 max-w-lg text-center text-body text-muted">
 				All your email authentication records in one place. Guided setup with real-time verification.
@@ -202,25 +128,6 @@
 						</div>
 					{/each}
 				</div>
-			</div>
-		</div>
-
-		<!-- Blocklist Monitor -->
-		<div class="mx-auto mt-20 max-w-3xl md:mt-28">
-			<h2 class="mb-3 text-center">Blocklist monitoring</h2>
-			<p class="mx-auto mb-8 max-w-lg text-center text-body text-muted">
-				Continuous scanning across major blocklists. Get alerted the moment something changes.
-			</p>
-			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{#each blocklists as list}
-					<div class="flex items-center justify-between border border-border/50 bg-white px-5 py-4">
-						<span class="text-sm font-medium text-surface">{list.name}</span>
-						<div class="flex items-center gap-1.5">
-							<div class="h-2 w-2 bg-green-500"></div>
-							<span class="text-xs font-medium text-green-600 capitalize">{list.status}</span>
-						</div>
-					</div>
-				{/each}
 			</div>
 		</div>
 

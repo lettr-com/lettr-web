@@ -72,7 +72,7 @@ export function salesPromptFor(pathname: string): SalesPrompt {
   if (path === "/pricing/") {
     return {
       question: "Sending at enterprise volume?",
-      answer: "Ask about dedicated IPs and an SLA.",
+      answer: "Ask about dedicated IPs and volume pricing.",
       short: "Sending at enterprise volume?",
     };
   }

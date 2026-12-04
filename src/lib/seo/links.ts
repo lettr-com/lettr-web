@@ -217,9 +217,4 @@ export const setupLinks: Record<string, SetupLink[]> = {
     ),
     term("email-localization", "Email localization, defined", "Beyond translation."),
   ],
-  "/channels/email/": [
-    quickstart.intro,
-    quickstart.api,
-    post("the-journey-of-an-email", "The journey of an email", "From API call to inbox."),
-  ],
 };

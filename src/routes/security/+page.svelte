@@ -219,9 +219,9 @@
 			</p>
 		</div>
 		<div class="flex shrink-0 flex-col gap-3 sm:flex-row">
-			<Button size="md" href="mailto:{securityContact}" onclick={() => trackCta('security_report', 'Email us', `mailto:${securityContact}`, 'secondary')}>Email us</Button>
+			<Button size="lg" href="mailto:{securityContact}" onclick={() => trackCta('security_report', 'Email us', `mailto:${securityContact}`, 'secondary')}>Email us</Button>
 			<Button
-				size="md"
+				size="lg"
 				variant="ghost"
 				href={statusHref}
 				target="_blank"
