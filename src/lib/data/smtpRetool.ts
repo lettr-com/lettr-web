@@ -31,7 +31,7 @@ Password:  your Lettr API key`,
     id: "query",
     label: "Resource query",
     lang: "bash",
-    code: `Resource:  Lettr SMTP
+    code: `Resource:  Lettr
 From:      alerts@yourcompany.com
 To:        {{ table1.selectedRow.email }}
 Subject:   Your request was approved
@@ -117,7 +117,7 @@ export const retoolSteps = [
   },
   {
     title: "In Retool, create a new resource and choose SMTP.",
-    body: "Enter host smtp.lettr.com, port 587, username lettr, and your Lettr API key as the password. Keep the key in a Retool secret or configuration variable.",
+    body: "Name it Lettr. Enter host smtp.lettr.com, port 587, username lettr, and your Lettr API key as the password. Keep the key in a Retool secret or configuration variable.",
   },
   { title: "Click Test connection,", body: "then save the resource." },
   {

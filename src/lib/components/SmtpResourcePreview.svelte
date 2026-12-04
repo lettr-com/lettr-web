@@ -139,7 +139,7 @@
 	<div class="flex items-center justify-between gap-3 bg-surface px-4 py-3 text-white">
 		<div class="flex min-w-0 items-center gap-2.5">
 			<PlugsConnectedIcon size={20} weight="regular" class="shrink-0" />
-			<span class="truncate text-sm">Lettr SMTP</span>
+			<span class="truncate text-sm">Lettr</span>
 		</div>
 		<span class="flex shrink-0 items-center gap-1.5 text-xs text-white/70">
 			<span class="size-1.5 {isConnected ? 'bg-green' : 'bg-white/40'}"></span>
@@ -187,7 +187,7 @@
 			{#if phase === 'switched'}
 				<CheckCircleIcon size={16} weight="fill" class="mt-0.5 shrink-0 text-live" />
 				<span class="min-w-0">
-					Resource: <span class="font-code">Lettr SMTP</span>
+					Resource: <span class="font-code">Lettr</span>
 					<span class="block text-live">Sent to dana@yourcompany.com. Delivered.</span>
 				</span>
 			{:else}
