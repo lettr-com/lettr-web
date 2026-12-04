@@ -4,6 +4,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import CodeSwitcher from '$lib/components/home/CodeSwitcher.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
+	import PrinterSmtpPreview from '$lib/components/PrinterSmtpPreview.svelte';
 	import {
 		affectedDevices,
 		exampleErrors,
@@ -77,9 +78,10 @@
 	)}
 </svelte:head>
 
-<section aria-labelledby="m365-title" class="pt-page pb-10">
-	<div class="flex flex-col items-start gap-6">
-		<h1 id="m365-title" class="m-0 flex max-w-[900px] flex-col items-start type-display text-surface">
+<!-- Copy left, the printer settings art right from lg; the art drops under the copy below that. -->
+<section aria-labelledby="m365-title" class="grid grid-cols-1 items-center gap-12 pt-page pb-10 lg:grid-cols-12 lg:gap-10">
+	<div class="flex flex-col items-start gap-6 lg:col-span-7">
+		<h1 id="m365-title" class="m-0 flex flex-col items-start type-display text-surface">
 			Keep your printers and apps sending
 			<span class="type-accent text-primary">after Microsoft turns off password SMTP.</span>
 		</h1>
@@ -88,7 +90,7 @@
 			apps that log in to smtp.office365.com with a username and password start failing. Point them at Lettr instead: one
 			SMTP login per device, port 587 or 465, and a log of every message.
 		</p>
-		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+		<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
 			<Button size="lg" href={registerHref} onclick={() => trackCta('smtp_m365_hero', 'Create a free SMTP login', registerHref, 'primary')}>
 				Create a free SMTP login
 			</Button>
@@ -97,6 +99,14 @@
 			</Button>
 		</div>
 		<p class="m-0 text-sm text-muted">3,000 emails a month free. No credit card.</p>
+	</div>
+	<div
+		class="w-full max-w-[520px] select-none lg:col-span-5 lg:max-w-none"
+		role="img"
+		aria-label="A printer's scan to email settings: sending through smtp.office365.com fails with error 550 5.7.30, and the same test email goes through after switching the server to smtp.lettr.com"
+		data-markdown="skip"
+	>
+		<div aria-hidden="true"><PrinterSmtpPreview /></div>
 	</div>
 </section>
 
