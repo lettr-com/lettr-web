@@ -293,8 +293,8 @@ export const smtpFaqs: {
   {
     question: "How stable is Lettr's SMTP performance?",
     answer:
-      "Soft bounces are retried automatically, bounces and complaints are suppressed before they hurt your sending, and live status is public on status.lettr.com.",
-    links: [{ label: "Status page", href: "https://status.lettr.com" }],
+      "Soft bounces are retried automatically, bounces and complaints are suppressed before they hurt your sending, and live status is public on uptime.lettr.com.",
+    links: [{ label: "Status page", href: "https://uptime.lettr.com" }],
   },
   {
     question: "Does BCC work over SMTP?",

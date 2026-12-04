@@ -16,7 +16,7 @@ export interface Faq {
 
 export const termsHref = "/terms/";
 export const securityContact = "support@lettr.com";
-export const statusHref = "https://status.lettr.com";
+export const statusHref = "https://uptime.lettr.com";
 
 export const securityFacts: { term: string; value: string }[] = [
   { term: "Account data", value: "Stored in the EU" },
