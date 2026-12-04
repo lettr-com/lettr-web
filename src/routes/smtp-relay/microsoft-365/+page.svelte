@@ -139,23 +139,25 @@
 	</section>
 </div>
 
-<!-- The dated timeline: the end-of-December step is dark, since it's the one the page is written for. -->
+<!-- The dated timeline as a 2x2 grid: the date leads every card at the same height (the tag sits beside it,
+     not above), the change reads as the main line, and what it means sits at the card's bottom edge, so the
+     cards line up however long each text is. The end-of-December card is dark: the page is written for it. -->
 <section aria-labelledby="timeline-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="timeline-heading" class="type-h2 m-0 text-surface">What is Microsoft changing, and when?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Microsoft is retiring password logins for SMTP AUTH in Exchange Online in steps.</p>
 	</div>
-	<ol class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-4">
+	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-2">
 		{#each m365Timeline as step (step.when)}
-			<li class="flex flex-col gap-4 p-6 md:p-8 {step.now ? 'bg-surface' : 'bg-white'}">
-				<div class="flex flex-col gap-2">
+			<li class="flex flex-col gap-4 p-6 sm:min-h-[280px] md:p-10 {step.now ? 'bg-surface' : 'bg-white'}">
+				<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+					<h3 class="type-h3 m-0 {step.now ? 'text-white' : 'text-primary'}">{step.when}</h3>
 					{#if step.now}
-						<span class="self-start bg-primary px-2 py-0.5 text-xs text-white">The big change</span>
+						<span class="bg-primary px-2 py-0.5 text-xs text-white">The big change</span>
 					{/if}
-					<h3 class="type-h5 m-0 {step.now ? 'text-white' : 'text-primary'}">{step.when}</h3>
 				</div>
-				<p class="m-0 text-base leading-[1.6] {step.now ? 'text-white' : 'text-surface'}">{step.change}</p>
-				<p class="m-0 border-t pt-4 text-sm leading-[1.6] {step.now ? 'border-white/15 text-white/70' : 'border-hairline text-subtle'}">
+				<p class="m-0 max-w-[30ch] text-body {step.now ? 'text-white' : 'text-surface'}">{step.change}</p>
+				<p class="m-0 mt-auto max-w-[44ch] pt-6 text-base leading-[1.6] {step.now ? 'text-white/70' : 'text-subtle'}">
 					{step.meaning}
 				</p>
 			</li>
