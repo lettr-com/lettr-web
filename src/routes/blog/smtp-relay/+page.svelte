@@ -238,7 +238,10 @@ SMTP_PASSWORD=lttr_your_api_key_here   # your Lettr API key`;
 		<strong>Legacy CRMs, ERP systems, WordPress and other CMS plugins, and appliances that email
 		alerts</strong> typically expose an SMTP configuration screen and nothing else. Pointing that
 		screen at a managed relay upgrades the deliverability of the whole system without a single line of
-		new code.
+		new code. Systems that log in to Microsoft 365 with a mailbox password are a common case: Microsoft
+		turns that off by default at the end of December 2026. The
+		<a href="/smtp-relay/microsoft-365/">Microsoft 365 SMTP relay guide</a> shows how to move
+		printers, scanners and apps to a relay.
 	</Paragraph>
 
 	<Paragraph>
