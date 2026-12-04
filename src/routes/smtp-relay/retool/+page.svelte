@@ -53,7 +53,7 @@
 </script>
 
 {#snippet factGrid(items: { title: string; body: string }[])}
-	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-4">
+	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-2">
 		{#each items as item (item.title)}
 			<li class="flex flex-col gap-2 bg-white p-6 md:p-8">
 				<h3 class="type-h6 m-0 text-surface">{item.title}</h3>
@@ -143,13 +143,13 @@
 	</section>
 </div>
 
-<!-- Three dated cards in a row, built like the Microsoft 365 timeline: the date leads every card at the same
+<!-- Three dated cards in a row from xl (stacked below, where a third of the width can't hold the dates), built like the Microsoft 365 timeline: the date leads every card at the same
      height, the change is the main line, and what it means sits at the bottom edge. 1 January is plum. -->
 <section aria-labelledby="timeline-heading" class="section-y flex flex-col gap-10">
 	<h2 id="timeline-heading" class="type-h2 m-0 text-surface">What is Retool changing, and when?</h2>
-	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
+	<ol class="m-0 grid list-none gap-2 p-0 xl:grid-cols-3">
 		{#each retoolTimeline as step (step.when)}
-			<li class="flex flex-col gap-4 p-6 sm:min-h-[280px] lg:p-10 {step.now ? 'bg-plum' : 'bg-white'}">
+			<li class="flex flex-col gap-4 p-6 md:p-8 xl:min-h-[280px] xl:p-10 {step.now ? 'bg-plum' : 'bg-white'}">
 				<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 					<h3 class="type-h3 m-0 {step.now ? 'text-white' : 'text-primary'}">{step.when}</h3>
 					{#if step.now}
@@ -210,7 +210,7 @@
 	<h2 id="setup-heading" class="type-h2 m-0 text-surface">How do you set up Lettr in Retool?</h2>
 	<ol class="m-0 flex list-none flex-col bg-white p-0">
 		{#each retoolSteps as step, i (step.title)}
-			<li class="flex gap-6 border-t border-hairline p-6 first:border-t-0 md:gap-8 md:p-8">
+			<li class="flex gap-4 border-t border-hairline p-6 first:border-t-0 sm:gap-6 md:gap-8 md:p-8">
 				<span class="type-h3 w-8 shrink-0 text-primary" aria-hidden="true">{i + 1}</span>
 				<p class="m-0 max-w-measure text-base leading-[1.6] text-subtle"><strong class="font-normal text-surface">{step.title}</strong> {step.body}</p>
 			</li>

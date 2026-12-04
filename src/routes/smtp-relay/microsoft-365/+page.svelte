@@ -56,7 +56,7 @@
 </script>
 
 {#snippet factGrid(items: { title: string; body: string }[], columns: 3 | 4)}
-	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 {columns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}">
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 {columns === 4 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}">
 		{#each items as item (item.title)}
 			<li class="flex flex-col gap-2 bg-white p-6 md:p-8">
 				<h3 class="type-h6 m-0 text-surface">{item.title}</h3>
