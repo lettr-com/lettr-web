@@ -17,6 +17,7 @@ Key facts for context:
 
 - [Email API](https://lettr.com/email-api/): Send transactional and marketing email via REST API: the core integration surface.
 - [SMTP relay](https://lettr.com/smtp-relay/): Standard SMTP interface for apps and frameworks that speak SMTP.
+- [SMTP relay for Microsoft 365](https://lettr.com/smtp-relay/microsoft-365/): Microsoft turns off Basic auth for SMTP AUTH by default at the end of December 2026; how to move printers, scanners and apps that log in with a mailbox password to Lettr's SMTP relay.
 - [Free Email API](https://lettr.com/free-email-api/): Send 3,000 emails/month free, no card required.
 - [Inbound Email API](https://lettr.com/inbound-email-api/): Receive and parse incoming email in your app.
 - [MCP Server](https://lettr.com/platform/mcp/): Manage Lettr from AI assistants: Claude, Cursor, and other MCP clients.
