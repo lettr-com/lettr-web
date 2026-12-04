@@ -70,7 +70,7 @@
 			icon: LockKeyIcon,
 			title: 'First-Party Domain Control',
 			description:
-				'Custom tracking domains and hosted asset domains from day one. Links and open tracking come from your domain, not a third party — rare among competitors at this price point.'
+				'Custom tracking domains and hosted asset domains from day one, so links and open tracking come from your domain, not a shared one.'
 		}
 	];
 </script>
