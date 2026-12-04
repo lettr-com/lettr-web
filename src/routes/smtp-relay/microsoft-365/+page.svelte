@@ -6,6 +6,7 @@
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
 	import PrinterSmtpPreview from '$lib/components/PrinterSmtpPreview.svelte';
 	import Art from '$lib/components/home/Art.svelte';
+	import PointCards from '$lib/components/home/PointCards.svelte';
 	import {
 		affectedDevices,
 		exampleErrors,
@@ -56,7 +57,7 @@
 </script>
 
 {#snippet factGrid(items: { title: string; body: string }[], columns: 3 | 4)}
-	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 {columns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}">
+	<ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 {columns === 4 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}">
 		{#each items as item (item.title)}
 			<li class="flex flex-col gap-2 bg-white p-6 md:p-8">
 				<h3 class="type-h6 m-0 text-surface">{item.title}</h3>
@@ -79,9 +80,9 @@
 	)}
 </svelte:head>
 
-<!-- Copy left, the printer settings art right from lg; the art drops under the copy below that. -->
-<section aria-labelledby="m365-title" class="grid grid-cols-1 items-center gap-12 pt-page pb-10 lg:grid-cols-12 lg:gap-10">
-	<div class="flex flex-col items-start gap-6 lg:col-span-7">
+<!-- The hero is copy only; the art gets its own plum band below, so neither has to squeeze. -->
+<section aria-labelledby="m365-title" class="pt-page pb-16 md:pb-24">
+	<div class="flex flex-col items-start gap-6">
 		<h1 id="m365-title" class="m-0 flex flex-col items-start type-display text-surface">
 			Keep your printers and apps sending
 			<span class="type-accent text-primary">after Microsoft turns off password SMTP.</span>
@@ -101,44 +102,32 @@
 		</div>
 		<p class="m-0 text-sm text-muted">3,000 emails a month free. No credit card.</p>
 	</div>
-	<div
-		class="w-full max-w-[520px] select-none lg:col-span-5 lg:max-w-none"
-		role="img"
-		aria-label="A printer's scan to email settings: sending through smtp.office365.com fails with error 550 5.7.30, and the same test email goes through after switching the server to smtp.lettr.com"
-		data-markdown="skip"
-	>
-		<div aria-hidden="true"><PrinterSmtpPreview /></div>
-	</div>
 </section>
 
-<!-- The settings and the facts side by side, like /smtp-relay/. -->
-<div class="grid grid-cols-1 gap-2 md:grid-cols-12">
-	<section aria-labelledby="settings-heading" class="flex min-w-0 flex-col gap-8 bg-surface py-6 pl-6 md:col-span-7 md:py-8 md:pl-8">
+<!-- The art alone on plum, edge to edge of the page frame, centred with room around it. -->
+<div class="-mx-6 flex justify-center bg-plum px-4 py-12 select-none sm:px-10 sm:py-16 md:py-24" role="img" aria-label="A printer's scan to email settings: sending through smtp.office365.com fails with error 550 5.7.30, and the same test email goes through after switching the server to smtp.lettr.com" data-markdown="skip">
+	<div class="w-full max-w-[560px]" aria-hidden="true"><PrinterSmtpPreview /></div>
+</div>
+
+<!-- One dark block: the settings to copy, and the three facts nothing else on the page says at a glance. -->
+<section aria-labelledby="settings-heading" class="mt-16 grid grid-cols-1 gap-10 bg-surface p-6 md:mt-24 md:grid-cols-12 md:gap-10 md:p-10">
+	<div class="flex min-w-0 flex-col gap-6 md:col-span-7">
 		<h2 id="settings-heading" class="type-h3 m-0 text-white">Point your devices at Lettr.</h2>
-		<div class="flex min-w-0 flex-1 items-center">
-			<div class="w-full min-w-0">
-				<CodeSwitcher tabs={data.m365Tabs} label="SMTP settings" />
-			</div>
-		</div>
-		<p class="m-0 pr-6 text-sm text-white/60 md:pr-8">
+		<CodeSwitcher tabs={data.m365Tabs} label="SMTP settings" />
+		<p class="m-0 text-sm text-white/60">
 			The username is always lettr. The password is an API key you create for that device, so you can revoke one device
 			without touching the others.
 		</p>
-	</section>
-	<section aria-labelledby="facts-heading" class="flex flex-col gap-6 bg-white p-6 md:col-span-5 md:p-8">
-		<h2 id="facts-heading" class="type-h3 m-0 text-surface">At a glance.</h2>
-		<table class="w-full border-collapse text-left text-sm">
-			<tbody>
-				{#each m365Facts as fact (fact.term)}
-					<tr class="border-t border-hairline first:border-t-0">
-						<th scope="row" class="w-[120px] py-3 pr-4 align-top font-normal text-subtle">{fact.term}</th>
-						<td class="py-3 align-top text-surface">{fact.value}</td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</section>
-</div>
+	</div>
+	<dl class="m-0 flex flex-col self-center md:col-span-5">
+		{#each m365Facts as fact (fact.term)}
+			<div class="flex flex-col gap-1 border-t border-white/10 py-5 first:border-t-0 first:pt-0 last:pb-0">
+				<dt class="text-sm text-white/60">{fact.term}</dt>
+				<dd class="m-0 text-base text-white">{fact.value}</dd>
+			</div>
+		{/each}
+	</dl>
+</section>
 
 <!-- The dated timeline as a 2x2 grid: the date leads every card at the same height (the tag sits beside it,
      not above), the change reads as the main line, and what it means sits at the card's bottom edge, so the
@@ -205,10 +194,10 @@
 		<h2 id="options-heading" class="type-h2 m-0 text-surface">What are your options?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">Lettr is one of several fixes. Pick the one that fits where your mail goes.</p>
 	</div>
-	<!-- A real table from md up; on phones each option stacks into a block with labelled values. -->
+	<!-- A real table from lg up (five columns need the room); on phones each option stacks into a block with labelled values. -->
 	<div class="bg-white">
-		<table class="block w-full border-collapse text-left md:table">
-			<thead class="hidden md:table-header-group">
+		<table class="block w-full border-collapse text-left lg:table">
+			<thead class="hidden lg:table-header-group">
 				<tr class="text-sm text-subtle">
 					<th scope="col" class="px-6 py-4 font-normal">Option</th>
 					<th scope="col" class="px-4 py-4 font-normal">Outside recipients</th>
@@ -217,13 +206,13 @@
 					<th scope="col" class="px-6 py-4 pl-4 font-normal">Good for</th>
 				</tr>
 			</thead>
-			<tbody class="block md:table-row-group">
+			<tbody class="block lg:table-row-group">
 				{#each m365Options as row (row.option)}
-					<tr class="block border-t border-hairline px-6 py-5 align-top first:border-t-0 md:table-row md:px-0 md:py-0 md:first:border-t {row.lettr ? 'bg-primary-soft' : ''}">
-						<th scope="row" class="block pb-3 text-base font-normal text-surface md:table-cell md:px-6 md:py-4">{row.option}</th>
+					<tr class="block border-t border-hairline px-6 py-5 align-top first:border-t-0 lg:table-row lg:px-0 lg:py-0 lg:first:border-t {row.lettr ? 'bg-primary-soft' : ''}">
+						<th scope="row" class="block pb-3 text-base font-semibold text-surface lg:table-cell lg:px-6 lg:py-4">{row.option}</th>
 						{#each [{ label: 'Outside recipients', value: row.outside }, { label: 'Device change', value: row.change }, { label: 'What you need', value: row.need }, { label: 'Good for', value: row.goodFor }] as cell, i (cell.label)}
-							<td class="block py-1 text-sm leading-[1.5] text-subtle md:table-cell md:px-4 md:py-4 {i === 3 ? 'md:pr-6' : ''}">
-								<span class="text-surface md:hidden">{cell.label}: </span>{cell.value}
+							<td class="block py-1 text-sm leading-[1.5] text-subtle lg:table-cell lg:px-4 lg:py-4 {i === 3 ? 'lg:pr-6' : ''}">
+								<span class="text-surface lg:hidden">{cell.label}: </span>{cell.value}
 							</td>
 						{/each}
 					</tr>
@@ -262,7 +251,7 @@
 		<h2 id="get-heading" class="type-h2 m-0 text-surface">What do you get with Lettr?</h2>
 		<p class="type-lead m-0 max-w-measure text-muted-light">More control than a shared mailbox password ever gave you.</p>
 	</div>
-	{@render factGrid(m365Benefits, 4)}
+	<PointCards cards={m365Benefits} columns={4} label="What you get with Lettr" padded={false} />
 </section>
 
 <section aria-labelledby="know-heading" class="section-y flex flex-col gap-10">
@@ -288,7 +277,7 @@
 			<h2 id="closing-heading" class="type-h2 m-0 text-white">Move your devices before Microsoft does it for you.</h2>
 			<p class="type-lead m-0 max-w-measure text-white/75">Create a free account, verify your domain, and give each device its own login.</p>
 		</div>
-		<div class="relative flex flex-col gap-3 sm:mt-auto sm:flex-row sm:self-start">
+		<div class="relative flex flex-col gap-3 sm:mt-auto sm:self-start md:flex-row">
 			<Button size="lg" href={registerHref} onclick={() => trackCta('smtp_m365_closing', 'Create a free SMTP login', registerHref, 'primary')}>
 				Create a free SMTP login
 			</Button>

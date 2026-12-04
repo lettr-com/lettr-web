@@ -130,7 +130,7 @@
 								<ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
 									{#each faq.links as link (link.href)}
 										<li>
-											<a href={link.href} class="text-base text-surface underline decoration-border underline-offset-4 hover:decoration-surface">{link.label}</a>
+											<a href={link.href} target={/^https?:/.test(link.href) ? '_blank' : undefined} rel={/^https?:/.test(link.href) ? 'noopener noreferrer' : undefined} class="text-base text-surface underline decoration-border underline-offset-4 hover:decoration-surface">{link.label}</a>
 										</li>
 									{/each}
 								</ul>

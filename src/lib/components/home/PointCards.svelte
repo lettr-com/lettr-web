@@ -21,8 +21,8 @@
 
 	interface Props {
 		cards?: PointCard[];
-		/** Cards per row from tablet up. Two cards get a wider, 16:9 panel. */
-		columns?: 2 | 3;
+		/** Cards per row from tablet up. Two cards get a wider, 16:9 panel; four sit 2x2, then in one row from xl. */
+		columns?: 2 | 3 | 4;
 		/** Accessible name of the group. */
 		label?: string;
 		/** Section padding; off when the cards sit inside another section. */
@@ -42,18 +42,18 @@
 </script>
 
 <section aria-label={label} class={padded ? 'section-y' : ''}>
-	<ul class="m-0 grid list-none gap-x-2 gap-y-10 p-0 {columns === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}">
+	<ul class="m-0 grid list-none gap-x-2 gap-y-10 p-0 {columns === 2 ? 'md:grid-cols-2' : columns === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3'}">
 		{#each cards as card (card.art)}
 			{@const tone = card.tone ?? 'plum'}
 			<li class="flex flex-col gap-4">
-				<div class="relative overflow-hidden {columns === 2 ? 'aspect-video' : 'aspect-[4/3]'} {panel[tone]}" aria-hidden="true">
+				<div class="relative overflow-hidden {columns === 2 ? 'aspect-video' : columns === 4 ? 'aspect-video xl:aspect-[4/3]' : 'aspect-[4/3]'} {panel[tone]}" aria-hidden="true">
 					<img
 						src="/home/art/{card.art}.png"
 						alt=""
 						width="72"
 						height="72"
 						loading="lazy"
-						class="absolute inset-0 m-auto size-36 [image-rendering:pixelated] lg:size-54"
+						class="absolute inset-0 m-auto size-36 [image-rendering:pixelated] {columns === 4 ? '' : 'lg:size-54'}"
 					/>
 					{#if card.strip}
 						<div class="absolute inset-y-0 right-0">

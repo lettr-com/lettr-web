@@ -182,9 +182,9 @@
 								rel="noopener noreferrer"
 								class="group flex items-center justify-between gap-4 border-b border-border/50 py-4 text-body-sm text-surface transition-colors hover:text-primary"
 							>
-								<span>
+								<span class="min-w-0">
 									{link.label}
-									<span class="block text-caption text-muted">{link.href.replace(/^https?:\/\//, '')}</span>
+									<span class="block text-caption [overflow-wrap:anywhere] text-muted">{link.href.replace(/^https?:\/\//, '')}</span>
 								</span>
 								<ArrowUpRightIcon size={16} class="shrink-0" aria-label="Opens in a new tab" />
 							</a>
