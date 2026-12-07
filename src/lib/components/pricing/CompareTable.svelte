@@ -29,17 +29,18 @@
 	<p class="m-0 mb-4 text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</p>
 
 	<div class="-mx-6 overflow-x-auto px-6 md:-mx-8 md:px-8">
-		<table aria-label="Plan comparison" class="w-full min-w-[640px] border-collapse text-left">
-			<!-- The highlight is a column background, so it runs unbroken through the group headings that span every column. -->
+		<table aria-label="Plan comparison" class="w-full min-w-[704px] table-fixed border-collapse text-left">
+			<!-- The highlight is a column background, so it runs unbroken through the group headings that span every column.
+			     Fixed widths keep the columns still when the bold active label changes. -->
 			<colgroup>
-				<col />
+				<col class="w-[30%]" />
 				{#each heads as head (head.key)}
-					<col class="transition-colors duration-200 {head.key === activePlan ? 'bg-primary/[0.04]' : ''}" />
+					<col class="w-[17.5%] transition-colors duration-200 {head.key === activePlan ? 'bg-primary/[0.04]' : ''}" />
 				{/each}
 			</colgroup>
 			<thead>
 				<tr>
-					<th scope="col" class="w-[28%] pt-3.5 pb-3.5 text-sm font-normal text-subtle">Feature</th>
+					<th scope="col" class="pt-3.5 pb-3.5 text-sm font-normal text-subtle">Feature</th>
 					{#each heads as head (head.key)}
 						<th
 							scope="col"
