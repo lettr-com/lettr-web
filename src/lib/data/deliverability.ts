@@ -8,7 +8,7 @@
  * (daily DNS check, channels, day 0/1/4/11 backoff, never stops sending; API failure checks).
  * Developers' answers (4 Dec, docs/growth/dev-fact-check-2026-12.md): dedicated IP pools exist,
  * warm-up only on request, TLS wherever the receiving server supports it, no ISP, sender score,
- * blocklist or DMARC report claims. Who delivers the mail is not named (waits for the owner).
+ * blocklist or DMARC report claims. Owner (7 Dec): campaigns go through their own queue. Who delivers the mail is not named (waits for the owner).
  */
 
 export interface Faq {
@@ -185,7 +185,7 @@ export const deliverabilityFaqs: Faq[] = [
   {
     question: "How does Lettr protect deliverability?",
     answer:
-      "Every new sending domain is checked before it can send, and nothing goes out until SPF, DKIM and DMARC are valid. Bounces, complaints and unsubscribes are suppressed automatically, and a daily DNS check alerts you when a record breaks. Live status is on uptime.lettr.com.",
+      "Every new sending domain is checked before it can send, and nothing goes out until SPF, DKIM and DMARC are valid. Bounces, complaints and unsubscribes are suppressed automatically, campaigns go through their own queue so they never hold up transactional email, and a daily DNS check alerts you when a record breaks. Live status is on uptime.lettr.com.",
     links: [{ label: "Status page", href: statusHref }],
   },
   {
