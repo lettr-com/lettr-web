@@ -69,7 +69,10 @@ export const analyticsFacts: { term: string; value: string }[] = [
   { term: "Search by", value: "Recipient address, event type and date" },
   { term: "One email", value: "Its timeline, recipient and sender details" },
   { term: "Analytics", value: "Delivery and engagement over time, kept about 6 months" },
-  { term: "Break down by", value: "Tag, domain, mailbox provider and sending IP" },
+  {
+    term: "Break down by",
+    value: "Tag, recipient or sending domain, mailbox provider and sending IP",
+  },
   { term: "Webhooks", value: "22 event types, retried for about 35 hours" },
   { term: "Alerts", value: "API failure rate and domain DNS health" },
   { term: "API logs", value: "Every API request, kept 30 days" },
@@ -79,7 +82,7 @@ export const analyticsFacts: { term: string; value: string }[] = [
 export const eventRows = [
   { name: "Injected", tone: "neutral", body: "Lettr accepted the email from your code." },
   { name: "Delivered", tone: "good", body: "The receiving server took it." },
-  { name: "Delayed", tone: "warn", body: "The receiving server asked Lettr to try again later." },
+  { name: "Delayed", tone: "warn", body: "Delivery was put off for now. Lettr keeps retrying." },
   {
     name: "Bounced",
     tone: "bad",

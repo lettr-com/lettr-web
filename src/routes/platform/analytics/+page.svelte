@@ -293,14 +293,14 @@
 		<li class="flex flex-col gap-2 bg-white p-6 md:p-8">
 			<h3 class="type-h4 m-0 text-surface">API logs</h3>
 			<p class="m-0 text-base leading-[1.6] text-subtle">
-				Every request to the API for 30 days, with its status, API key and the request and response. Filter by key, SDK or
+				Every request to the API for 30 days, with its status, API key and the request and response (long bodies shortened). Filter by key, SDK or
 				status code.
 			</p>
 		</li>
 		<li class="flex flex-col gap-2 bg-white p-6 md:p-8">
 			<h3 class="type-h4 m-0 text-surface">Suppressions</h3>
 			<p class="m-0 text-base leading-[1.6] text-subtle">
-				Addresses Lettr stopped sending to after a hard bounce, a spam complaint or an unsubscribe, with the reason and the date.
+				Addresses Lettr stopped sending to after a hard bounce, a spam complaint or an unsubscribe from an API email, with the reason and the date. A campaign unsubscribe updates the contact instead.
 			</p>
 			<a href="/platform/deliverability/" class="{textLink} mt-2">How suppression works</a>
 		</li>
