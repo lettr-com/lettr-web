@@ -27,6 +27,17 @@ const joining =
 /** A bare number or price, which reads wrong apart from its unit or noun. */
 const number = /^[$€£]?\d(?:[\d,.]*\d)?[kKM]?[+%]?$/;
 
+/**
+ * Whitespace between two children of a flex or grid box is never drawn. Made non-breaking, it would
+ * become a box of its own (an empty line in a flex column), so a join never lands on it.
+ */
+function isLayoutGap(node: Text): boolean {
+  const parent = node.parentElement;
+  if (!parent || !breakable.test(node.nodeValue ?? "")) return false;
+  const display = getComputedStyle(parent).display;
+  return display.includes("flex") || display.includes("grid");
+}
+
 function textNodes(root: Node): Text[] {
   const nodes: Text[] = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -53,7 +64,8 @@ function joinWords(root: HTMLElement) {
 
     const tokens: string[] = [...((node.nodeValue ?? "").match(/\s+|[^\s]+/g) ?? [])];
     const first = tokens[0];
-    if (carry && first !== undefined && breakable.test(first)) tokens[0] = nbsp;
+    if (carry && first !== undefined && breakable.test(first) && !isLayoutGap(node))
+      tokens[0] = nbsp;
     carry = false;
 
     for (const [i, token] of tokens.entries()) {

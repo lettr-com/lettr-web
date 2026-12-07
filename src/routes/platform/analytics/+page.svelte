@@ -170,12 +170,13 @@
 	{@render sectionHead(
 		'events-heading',
 		'What happened to this email?',
-		'Search the last 10 days by recipient address, event type and date. Open any email to see everything that happened to it.'
+		'A customer says their receipt never came? Search their address and see what happened to it, step by step. Lettr keeps the last 10 days.'
 	)}
+	<div class="flex flex-col gap-2">
 	<div class="grid grid-cols-1 gap-2 lg:grid-cols-12">
 		<!-- The Events dashboard on a plum stage. -->
 		<div class="flex items-center bg-plum-raised p-4 sm:p-8 lg:col-span-7" data-markdown="skip">
-			<div class="w-full select-none" role="img" aria-label="Preview of one email in the Lettr Events dashboard: its timeline, injected, delivered, opened and clicked, and the delivery details">
+			<div class="w-full select-none" role="img" aria-label="Preview of one email in the Lettr Events dashboard: sent, delivered, opened and clicked, in order">
 				<EmailEventsPreview />
 			</div>
 		</div>
@@ -201,6 +202,7 @@
 			</li>
 		{/each}
 	</ul>
+	</div>
 	<p class="m-0 max-w-measure text-sm text-subtle">
 		Opens and clicks need tracking, which is on by default. Turn it off for any email with open_tracking or click_tracking in the
 		API call.
@@ -212,8 +214,9 @@
 	{@render sectionHead(
 		'overall-heading',
 		'How is our sending doing overall?',
-		'Analytics charts delivery and engagement over any range, in steps from one minute to one day, and keeps about six months.'
+		'Spot when something changes: fewer emails delivered, more bounces, fewer opens. Any range in the last six months or so, down to the minute.'
 	)}
+	<div class="flex flex-col gap-2">
 	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
 		{#each metricGroups as group, i (group.title)}
 			<li class="flex flex-col bg-white">
@@ -222,7 +225,8 @@
 				</div>
 				<div class="flex flex-col gap-2 p-6 md:p-8">
 					<h3 class="type-h4 m-0 text-surface">{group.title}</h3>
-					<p class="m-0 text-base leading-[1.6] text-subtle">{group.metrics}</p>
+					<p class="m-0 text-base leading-[1.6] text-subtle">{group.body}</p>
+					<p class="m-0 mt-2 text-sm text-subtle">{group.metrics}</p>
 				</div>
 			</li>
 		{/each}
@@ -246,7 +250,7 @@
 			<div class="flex flex-col gap-2">
 				<h3 class="type-h4 m-0 text-white">Each template on its own.</h3>
 				<p class="m-0 text-base leading-[1.6] text-white/75">
-					A send by template slug is tagged with that slug, so every template gets its own numbers without extra code.
+					Send by template slug and the email is tagged with it, so you see how each template does without extra code.
 				</p>
 			</div>
 			<div class="border border-white/10 bg-white/[0.04]" data-markdown="skip">
@@ -274,6 +278,7 @@
 			<a href={tagsDocsHref} target="_blank" rel="noopener noreferrer" class={darkLink}>Tags in the docs</a>
 		</div>
 	</div>
+	</div>
 </section>
 
 <section aria-labelledby="webhooks-heading" class="section-y flex flex-col gap-10">
@@ -282,12 +287,13 @@
 		'Can my app react to what happens?',
 		'Yes. Webhooks post events to your endpoint as they happen, so your app can flag a bounced address or keep its own history.'
 	)}
+	<div class="flex flex-col gap-2">
 	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
 		{#each webhookSteps as step, i (step.title)}
 			<li class="flex flex-col bg-white">
 				{@render art(stepArt[i])}
 				<div class="flex flex-col gap-2 p-6 md:p-8">
-					<span class="text-sm text-primary">Step {i + 1}</span>
+					<span class="text-sm text-primary">{`Step ${i + 1}`}</span>
 					<h3 class="type-h4 m-0 text-surface">{step.title}</h3>
 					<p class="m-0 text-base leading-[1.6] text-subtle">{step.body}</p>
 				</div>
@@ -296,21 +302,13 @@
 	</ol>
 	<div class="grid grid-cols-1 gap-2 lg:grid-cols-12">
 		<div class="flex flex-col justify-center gap-6 bg-plum-raised p-6 md:p-8 lg:col-span-7">
-			<!-- The webhook's status, with the fields learn/webhooks/retries lists (enabled, last status, last success). -->
-			<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border border-border/40 bg-white px-5 py-4 text-xs sm:px-6" data-markdown="skip" aria-hidden="true">
-				<span class="flex items-center gap-2">
-					<span class="font-medium text-surface">order-events</span>
-					<span class="border border-live/30 bg-live-soft px-1.5 py-0.5 text-[11px] font-medium text-live">Enabled</span>
-				</span>
-				<span class="flex flex-wrap gap-x-5 gap-y-1 text-muted">
-					<span>4 selected events</span>
-					<span>Basic auth</span>
-					<span>Last success <span class="font-code text-[11px] text-surface">09:52:41</span></span>
-				</span>
+				<div role="img" aria-label="A webhook event that failed three times while the server was down and got through on the fourth try, 30 minutes later">
+					<RetrySchedule />
+				</div>
+				<p class="m-0 text-sm text-white/70">
+					If your server is down, Lettr tries up to 7 times over about 35 hours, and stops as soon as one try gets through.
+				</p>
 			</div>
-			<RetrySchedule />
-			<p class="m-0 text-sm text-white/70">One event and its attempts: right away, then up to 24 hours apart.</p>
-		</div>
 		<div class="flex flex-col gap-6 bg-white p-6 md:p-8 lg:col-span-5">
 			<h3 class="type-h4 m-0 text-surface">22 event types in five groups.</h3>
 			<dl class="m-0 flex flex-col">
@@ -324,13 +322,14 @@
 			<a href={webhooksDocsHref} target="_blank" rel="noopener noreferrer" class={textLink}>Webhooks in the docs</a>
 		</div>
 	</div>
+	</div>
 </section>
 
 <section aria-labelledby="alerts-heading" class="section-y flex flex-col gap-10">
 	{@render sectionHead(
 		'alerts-heading',
 		'Will Lettr tell me when something breaks?',
-		'For two things today: your API requests failing, and a domain whose DNS stopped pointing where it should.'
+		'Yes, for the two things that stop your email: your app failing to send, and a domain whose settings broke.'
 	)}
 	<div class="grid grid-cols-1 gap-2 md:grid-cols-3">
 		{#each alertCards as card, i (card.title)}
@@ -371,8 +370,8 @@
 			<div class="flex flex-col gap-2 p-6 md:p-8">
 				<h3 class="type-h4 m-0 text-surface">API logs</h3>
 				<p class="m-0 text-base leading-[1.6] text-subtle">
-					Every request to the API for 30 days, with its status, API key and the request and response (long bodies shortened).
-					Filter by key, SDK or status code.
+					When an email never went out, see what your code actually asked for. Every API request for 30 days, with its status,
+					API key, request and response (long bodies shortened).
 				</p>
 			</div>
 		</li>
@@ -383,8 +382,8 @@
 			<div class="flex flex-col gap-2 p-6 md:p-8">
 				<h3 class="type-h4 m-0 text-surface">Suppressions</h3>
 				<p class="m-0 text-base leading-[1.6] text-subtle">
-					Addresses Lettr stopped sending to after a hard bounce, a spam complaint or an unsubscribe from an API email, with the
-					reason and the date. A campaign unsubscribe updates the contact instead.
+					Why someone isn't getting your email. Lettr stops sending to an address after a hard bounce, a spam complaint or an
+					unsubscribe from an API email, and shows the reason and the date. A campaign unsubscribe updates the contact instead.
 				</p>
 				<a href="/platform/deliverability/" class="{textLink} mt-2">How suppression works</a>
 			</div>

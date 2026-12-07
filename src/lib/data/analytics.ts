@@ -74,7 +74,7 @@ export const analyticsFacts: { term: string; value: string }[] = [
     value: "Tag, recipient or sending domain, mailbox provider and sending IP",
   },
   { term: "Webhooks", value: "22 event types, retried for about 35 hours" },
-  { term: "Alerts", value: "API failure rate and domain DNS health" },
+  { term: "Alerts", value: "When API requests start failing, or a domain's DNS breaks" },
   { term: "API logs", value: "Every API request, kept 30 days" },
 ];
 
@@ -96,34 +96,37 @@ export const eventRows = [
 
 export const messageDetails = [
   {
-    title: "Timeline",
-    body: "Every event for the email in order, from the moment your code sent it.",
+    title: "Where it stopped",
+    body: "Every step in order, from the moment your code sent it. When a customer says it never came, you can see why.",
   },
   {
-    title: "Recipient",
-    body: "Mailbox provider and region, recipient domain, and the metadata you sent with it.",
+    title: "Where it landed",
+    body: "Which mailbox provider took it, and the metadata you sent with it, like an order ID.",
   },
   {
-    title: "Sender",
-    body: "Sending domain, sending IP and the From line exactly as it went out.",
+    title: "How it went out",
+    body: "The sending domain, IP and From line, exactly as the recipient got them.",
   },
   {
-    title: "Each event",
-    body: "Time in UTC, IP address, location and user agent for opens and clicks.",
+    title: "When it was read",
+    body: "The time, place and device of each open and click.",
   },
 ];
 
 export const metricGroups = [
   {
     title: "Sending",
+    body: "Did Lettr take everything your code sent? Spot rejected sends and templates that failed.",
     metrics: "Targeted, Injected, Rejected, Policy Rejections, Generation Failures",
   },
   {
     title: "Delivery",
+    body: "Did it reach the inbox provider? Catch a jump in bounces before it hurts the rest of your email.",
     metrics: "Accepted, Delivered, Bounces, Block Bounces, Delayed",
   },
   {
     title: "Engagement",
+    body: "Do people open, click or unsubscribe? See which emails work and which don't.",
     metrics: "Unique Opens, Clicked, Unique Clicked, Unsubscribes, Spam Complaints",
   },
 ];
@@ -156,12 +159,12 @@ export const webhookSteps = [
 
 export const alertCards = [
   {
-    title: "API failure rate",
-    body: "When too many of your API requests fail over 15 minutes, with a daily check for low volume.",
+    title: "When your app can't send",
+    body: "If too many of your API requests fail within 15 minutes, after a bad deploy for example, you hear about it. A daily check covers quiet days.",
   },
   {
-    title: "Domain DNS health",
-    body: "A daily check that each verified domain still points where it should, so tracking links and images keep working.",
+    title: "When a domain breaks",
+    body: "Lettr checks each verified domain every day. If its DNS stops pointing where it should, you hear before tracking links and images stop working.",
   },
 ];
 
