@@ -182,7 +182,7 @@
 	{@render sectionHead(
 		'versions-heading',
 		'What happens when someone changes a template?',
-		'Nothing goes live until they publish. Every save is a version, and your code keeps sending the published one.'
+		'Nothing goes live until they publish. Every manual save is a version, and your code keeps sending the published one.'
 	)}
 	<ol class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
 		{#each versionSteps as step, i (step.title)}
@@ -223,7 +223,7 @@
 			<div class="flex flex-col gap-2">
 				<h3 class="type-h5 m-0 text-white">Ask Adamko.</h3>
 				<p class="m-0 text-base leading-[1.6] text-white/75">
-					The assistant in the app (in beta) drafts a template from a description, or checks one for broken merge tags before you
+					The assistant in the app drafts a template from a description, or checks one for broken merge tags before you
 					publish.
 				</p>
 			</div>
@@ -236,7 +236,7 @@
 	{@render sectionHead(
 		'where-heading',
 		'Where can I send templates from?',
-		'From your code and your AI tools. Each template is for transactional email or for campaigns, and copies to the other side in one click.'
+		'From your code and your AI tools. Each template is for transactional email or for campaigns, and you can copy it to the other side.'
 	)}
 	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
 		{#each whereCards as card (card.title)}

@@ -8,7 +8,7 @@ import type { SwitcherTab } from "$lib/home/codeSamples";
  * URL tip), versions (save, publish, schedule, template_version, API publishes at once), saved-blocks
  * (synced sections), editor-settings (custom colours and fonts), premade-templates, projects (purpose:
  * transactional or campaign, copy across), multilingual-campaigns/template-languages, ai-assistant
- * content-creation (Adamko, beta per the June changelog), mcp/tools-reference, quickstart/smtp (no
+ * content-creation (Adamko), learn/templates/introduction (MCP template tools), quickstart/smtp (no
  * templates over SMTP). Dropped from the old page: "AI copywriting", "brand kit", a SaaS template
  * library and "best-in-class" (none confirmed, or a claim the positioning rules forbid).
  */
@@ -61,7 +61,7 @@ export const templateFacts: { term: string; value: string }[] = [
   { term: "Editor", value: "Topol's drag-and-drop editor, 10 block types" },
   { term: "Sent by", value: "Template slug, with your data as merge tags" },
   { term: "Merge tags", value: "Defaults, conditions and loops" },
-  { term: "Versions", value: "Every save kept; publish one, now or scheduled" },
+  { term: "Versions", value: "Every manual save kept; publish one, now or scheduled" },
   { term: "Shared blocks", value: "Synced sections update every template" },
   { term: "Languages", value: "Several per template, with AI translation" },
   { term: "Start from", value: "Premade templates or your own HTML" },
@@ -207,6 +207,6 @@ export const templateFaqs: Faq[] = [
   {
     question: "Can one template serve transactional email and campaigns?",
     answer:
-      "Each template is one or the other, set when you create it. Copy it to the other side in one click when you need both.",
+      "Each template is one or the other, set when you create it. When you need both, copy it to the other side; the copy gets its own slug.",
   },
 ];
