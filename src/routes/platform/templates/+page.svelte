@@ -4,7 +4,7 @@
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import Seo from '$lib/components/Seo.svelte';
 	import Button from '$lib/components/Button.svelte';
-	import EditorPreview from '$lib/components/EditorPreview.svelte';
+	import TemplateEditorPreview from '$lib/components/TemplateEditorPreview.svelte';
 	import CodeSwitcher from '$lib/components/home/CodeSwitcher.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
 	import { topolCompanies } from '$lib/data/company';
@@ -95,9 +95,9 @@
 			<p class="m-0 text-sm text-white/60">The editor from Topol, used by {topolCompanies} companies.</p>
 		</div>
 		<!-- Cropped through the editor at every width, never through a line of text, like the email marketing hero. -->
-		<div class="mt-12 h-[280px] overflow-hidden sm:h-[340px] md:mt-16">
-			<div class="w-full select-none" role="img" aria-label="Preview of the Lettr template editor: a trial welcome email with a first-name merge tag">
-				<EditorPreview />
+		<div class="mt-12 h-[360px] overflow-hidden sm:h-[420px] md:mt-16">
+			<div class="w-full select-none" role="img" aria-label="Preview of the Lettr template editor: a welcome email template with a first-name merge tag">
+				<TemplateEditorPreview />
 			</div>
 		</div>
 	</div>
