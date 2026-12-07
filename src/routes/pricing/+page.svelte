@@ -7,7 +7,7 @@
 	import TopolBundle from '$lib/components/pricing/TopolBundle.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
 	import { faqs } from '$lib/data/faqs';
-	import { marketingSteps } from '$lib/data/pricing';
+	import { marketingSteps, type PlanKey } from '$lib/data/pricing';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
 
@@ -22,6 +22,9 @@
 		},
 		{ art: 'card-eu', tone: 'plum' as const, title: 'Data in the EU', body: 'Account data in the EU on every plan, processed under the GDPR.', href: '/security/' }
 	];
+
+	// The plan the calculator's emails slider is on, highlighted in the table below.
+	let plan = $state<PlanKey>('pro');
 
 	const metaDescription =
 		'Transparent Lettr pricing: transactional bills per email, marketing per contact, with a free tier of 3,000 transactional emails a month.';
@@ -59,12 +62,12 @@
 	</div>
 </section>
 
-<PriceCalculator placement="pricing" link={{ label: 'What each plan includes', href: '#plans' }} />
+<PriceCalculator placement="pricing" link={{ label: 'What each plan includes', href: '#plans' }} bind:plan />
 
 <section id="plans" aria-labelledby="plans-heading" class="section-y flex scroll-mt-28 flex-col gap-10">
 	<h2 id="plans-heading" class="type-h2 m-0 text-surface">What each plan includes.</h2>
 	<div class="flex flex-col gap-2">
-		<CompareTable />
+		<CompareTable activePlan={plan} />
 		<div class="py-8">
 			<PointCards {cards} columns={2} label="Marketing and data" padded={false} />
 		</div>
