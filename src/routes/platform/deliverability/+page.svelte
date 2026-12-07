@@ -194,8 +194,8 @@
 		</table>
 	</div>
 	<p class="m-0 max-w-measure text-sm text-subtle">
-		Each team has its own suppression list. Search it in the dashboard by address, reason or email type. Suppressed recipients come back in the API
-		response’s <code class="font-code">rejected</code> count.
+		Each team has its own suppression list. Search it by address in the dashboard and filter by reason or email type. A suppressed recipient counts
+		toward the API response’s <code class="font-code">rejected</code> total.
 	</p>
 	<a href={bouncesHref} target="_blank" rel="noopener noreferrer" class={textLink}>Bounce codes in the docs</a>
 </section>

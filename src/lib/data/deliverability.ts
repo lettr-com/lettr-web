@@ -24,7 +24,7 @@ export const alertsHref = `${docs}/learn/settings/alerts`;
 export const statusHref = "https://uptime.lettr.com";
 
 export const deliverabilityFacts: { term: string; value: string }[] = [
-  { term: "Authentication", value: "SPF, DKIM, DMARC and BIMI" },
+  { term: "Authentication", value: "SPF, DKIM and DMARC, ready for BIMI" },
   { term: "DNS setup", value: "Guided, or one click on Cloudflare" },
   { term: "New domains", value: "Checked and approved before they send" },
   { term: "Bounces", value: "Soft bounces retried, hard bounces suppressed" },
@@ -41,7 +41,7 @@ export const recordRoles = [
   { type: "DMARC", body: "Tells inboxes what to do when a check fails. Start with p=none." },
   {
     type: "Bounce CNAME",
-    body: "On a subdomain, brings bounces back to your own domain, so SPF lines up.",
+    body: "On a subdomain, proves you own it and lets Lettr handle bounces.",
   },
 ];
 
@@ -91,9 +91,9 @@ export const separationCards = [
     body: "Send app email from one subdomain and campaigns from another, so complaints don't cross over.",
   },
   {
-    art: "card-clock",
-    title: "Its own queue",
-    body: "Campaigns go through their own queue, so password resets don't line up behind them.",
+    art: "card-shield-green",
+    title: "Its own rules",
+    body: "An unsubscribe or a spam complaint stops campaigns only, so password resets and receipts still arrive.",
     tone: "forest" as const,
   },
   {
@@ -117,7 +117,10 @@ export const ipOptions = [
 ];
 
 export const alertFacts = [
-  { title: "Daily DNS check", body: "Every verified sending and tracking domain, once a day." },
+  {
+    title: "Daily DNS check",
+    body: "Every verified domain, sending, tracking, inbound and storage, once a day.",
+  },
   {
     title: "Alerts where you look",
     body: "In the app, by email to the team owner, or to your webhook.",
@@ -182,7 +185,7 @@ export const deliverabilityFaqs: Faq[] = [
   {
     question: "How does Lettr protect deliverability?",
     answer:
-      "Every new sending domain is checked before it can send, and nothing goes out until SPF, DKIM and DMARC are valid. Bounces, complaints and unsubscribes are suppressed automatically, campaigns go through their own queue, and a daily DNS check alerts you when a record breaks. Live status is on uptime.lettr.com.",
+      "Every new sending domain is checked before it can send, and nothing goes out until SPF, DKIM and DMARC are valid. Bounces, complaints and unsubscribes are suppressed automatically, and a daily DNS check alerts you when a record breaks. Live status is on uptime.lettr.com.",
     links: [{ label: "Status page", href: statusHref }],
   },
   {
@@ -212,10 +215,10 @@ export const deliverabilityFaqs: Faq[] = [
   {
     question: "Does Lettr guarantee inbox placement?",
     answer:
-      "No provider can. Inboxes decide based on your domain's reputation, your list and your content. Lettr handles the parts it controls: authentication, suppression, separate queues and early warnings.",
+      "No provider can. Inboxes decide based on your domain's reputation, your list and your content. Lettr handles the parts it controls: authentication, suppression, separate subdomains and early warnings.",
   },
   {
     question: "Is email sent over TLS?",
-    answer: "Yes, whenever the receiving server supports it, which nearly all do.",
+    answer: "Yes, whenever the receiving server supports it.",
   },
 ];
