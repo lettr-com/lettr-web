@@ -139,16 +139,16 @@
 				<thead>
 					<tr>
 						<th scope="col" class="w-[24%] pb-3.5 text-sm font-normal text-subtle"><span class="sr-only">Feature</span></th>
-						<th scope="col" class="w-[38%] pb-3.5 text-sm font-bold text-primary">Lettr</th>
-						<th scope="col" class="pb-3.5 text-sm font-normal text-subtle">{provider.name}</th>
+						<th scope="col" class="w-[38%] bg-primary/[0.04] px-4 pt-3.5 shadow-[inset_0_2px_0_var(--color-primary)] pb-3.5 text-sm font-bold text-primary">Lettr</th>
+						<th scope="col" class="pb-3.5 pl-5 text-sm font-normal text-subtle">{provider.name}</th>
 					</tr>
 				</thead>
 				<tbody>
 					{#each provider.rows as row (row.feature)}
 						<tr class="border-t border-hairline">
 							<th scope="row" class="py-3.5 pr-4 align-top text-sm font-semibold text-surface">{row.feature}</th>
-							<td class="py-3.5 pr-4 align-top text-sm text-surface">{row.lettr}</td>
-							<td class="py-3.5 align-top text-sm text-subtle">{row.competitor}</td>
+							<td class="bg-primary/[0.04] px-4 py-3.5 align-top text-sm text-surface">{row.lettr}</td>
+							<td class="py-3.5 pl-5 align-top text-sm text-subtle">{row.competitor}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -182,8 +182,8 @@
 				<thead>
 					<tr>
 						<th scope="col" class="w-[24%] pb-3.5 text-sm font-normal text-subtle">Emails a month</th>
-						<th scope="col" class="w-[22%] pb-3.5 text-sm font-bold text-primary">Lettr</th>
-						<th scope="col" class="w-[32%] pb-3.5 text-sm font-normal text-subtle">{provider.name}</th>
+						<th scope="col" class="w-[22%] bg-primary/[0.04] px-4 pt-3.5 shadow-[inset_0_2px_0_var(--color-primary)] pb-3.5 text-sm font-bold text-primary">Lettr</th>
+						<th scope="col" class="w-[32%] pb-3.5 pl-5 text-sm font-normal text-subtle">{provider.name}</th>
 						<th scope="col" class="pb-3.5 text-sm font-normal text-subtle">Difference</th>
 					</tr>
 				</thead>
@@ -192,8 +192,8 @@
 						{@const diff = priceDifference(row)}
 						<tr class="border-t border-hairline">
 							<th scope="row" class="py-3.5 pr-4 align-top text-sm font-semibold text-surface">{volumeLabel(row.volume)}</th>
-							<td class="py-3.5 pr-4 align-top text-sm text-surface">{money(lettrPrice(row.volume))}</td>
-							<td class="py-3.5 pr-4 align-top text-sm text-subtle">
+							<td class="bg-primary/[0.04] px-4 py-3.5 align-top text-sm text-surface">{money(lettrPrice(row.volume))}</td>
+							<td class="py-3.5 pr-4 pl-5 align-top text-sm text-subtle">
 								{row.competitor === null ? 'Custom quote' : money(row.competitor)}
 								<span class="block text-xs">{row.plan}</span>
 							</td>
