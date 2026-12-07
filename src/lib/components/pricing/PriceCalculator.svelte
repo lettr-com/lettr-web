@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import Button from '$lib/components/Button.svelte';
 	import VolumeRange from './VolumeRange.svelte';
-	import { marketingSteps, transactionalSteps, transactionalZones } from '$lib/data/pricing';
+	import { marketingSteps, transactionalSteps, transactionalZones, type PlanKey } from '$lib/data/pricing';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 
@@ -17,13 +17,16 @@
 		placement: string;
 		/** A quiet link under the button. */
 		link?: { label: string; href: string };
+		/** The plan the emails slider sits on, for a plan table beside the calculator to highlight. */
+		plan?: PlanKey;
 	}
 
-	let { placement, link }: Props = $props();
+	let { placement, link, plan = $bindable('pro') }: Props = $props();
 
 	const uid = $props.id();
 	let emails = $state(1);
-	let contacts = $state(1);
+	// Marketing starts on its free stop (owner, 7 Dec 2026), so the default total is Pro alone.
+	let contacts = $state(0);
 	let registerHref = $state(registerUrl);
 
 	const t = $derived(transactionalSteps[emails]);
@@ -81,6 +84,7 @@
 	}
 	function setEmails(next: number) {
 		emails = next;
+		plan = transactionalSteps[next].plan;
 		trackSlider('emails');
 	}
 	function getContacts() {

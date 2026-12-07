@@ -1,14 +1,26 @@
 <script lang="ts">
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import XIcon from 'phosphor-svelte/lib/XIcon';
-	import { comparisonGroups } from '$lib/data/pricing';
+	import { comparisonGroups, type PlanKey } from '$lib/data/pricing';
 
 	/*
 	 * What each plan includes (redesign, Dec 2026). Every account sends transactional email and runs
 	 * campaigns from the free tier up, so one table covers both, grouped like the calculator's lines:
 	 * transactional in pink, marketing in green, then team and support.
 	 */
-	const heads = ['Free', 'Pro', 'Business', 'Enterprise'];
+	interface Props {
+		/** The column to highlight: on /pricing/, the plan the calculator's emails slider is on. */
+		activePlan?: PlanKey;
+	}
+
+	let { activePlan = 'pro' }: Props = $props();
+
+	const heads: { key: PlanKey; label: string }[] = [
+		{ key: 'free', label: 'Free' },
+		{ key: 'pro', label: 'Pro' },
+		{ key: 'business', label: 'Business' },
+		{ key: 'enterprise', label: 'Enterprise' }
+	];
 	const dot = { emails: 'bg-primary', campaigns: 'bg-green', team: '' };
 	const check = { emails: 'text-primary', campaigns: 'text-green', team: 'text-primary' };
 </script>
@@ -18,11 +30,25 @@
 
 	<div class="-mx-6 overflow-x-auto px-6 md:-mx-8 md:px-8">
 		<table aria-label="Plan comparison" class="w-full min-w-[640px] border-collapse text-left">
+			<!-- The highlight is a column background, so it runs unbroken through the group headings that span every column. -->
+			<colgroup>
+				<col />
+				{#each heads as head (head.key)}
+					<col class="transition-colors duration-200 {head.key === activePlan ? 'bg-primary/[0.04]' : ''}" />
+				{/each}
+			</colgroup>
 			<thead>
 				<tr>
-					<th scope="col" class="w-[28%] pb-3.5 text-sm font-normal text-subtle">Feature</th>
-					{#each heads as head (head)}
-						<th scope="col" class="pb-3.5 text-center text-sm leading-5 {head === 'Pro' ? 'font-bold text-primary' : 'font-normal text-subtle'}">{head}</th>
+					<th scope="col" class="w-[28%] pt-3.5 pb-3.5 text-sm font-normal text-subtle">Feature</th>
+					{#each heads as head (head.key)}
+						<th
+							scope="col"
+							class="pt-3.5 pb-3.5 text-center text-sm leading-5 {head.key === activePlan
+								? 'font-bold text-primary shadow-[inset_0_2px_0_var(--color-primary)]'
+								: 'font-normal text-subtle'}"
+						>
+							{head.label}
+						</th>
 					{/each}
 				</tr>
 			</thead>
