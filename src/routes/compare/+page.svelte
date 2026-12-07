@@ -281,7 +281,7 @@
 					<tr>
 						<th scope="col" class="w-[28%] pb-3.5 text-sm font-normal text-subtle"><span class="sr-only">What</span></th>
 						<th scope="col" class="w-[36%] pb-3.5 text-sm font-normal text-subtle">Email API + newsletter tool</th>
-						<th scope="col" class="pb-3.5 text-sm font-bold text-primary">Lettr</th>
+						<th scope="col" class="bg-primary/[0.04] px-4 pt-3.5 shadow-[inset_0_2px_0_var(--color-primary)] pb-3.5 text-sm font-bold text-primary">Lettr</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -289,7 +289,7 @@
 						<tr class="border-t border-hairline">
 							<th scope="row" class="py-3.5 pr-4 align-top text-sm font-semibold text-surface">{row.feature}</th>
 							<td class="py-3.5 pr-4 align-top text-sm text-subtle">{row.today}</td>
-							<td class="py-3.5 align-top text-sm text-surface">{row.lettr}</td>
+							<td class="bg-primary/[0.04] px-4 py-3.5 align-top text-sm text-surface">{row.lettr}</td>
 						</tr>
 					{/each}
 				</tbody>

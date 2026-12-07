@@ -300,7 +300,7 @@
 				<tr class="border-b border-border/40">
 					<th class="p-4 text-[11px] font-medium uppercase tracking-wider text-muted/70">&nbsp;</th>
 					{#each columns as col, ci}
-						<th class="p-4 text-sm font-semibold {ci === 0 ? 'text-primary' : 'text-surface'}">{col}</th>
+						<th class="p-4 text-sm font-semibold {ci === 0 ? 'bg-primary/[0.04] text-primary shadow-[inset_0_2px_0_var(--color-primary)]' : 'text-surface'}">{col}</th>
 					{/each}
 				</tr>
 			</thead>
@@ -308,8 +308,8 @@
 				{#each rows as row, i}
 					<tr class="{i < rows.length - 1 ? 'border-b border-border/20' : ''}">
 						<td class="p-4 align-top text-sm font-medium text-surface">{row.feature}</td>
-						{#each [row.lettr, row.ses, row.sendgrid, row.postmark] as cell}
-							<td class="p-4 align-top">
+						{#each [row.lettr, row.ses, row.sendgrid, row.postmark] as cell, ci}
+							<td class="p-4 align-top {ci === 0 ? 'bg-primary/[0.04]' : ''}">
 								<div class="flex items-start gap-2 text-sm {cell.status === 'no' ? 'text-muted/70' : 'text-muted'}">
 									{#if cell.status === 'yes'}
 										<CheckIcon size={16} class="mt-0.5 shrink-0 text-primary" />
