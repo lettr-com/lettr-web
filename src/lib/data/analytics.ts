@@ -97,10 +97,10 @@ export const eventRows = [
 export const messageDetails = [
   {
     title: "Where it stopped",
-    body: "Every step in order, from the moment your code sent it. When a customer says it never came, you can see why.",
+    body: "Every step in order, from the moment your code sent it. When a customer says it never came, you can see how far it got.",
   },
   {
-    title: "Where it landed",
+    title: "Who received it",
     body: "Which mailbox provider took it, and the metadata you sent with it, like an order ID.",
   },
   {
@@ -108,8 +108,8 @@ export const messageDetails = [
     body: "The sending domain, IP and From line, exactly as the recipient got them.",
   },
   {
-    title: "When it was read",
-    body: "The time, place and device of each open and click.",
+    title: "Opens and clicks",
+    body: "Time, approximate place and device of each open and click.",
   },
 ];
 
@@ -164,7 +164,7 @@ export const alertCards = [
   },
   {
     title: "When a domain breaks",
-    body: "Lettr checks each verified domain every day. If its DNS stops pointing where it should, you hear before tracking links and images stop working.",
+    body: "Lettr checks each verified domain every day. If its DNS stops pointing where it should, you hear about it within a day, so tracking links and images don't stay broken.",
   },
 ];
 

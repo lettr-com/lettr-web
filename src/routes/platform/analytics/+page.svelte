@@ -329,7 +329,7 @@
 	{@render sectionHead(
 		'alerts-heading',
 		'Will Lettr tell me when something breaks?',
-		'Yes, for the two things that stop your email: your app failing to send, and a domain whose settings broke.'
+		'Yes, for two things: your app failing to send, and a domain whose DNS broke.'
 	)}
 	<div class="grid grid-cols-1 gap-2 md:grid-cols-3">
 		{#each alertCards as card, i (card.title)}
