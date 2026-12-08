@@ -6,7 +6,7 @@
 		/** lg: hero and section CTAs. md: inside cards and forms. sm: navigation and compact rows. */
 		size?: 'sm' | 'md' | 'lg';
 		href?: string;
-		onclick?: () => void;
+		onclick?: (event: MouseEvent) => void;
 		disabled?: boolean;
 		/** Shows a spinner, keeps the label for width, and blocks clicks. */
 		loading?: boolean;
