@@ -14,6 +14,7 @@
 	import LockKeyIcon from 'phosphor-svelte/lib/LockKeyIcon';
 	import RobotIcon from 'phosphor-svelte/lib/RobotIcon';
 	import FeaturePageLayout from '$lib/components/FeaturePageLayout.svelte';
+	import SetupPromptForAgents from '$lib/components/SetupPromptForAgents.svelte';
 
 	const compatibleTools = [
 		{ name: 'Claude', icon: '/images/icons/claude.svg' },
@@ -218,6 +219,8 @@
 				<pre class="overflow-x-auto font-code text-sm leading-relaxed text-white/90">{mcpConfig}</pre>
 			</div>
 		</div>
+
+		<SetupPromptForAgents />
 
 		<!-- Security Note -->
 		<div class="mx-auto mt-12 max-w-2xl">

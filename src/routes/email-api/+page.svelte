@@ -12,6 +12,7 @@
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
+	import SetupPromptForAgents from '$lib/components/SetupPromptForAgents.svelte';
 	import type { PageProps } from './$types';
 
 	/*
@@ -265,6 +266,8 @@
 		{/each}
 	</ul>
 </section>
+
+<SetupPromptForAgents />
 
 <InvoiceSection heading="How much does it cost?" />
 
