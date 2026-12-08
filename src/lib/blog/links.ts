@@ -46,6 +46,14 @@ const marketing = {
 };
 
 export const postLinks: Record<string, PostLinks> = {
+  "one-lettr-account-sends-email-for-all-niftyminds-apps": {
+    terms: [
+      term("api-key", "API Key"),
+      term("transactional-email", "Transactional Email"),
+      term("deliverability", "Deliverability"),
+    ],
+    product: api,
+  },
   "free-smtp-servers": {
     terms: [
       term("smtp-relay", "SMTP Relay"),

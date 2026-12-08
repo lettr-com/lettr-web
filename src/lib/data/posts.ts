@@ -16,6 +16,18 @@ export interface PostMeta {
 // Used by the blog index listing and the "Related articles" block on each post.
 export const posts: PostMeta[] = [
   {
+    slug: "one-lettr-account-sends-email-for-all-niftyminds-apps",
+    category: "Case study",
+    title:
+      "niftyminds saved hundreds of hours by automating multiple apps' email from a single Lettr account",
+    excerpt:
+      "niftyminds, the Czech agency behind the BarberFlow booking app, moved the email of all its apps onto one Lettr account. This case study covers why the agency chose Lettr, how an AI coding assistant built the integration from the API documentation, and the hundreds of hours automated communication has saved.",
+    author: "Jack Zagorski",
+    date: "December 8, 2026",
+    readTime: "4 min read",
+    art: { object: "folder", rotate: 10 },
+  },
+  {
     slug: "free-smtp-servers",
     category: "Fundamentals",
     title: "12 best free SMTP servers, compared",
