@@ -4,7 +4,7 @@ import { topolCompanies } from "$lib/data/company";
  * The hero's orbit, in units of the square stage (1 = stage width, origin at its centre).
  * Each body rides a tilted ellipse: angle 90° is nearest the viewer, 270° is furthest away.
  *
- * Only three bodies are ever in view. The other two wait behind the globe, where a body's
+ * Only three bodies are ever in view. The other three wait behind the globe, where a body's
  * motion can't be seen: when one goes fully out of sight, the longest-waiting one takes its
  * place from the far side of its own orbit, so the count never changes.
  */
@@ -158,13 +158,12 @@ export const orbitBodies: OrbitBody[] = [
     tilt: -40,
     rotation: 5.8,
     period: 44,
-    start: 345,
   },
   {
     id: "server",
     src: "/home/orbit/server.png",
     title: "Connect once, then move on",
-    story: "Plug in by REST API, SMTP or SDK. From the team behind Topol and Ecomail.",
+    story: "REST API, SMTP, SDKs or MCP. Write the integration yourself, or let your coding agent.",
     size: 0.17,
     a: 0.42,
     b: 0.2,
@@ -172,6 +171,20 @@ export const orbitBodies: OrbitBody[] = [
     rotation: 5.8,
     period: 70,
     start: 40,
+  },
+  {
+    // Agent-ready (Dec 2026): a terminal with an antenna, drawn and dithered by tools/blog-images/home-art.mjs.
+    id: "agent",
+    src: "/home/orbit/agent.png",
+    title: "Let your coding agent set it up",
+    story: "Connect over MCP and your agent can add a domain, build a template and send a test.",
+    size: 0.15,
+    a: 0.43,
+    b: 0.15,
+    tilt: -30,
+    rotation: 4,
+    period: 64,
+    start: 345,
   },
   {
     id: "chart",

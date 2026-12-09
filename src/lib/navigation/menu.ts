@@ -144,6 +144,16 @@ const developersMenu: NavMenu = {
           href: docsUrl,
           external: true,
         },
+        {
+          label: "AI agents",
+          description: "MCP, setup prompt, headless use",
+          href: "/ai/",
+        },
+        {
+          label: "For builders",
+          description: "Email for the app you're making",
+          href: "/builders/",
+        },
       ],
     },
     {
@@ -218,7 +228,7 @@ const developersMenu: NavMenu = {
       ],
     },
   ],
-  activePrefixes: ["/laravel/"],
+  activePrefixes: ["/laravel/", "/ai/", "/builders/"],
 };
 
 const resourcesMenu: NavMenu = {

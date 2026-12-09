@@ -1,5 +1,7 @@
 # Lettr product and positioning
 
+> **Update, 9 Dec 2026:** the homepage leads with **"The email layer for your app"** and three principles, **API-first, human-friendly, agent-ready**. Transactional and marketing email stay the explicit category, and "for SaaS" stays in the title tag and SaaS pages. Agent facts and safe wording: [`ai-positioning.md`](ai-positioning.md). The SaaS framing below still holds for the SaaS pages and the buyer.
+
 This is design context, not a fixed homepage outline. The current product and prices must be checked in the relevant routes before public copy is changed. Sources are noted below so claims can be traced.
 
 ## Why Lettr exists

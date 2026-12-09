@@ -27,12 +27,12 @@
 		{
 			label: 'Send emails',
 			prompt: 'Send a welcome email to john@example.com using the welcome-v2 template with their name and activation link.',
-			response: 'Email sent successfully to john@example.com using template welcome-v2. Request ID: 12345678901234567890. Delivery status: accepted.'
+			response: 'Sent to john@example.com with the welcome-v2 template. Status: accepted. I can check delivery in the email events in a minute.'
 		},
 		{
 			label: 'Debug delivery',
 			prompt: 'Why did the email to sarah@company.com bounce yesterday?',
-			response: 'The email to sarah@company.com bounced at 2024-01-15 14:32 UTC with a 550 5.1.1 error: recipient mailbox does not exist. The address has been added to your suppression list.'
+			response: 'The email to sarah@company.com bounced yesterday at 14:32 UTC with a 550 5.1.1 error: the mailbox does not exist. Lettr added the address to your suppression list.'
 		},
 		{
 			label: 'Check domains',
@@ -42,7 +42,7 @@
 		{
 			label: 'Monitor API',
 			prompt: 'Show me the API errors from the last 24 hours.',
-			response: 'Found 3 API errors in the last 24 hours. 2x 422 validation errors on /v1/send (missing "to" field). 1x 429 rate limit exceeded at 03:14 UTC from IP 192.168.1.50. All other 12,847 requests returned 200.'
+			response: 'Found 3 API errors in the last 24 hours: two 422 validation errors on POST /api/emails (missing "to" field) and one 429 rate limit at 03:14 UTC. Every other request succeeded.'
 		}
 	];
 
@@ -86,17 +86,19 @@
 		{
 			icon: RobotIcon,
 			title: 'Automate email ops',
-			description: 'Build AI-powered workflows that react to delivery events, clean up suppression lists, and rotate API keys.'
+			description: 'Let an agent or a scheduled job check sending health, read events and send reports, with an API key and no browser.'
 		}
 	];
 
-	const mcpConfig = `{
+	// Hosted server, streamable HTTP (lettr-app routes/ai.php; docs.lettr.com/learn/mcp/setup, checked 9 Dec 2026).
+	const mcpConfig = `claude mcp add --transport http lettr https://app.lettr.com/mcp
+
+# or, in any MCP client's config, with an API key:
+{
   "mcpServers": {
     "lettr": {
-      "url": "https://mcp.lettr.com/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
+      "url": "https://app.lettr.com/mcp",
+      "headers": { "Authorization": "Bearer lttr_xxxxxxxxx" }
     }
   }
 }`;
@@ -169,7 +171,7 @@
 		<div class="mx-auto mt-20 max-w-3xl md:mt-28">
 			<h2 class="mb-3 text-center">Available actions</h2>
 			<p class="mx-auto mb-8 max-w-lg text-center text-body text-muted">
-				Every action maps to a real Lettr API endpoint. Your AI agent gets the same capabilities as your code.
+				A sample of about 80 tools. Your agent works with the same domains, templates and logs as your code.
 			</p>
 			<div class="grid gap-4 sm:grid-cols-2">
 				{#each actions as action}
@@ -209,12 +211,12 @@
 		<div class="mx-auto mt-20 max-w-2xl md:mt-28">
 			<h2 class="mb-3 text-center">Get started in 30 seconds</h2>
 			<p class="mx-auto mb-8 max-w-lg text-center text-body text-muted">
-				Add the Lettr MCP server to your AI tool configuration. One endpoint, one API key.
+				Add the hosted server to your AI tool. Sign in with OAuth, or pass an API key where there's no browser. <a class="text-primary underline underline-offset-2" href="https://docs.lettr.com/learn/mcp/setup" target="_blank" rel="noopener noreferrer">Setup for each client</a>.
 			</p>
 			<div class="border border-border/50 bg-surface p-6">
 				<div class="mb-3 flex items-center gap-2">
 					<div class="h-2.5 w-2.5 bg-primary/60"></div>
-					<span class="font-code text-xs text-white/50">mcp.json</span>
+					<span class="font-code text-xs text-white/50">terminal / mcp.json</span>
 				</div>
 				<pre class="overflow-x-auto font-code text-sm leading-relaxed text-white/90">{mcpConfig}</pre>
 			</div>
@@ -231,7 +233,7 @@
 				<div>
 					<h3 class="mb-1 text-base text-surface">Security by design</h3>
 					<p class="text-sm leading-relaxed text-muted">
-						The MCP server uses your existing API key with the same permissions and rate limits as direct API calls. All actions are logged and auditable. Scoped API keys let you limit what your AI agent can do -- read-only access for monitoring, or full write access for automation.
+						An agent only sees the team you connect it to. With OAuth it acts as you; with an API key it gets that key's level: Full access, or Sending only, and tools the key can't use are hidden. Sandbox keys can read and send but not change anything. Deletes and sends carry MCP's destructive hint, so clients like Claude can ask first. More in <a class="text-primary underline underline-offset-2" href="/ai/">Lettr for AI agents</a>.
 					</p>
 				</div>
 			</div>

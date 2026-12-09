@@ -5,7 +5,7 @@
 Key facts for context:
 
 - One platform for transactional and marketing email: REST API, SMTP relay on ports 587 and 465, and a built-in drag-and-drop editor powered by Topol
-- Official SDKs for Laravel, PHP, Node.js, Python, Go, Java, and Rust; MCP server for managing Lettr from AI assistants
+- Official SDKs for Laravel, PHP, Node.js, Python, Go, Java, and Rust; a hosted MCP server (https://app.lettr.com/mcp) so coding agents can set up and run Lettr
 - Free tier: 3,000 emails/month (100 a day), no credit card required
 - Account data stored in the EU; the security page lists every subprocessor and where it can process data
 - Dedicated IPs on Business and Enterprise, warm-up on request
@@ -22,6 +22,8 @@ Key facts for context:
 - [Free Email API](https://lettr.com/free-email-api/): Send 3,000 emails/month free, no card required.
 - [Inbound Email API](https://lettr.com/inbound-email-api/): Receive and parse incoming email in your app.
 - [MCP Server](https://lettr.com/platform/mcp/): Manage Lettr from AI assistants: Claude, Cursor, and other MCP clients.
+- [Lettr for AI agents](https://lettr.com/ai/): How coding agents connect to Lettr: the hosted MCP server at https://app.lettr.com/mcp (streamable HTTP; OAuth sign-in, or an `Authorization: Bearer lttr_...` key for headless use), what an agent can do (domains, templates, sending, contacts and campaigns, webhooks, logs), and the limits it works within (one team per connection, Full access or Sending only keys, sandbox keys). Lettr is not an inbox for agents: receiving email is set up in the dashboard, not over MCP.
+- [Lettr for builders](https://lettr.com/builders/): For indie hackers, founders and anyone building with an AI coding tool: password resets, verification, receipts, notifications, onboarding emails and newsletters from one account, set up by hand or by a coding agent.
 - [Email marketing](https://lettr.com/email-marketing/): Audiences and campaigns on the same platform as transactional.
 - [Multilingual campaigns](https://lettr.com/platform/multilingual-campaigns/): Send one email campaign in several languages; each contact receives the template version that matches the language stored on their contact record, with per-language subject and sender and a fallback to the primary language.
 - [Visual editor](https://lettr.com/platform/templates/): Built-in Topol-powered drag-and-drop template editor, so product teams edit without deploys.
@@ -33,6 +35,8 @@ Key facts for context:
 ## Set up Lettr
 
 - [Setup prompt for AI coding tools](https://lettr.com/setup-prompt.md): Plain-text instructions an AI coding agent (Claude Code, Cursor, ChatGPT) follows to add Lettr to an app: install the official package, send a test email with a sandbox key, then verify a domain.
+- [Connect the MCP server](https://docs.lettr.com/learn/mcp/setup): Claude Code: `claude mcp add --transport http lettr https://app.lettr.com/mcp`, then /mcp to sign in. Other clients (Claude.ai and Desktop, ChatGPT, Cursor, GitHub Copilot) are covered in the docs; any MCP client that supports remote HTTP servers can connect with an API key header.
+- [OpenAPI spec](https://app.lettr.com/openapi.json): OpenAPI 3.1 description of the REST API (emails, domains, templates, campaigns, audience, webhooks).
 
 ## Scenario: compare Lettr with competitors
 
