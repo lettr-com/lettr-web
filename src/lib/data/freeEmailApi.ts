@@ -8,8 +8,8 @@
  * 1,000), learn/domains/sending-domains (automatic approval check, most pass automatically),
  * learn/domains/domain-connect (one-click DNS on Cloudflare), learn/api-keys/sandbox, and
  * src/lib/data/pricing.ts (Free: 1 sending domain, 1 webhook endpoint, basic analytics, team
- * members, no inbound; Pro from $15: 10 domains, 1 inbound route). Logs: about 10 days on every
- * plan (docs: learn/events/introduction).
+ * members, no inbound; Pro from $15: 10 domains, 1 inbound route). Logs: 30 days, up to 90 on
+ * Enterprise (owner, 9 Dec 2026; the docs said about 10 days).
  * AWS SES: aws.amazon.com/ses/pricing on 2026-12-01 gives new customers up to $200 in Free Tier
  * credits, used within 12 months. Growth's data: people who start with a sandbox key add a domain
  * far less often, so the main path is sign up, add your domain, send for real.
@@ -23,7 +23,7 @@ export const freeFacts: { term: string; value: string }[] = [
   { term: "Sending", value: "REST API, SDKs and SMTP, one key" },
   { term: "Domains", value: "1 sending domain" },
   { term: "Webhooks", value: "1 endpoint" },
-  { term: "Logs", value: "10 days" },
+  { term: "Logs", value: "30 days" },
   { term: "At the limit", value: "Sends are rejected until the reset, never billed" },
 ];
 
@@ -46,7 +46,7 @@ export const freeIncluded = [
   {
     art: "card-inbox",
     title: "Logs and a webhook",
-    body: "Every send on a timeline for 10 days, and delivery events posted to one endpoint.",
+    body: "Every send on a timeline for 30 days, and delivery events posted to one endpoint.",
   },
   {
     art: "card-cursor",
@@ -67,7 +67,7 @@ export const freeInOut = {
     "REST API, SMTP relay and the official SDKs",
     "1 verified sending domain",
     "1 webhook endpoint",
-    "Basic analytics and 10 days of logs",
+    "Basic analytics and 30 days of logs",
     "Team members",
     "Marketing campaigns for up to 500 contacts",
   ],
@@ -171,7 +171,7 @@ export const sesCompare: { feature: string; lettr: string; ses: string }[] = [
   { feature: "Visual editor", lettr: "Drag-and-drop, included", ses: "None" },
   {
     feature: "Logs",
-    lettr: "10 days in the dashboard",
+    lettr: "30 days in the dashboard",
     ses: "Through CloudWatch or event publishing",
   },
 ];
@@ -190,7 +190,7 @@ export const freeFaqs: {
   {
     question: "What's included in the free plan, and what isn't?",
     answer:
-      "Included: 3,000 emails a month, 100 a day, the REST API, SMTP and official SDKs, 1 sending domain, 1 webhook endpoint, basic analytics, 10 days of logs, team members, and marketing for up to 500 contacts. Not included: inbound email, more domains and dedicated IPs.",
+      "Included: 3,000 emails a month, 100 a day, the REST API, SMTP and official SDKs, 1 sending domain, 1 webhook endpoint, basic analytics, 30 days of logs, team members, and marketing for up to 500 contacts. Not included: inbound email, more domains and dedicated IPs.",
     links: [{ label: "Compare plans", href: "/pricing/" }],
   },
   {
