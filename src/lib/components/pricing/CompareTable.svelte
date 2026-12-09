@@ -29,7 +29,7 @@
 	<p class="m-0 mb-4 text-xs text-subtle lg:hidden" data-markdown="skip">Swipe to compare</p>
 
 	<div class="-mx-6 overflow-x-auto px-6 md:-mx-8 md:px-8">
-		<table aria-label="Plan comparison" class="w-full min-w-[640px] border-collapse text-left">
+		<table aria-label="Plan comparison" class="w-full min-w-[640px] table-fixed border-collapse text-left">
 			<!-- The highlight is a column background, so it runs unbroken through the group headings that span every column. -->
 			<colgroup>
 				<col />
@@ -43,7 +43,7 @@
 					{#each heads as head (head.key)}
 						<th
 							scope="col"
-							class="pt-3.5 pb-3.5 text-center text-sm leading-5 {head.key === activePlan
+							class="w-[18%] pt-3.5 pb-3.5 text-center text-sm leading-5 {head.key === activePlan
 								? 'font-bold text-primary shadow-[inset_0_2px_0_var(--color-primary)]'
 								: 'font-normal text-subtle'}"
 						>
