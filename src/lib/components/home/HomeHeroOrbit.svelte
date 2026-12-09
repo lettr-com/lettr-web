@@ -259,7 +259,7 @@
 		visibility: hidden;
 	}
 
-	/* All five stay in the prerendered markup so crawlers and the markdown twin can read them. */
+	/* All six stay in the prerendered markup so crawlers and the markdown twin can read them. */
 	.orbit-stage :global(.orbit-tooltip.is-active) {
 		visibility: visible;
 		animation: tooltip-enter 0.14s ease-out;
@@ -330,14 +330,15 @@
 <section id="hero" class="orbit-hero relative pt-page">
 	<div class="relative z-20 flex flex-col items-start gap-6">
 		<h1 data-animate class="flex flex-col items-start type-display text-surface">
-			<span>Transactional and<br />marketing email</span>
-			<span class="type-accent leading-[1.15] text-primary">built for SaaS</span>
+			<!-- AI-era positioning (Dec 2026, docs/design/ai-positioning.md). The title tag keeps the ranking terms. -->
+			<span>The email layer</span>
+			<span class="type-accent leading-[1.15] text-primary">for your app.</span>
 		</h1>
 
 		<!-- 16px under the heading (the column's 24px gap less 8). -->
 		<p data-animate style="animation-delay:0.06s" class="-mt-2 max-w-[489px] type-lead text-pretty text-surface">
-			Your team builds every email in one editor.<br class="hidden sm:inline" />
-			You send transactional by API and marketing <span class="whitespace-nowrap">by campaign.</span>
+			Transactional and marketing email for whatever you're building. Send by API, SMTP or SDK, design in the editor,
+			or let your coding agent <span class="whitespace-nowrap">set it up.</span>
 			<span class="font-semibold whitespace-nowrap">One platform, one bill.</span>
 		</p>
 

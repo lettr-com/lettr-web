@@ -143,3 +143,9 @@ The first developer feature concept was **three large visual stories** (send, au
 - **Response:** each click now moves every slot (marketing, order, transactional) to the same next brand, in a fixed order through all eight. Each brand has one fixed layout, so its three emails read as one set. The email is at least 440px tall, with the footer pinned to its bottom, so the 400px frame always crops it. Link-style transactional emails (Northwind, Rosa, Kiln) gained a fallback link block. Rosa's order email now uses euros, matching its other emails.
 - **Analytics note:** `brand_demo_rebranded` now sends one brand id in `brands`, not three.
 - **Status:** implemented; ready for owner visual review.
+
+### 2026-12-09 — AI-era positioning
+
+- **Owner brief:** position Lettr as "The email layer for your app", API-first, human-friendly, agent-ready, without becoming an AI product. Show agent support early and tastefully; add an agent body to the globe; two setup journeys; principles cards in place of Free / EU / Topol.
+- **Response:** new hero H1 and lead; sixth orbit body (`agent`, a dithered terminal with an antenna) that starts in view; "Two ways to start" right after the hero; principles cards in the old point-cards slot with the three trust facts on one line beneath; agent FAQ. Variations and claim checks in [`ai-positioning.md`](ai-positioning.md).
+- **Status:** implemented on `redesign/ai-positioning`; ready for owner visual review.
