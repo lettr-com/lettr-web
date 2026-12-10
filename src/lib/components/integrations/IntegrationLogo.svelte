@@ -2,7 +2,7 @@
 	import type { Integration } from '$lib/integrations/types';
 
 	interface Props {
-		entry: Pick<Integration, 'name' | 'logo' | 'wordmark' | 'lettermark' | 'brandLogo' | 'logoScale'>;
+		entry: Pick<Integration, 'name' | 'logo' | 'wordmark' | 'onDarkGlyph' | 'lettermark' | 'brandLogo' | 'logoScale'>;
 		/** Rendered width and height of the mark's box. */
 		size?: number;
 		/** Text colour class for a one-colour glyph, drawn as a mask. Brand logos ignore it. */
@@ -23,19 +23,21 @@
 	const initial = $derived(entry.lettermark ?? entry.name.charAt(0).toUpperCase());
 	// longer marks shrink so they stay inside the box
 	const initialScale = $derived(initial.length > 1 ? 0.55 : 0.8);
+	const wordmarkSrc = $derived((onDark && entry.onDarkGlyph?.wordmark) || entry.wordmark);
+	const logoSrc = $derived((onDark && entry.onDarkGlyph?.logo) || entry.logo);
 	const brandSrc = $derived(
 		entry.brandLogo ? (onDark ? (entry.brandLogo.dark ?? entry.brandLogo.light) : entry.brandLogo.light) : undefined
 	);
 </script>
 
-{#if wide && entry.wordmark}
+{#if wide && wordmarkSrc}
 	<!-- a wide one-colour logo, as wide as about two and a half square marks so it carries the same weight -->
 	<span
 		class="block shrink-0 bg-current opacity-75 {tone} {className}"
 		style:width="{Math.round(size * 2.6)}px"
 		style:height="{Math.round(size * 0.5)}px"
-		style:mask="url({entry.wordmark}) center / contain no-repeat"
-		style:-webkit-mask="url({entry.wordmark}) center / contain no-repeat"
+		style:mask="url({wordmarkSrc}) center / contain no-repeat"
+		style:-webkit-mask="url({wordmarkSrc}) center / contain no-repeat"
 		aria-hidden="true"
 	></span>
 {:else if brandSrc}
@@ -49,13 +51,13 @@
 		loading="lazy"
 		decoding="async"
 	/>
-{:else if entry.logo}
+{:else if logoSrc}
 	<span
 		class="block shrink-0 bg-current opacity-75 {tone} {className}"
 		style:width="{markSize}px"
 		style:height="{markSize}px"
-		style:mask="url({entry.logo}) center / contain no-repeat"
-		style:-webkit-mask="url({entry.logo}) center / contain no-repeat"
+		style:mask="url({logoSrc}) center / contain no-repeat"
+		style:-webkit-mask="url({logoSrc}) center / contain no-repeat"
 		aria-hidden="true"
 	></span>
 {:else}
