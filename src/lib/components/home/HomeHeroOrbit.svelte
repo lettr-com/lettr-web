@@ -330,9 +330,8 @@
 <section id="hero" class="orbit-hero relative pt-page">
 	<div class="relative z-20 flex flex-col items-start gap-6">
 		<h1 data-animate class="flex flex-col items-start type-display text-surface">
-			<!-- AI-era positioning (Dec 2026, docs/design/ai-positioning.md). The title tag keeps the ranking terms. -->
-			<span>The email layer</span>
-			<span class="type-accent leading-[1.15] text-primary">for your app.</span>
+			<span>Transactional and<br />marketing email</span>
+			<span class="type-accent leading-[1.15] text-primary">built for SaaS</span>
 		</h1>
 
 		<!-- 16px under the heading (the column's 24px gap less 8). -->
