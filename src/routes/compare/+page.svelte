@@ -4,7 +4,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
-	import { checkedLabel, freePlan, lettr, maxSavings, providerList } from '$lib/data/providers';
+	import { checkedLabel, freePlan, lettr, maxMarkup, maxSavings, providerList } from '$lib/data/providers';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
@@ -198,6 +198,7 @@
 		<ul class="m-0 grid list-none grid-cols-2 gap-2 p-0 md:grid-cols-3 lg:grid-cols-6">
 			{#each providerList as provider (provider.slug)}
 				{@const savings = maxSavings(provider)}
+				{@const markup = maxMarkup(provider)}
 				<li class="flex">
 					<a
 						href="/compare/{provider.slug}/"
@@ -206,15 +207,18 @@
 					>
 						<img src={provider.logo} alt="" class="size-8 {provider.slug === 'resend' ? 'scale-[1.8]' : ''}" />
 						<span class="type-h6 text-surface underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-surface">{provider.name}</span>
-						{#if savings > 0}
-							<span class="text-xs text-primary-strong">Up to {savings}% cheaper</span>
+						{#if markup > 0}
+							<span class="flex flex-wrap justify-center gap-x-1 text-xs text-primary-strong">
+								<span>Up to {markup}% more</span>
+								<span>expensive</span>
+							</span>
 						{/if}
 					</a>
 				</li>
 			{/each}
 		</ul>
 		<div class="flex flex-col items-center gap-3 border-t border-hairline pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
-			<p class="m-0 text-sm text-subtle">Percentages are the lower monthly price for sending email, from each comparison's price table.</p>
+			<p class="m-0 text-sm text-subtle">Percentages are how much more each provider charges a month than Lettr for sending email, from each comparison's price table.</p>
 			<p class="m-0 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-subtle">
 				<span>Roundups:</span>
 				{#each guides as guide (guide.slug)}
