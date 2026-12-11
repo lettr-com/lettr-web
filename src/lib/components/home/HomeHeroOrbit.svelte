@@ -293,10 +293,15 @@
 	}
 
 	@media (min-width: 1200px) {
-		/* Capped at 760px so the globe stays 30px or more inside the page frame on tall screens. */
+		/*
+		 * Capped at 760px so the globe stays 30px or more inside the page frame on tall screens.
+		 * The next section has no top padding here, so on short windows, where the copy outgrows
+		 * the min-height, the bottom padding keeps a section's 64px under the badges.
+		 */
 		.orbit-hero {
 			--stage: clamp(560px, min(48vw, 84vh), 760px);
 			min-height: calc(var(--stage) * 0.9 + 60px);
+			padding-bottom: 64px;
 		}
 
 		/* Stays off the right edge on small laptops, and near the content on wide screens. */
