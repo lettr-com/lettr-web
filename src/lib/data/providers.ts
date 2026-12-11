@@ -82,6 +82,16 @@ export function maxSavings(provider: ProviderData): number {
   return Math.max(0, ...differences(provider));
 }
 
+/** The most the competitor costs over Lettr in the price table, in whole percent of Lettr's price; 0 when it is never dearer. */
+export function maxMarkup(provider: ProviderData): number {
+  const markups = provider.prices
+    .filter((row): row is PriceRow & { competitor: number } => row.competitor !== null)
+    .map((row) =>
+      Math.round(((row.competitor - lettrPrice(row.volume)) / lettrPrice(row.volume)) * 100),
+    );
+  return Math.max(0, ...markups);
+}
+
 /** The smallest saving in the price table. */
 export function minSavings(provider: ProviderData): number {
   return Math.min(...differences(provider));
