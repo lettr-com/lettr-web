@@ -6,9 +6,11 @@
 	interface Props {
 		/** Replaces the heading. */
 		heading?: string;
+		/** Where the calculator is tracked from. */
+		placement?: string;
 	}
 
-	let { heading = 'One invoice.' }: Props = $props();
+	let { heading = 'One invoice.', placement = 'home_pricing' }: Props = $props();
 </script>
 
 <section id="pricing" aria-labelledby="pricing-heading" class="section-y flex flex-col gap-10">
@@ -19,5 +21,5 @@
 		</p>
 	</div>
 
-	<PriceCalculator placement="home_pricing" link={{ label: 'Compare plans', href: '/pricing/' }} />
+	<PriceCalculator {placement} link={{ label: 'Compare plans', href: '/pricing/' }} />
 </section>

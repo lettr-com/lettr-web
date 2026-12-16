@@ -5,7 +5,7 @@
 	// "What is Lettr?" that AI answers and the markdown twin can quote. Answers are in the HTML (inert
 	// while a row is closed), and the same text goes into FAQPage JSON-LD. Copy from discovery/hifi-homepage-copy.md §8,
 	// with the sandbox line dropped (growth log, 25 Nov) and two questions growth asked for: pricing and
-	// automations (not launched). No Mailchimp importer exists, so moving names API senders only.
+	// automations (not launched). The sandbox came back on 16 Dec as a staging safeguard (growth brief sandbox-testing.md). No Mailchimp importer exists, so moving names API senders only.
 	interface Faq {
 		question: string;
 		answer: string;
@@ -45,6 +45,12 @@
 				{ label: 'Lettr for AI agents', href: '/ai/' },
 				{ label: 'Setup prompt', href: '/setup-prompt.md' }
 			]
+		},
+		{
+			question: 'Can I test without emailing real customers?',
+			answer:
+				'Yes. Use a sandbox key in development and staging: every test email goes to you, never to a customer. Sandbox sends are free and need no domain, and production uses a live key.',
+			links: [{ label: 'Sandbox keys', href: '/platform/sandbox/' }]
 		},
 		{
 			question: 'Do you have automations?',
