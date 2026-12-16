@@ -176,14 +176,19 @@
 			</li>
 		{/each}
 	</ol>
-	<a
-		href="https://docs.lettr.com/learn/api-keys/sandbox"
-		target="_blank"
-		rel="noopener noreferrer"
-		class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
-	>
-		How sandbox keys work
-	</a>
+	<!-- Growth brief 16 Dec 2026: the sandbox as a staging safeguard, not only a first step. -->
+	<div class="flex flex-col gap-6 bg-surface p-6 md:flex-row md:items-end md:justify-between md:gap-10 md:p-8">
+		<div class="flex flex-col gap-2">
+			<h3 class="type-h4 m-0 text-white">Test with a key that can’t reach customers.</h3>
+			<p class="m-0 max-w-measure text-base leading-[1.6] text-white/75">
+				A sandbox key sends every email to you, from a ready-made test domain, for free. Use it in development, staging and CI,
+				and switch to a live key for production.
+			</p>
+		</div>
+		<a href="/platform/sandbox/" class="shrink-0 self-start text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white md:self-end">
+			How sandbox keys work
+		</a>
+	</div>
 </section>
 
 <section aria-labelledby="idempotency-heading" class="section-y flex flex-col gap-10">
