@@ -201,7 +201,7 @@
 			<!-- Inbox -->
 			<div class="flex flex-col bg-white shadow-[0_0_0_1px_#eee7ea,0_24px_48px_rgb(17_24_39/0.08)] sm:max-w-[400px] xl:absolute xl:top-[446px] xl:left-0 xl:w-[400px]" aria-hidden="true">
 				<div class="flex items-center justify-between border-b border-[#eee7ea] px-4 py-3.5">
-					<span class="text-caption leading-4 font-semibold text-surface">jana@northwind.io</span>
+					<span class="text-caption leading-4 font-semibold text-surface">olivia.hart@gmail.com</span>
 					<span class="flex items-center gap-1.5">
 						<span class="h-1.5 w-1.5 shrink-0 {emails > 1 ? 'bg-[#b45309]' : 'bg-green'}"></span>
 						<span class="font-code text-[11px] leading-[14px] {emails > 1 ? 'text-[#b45309]' : 'text-muted'}">
@@ -219,7 +219,7 @@
 								<span class="text-xs leading-4 text-muted">{copy === 0 ? '14:02' : '14:03'}</span>
 							</span>
 							<span class="text-caption leading-4 text-surface">Your order is on its way</span>
-							<span class="truncate text-xs leading-4 text-muted">Hi Jana, good news. Order NW-20418 left our warehouse today.</span>
+							<span class="truncate text-xs leading-4 text-muted">Hi Olivia, good news. Order NW-20418 left our warehouse today.</span>
 						</div>
 					{/if}
 				{/each}

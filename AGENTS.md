@@ -43,6 +43,7 @@ Operational guide for coding agents working in `lettr-web`.
 - Render the homepage art (point cards, record band, closing, the editor accordion row, the dithered Zaptime mark) from the scenes in `tools/blog-images/home-art.mjs`: `vp run home:art`. Commit the files it writes to `static/home/art/`.
 - Render the footer wordmark (inflated, lit and dithered like the illustrations) with `vp run footer:wordmark`. Re-run it if the wordmark or the plum palette changes, and commit the files it writes to `static/home/wordmark/`.
 - Render the integrations page art from the scenes in `tools/blog-images/integrations.mjs`: `vp run integrations:images`. Commit the files it writes to `static/integrations/`.
+- Render the /builders/ UI animations (Remotion) from `tools/videos/src/`: `cd tools/videos && npm install && npm run render`. Commit the `.mp4` and `.webp` files it writes to `static/builders/`. Details in `tools/videos/README.md`.
 
 ## Lint / Typecheck / Test Commands
 

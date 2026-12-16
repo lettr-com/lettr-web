@@ -14,6 +14,7 @@ const langs = [
   "rust",
   "bash",
   "shell",
+  "yaml",
 ];
 const aliases: Record<string, string> = { ts: "typescript", js: "javascript", sh: "bash" };
 

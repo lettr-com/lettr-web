@@ -15,11 +15,26 @@
 
 	// The redesigned homepage (Dec 2026), from the "Final" lab variant with the owner's choices.
 	let { data }: PageProps = $props();
+
+	// The three product principles (AI-era positioning, Dec 2026) replaced the Free / EU / Topol cards;
+	// those three facts moved to the line under the cards, and stay in the hero badges, pricing and FAQ.
+	const principles = [
+		{ art: 'card-braces', title: 'API-first.', body: 'Sending, domains, templates, campaigns and contacts, all through the API.', href: '/email-api/' },
+		{ art: 'card-cursor', title: 'Human-friendly.', body: 'A drag-and-drop editor and dashboard your whole team can use.', href: '/platform/templates/' },
+		{ art: 'card-agent', title: 'Agent-ready.', body: 'Connect your agent over MCP. It gets the domains, templates and logs you do.', href: '/ai/', strip: true }
+	];
 </script>
 
 <HomeHeroOrbit />
 <DevTeamsSection codeTabs={data.codeTabs} />
-<PointCards />
+<section aria-label="How Lettr works" class="section-y flex flex-col gap-8">
+	<PointCards cards={principles} label="Lettr's principles" padded={false} />
+	<p class="m-0 text-base leading-[1.6] text-muted-light">
+		<a href="/free-email-api/" class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">Free up to 3,000 emails a month</a>, no card.
+		<a href="/security/" class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">Account data stored in the EU</a>.
+		Built by <a href="/about/" class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">the team behind Topol and Ecomail</a>.
+	</p>
+</section>
 <SendingLanesSection />
 <MarqueeBand />
 <CaseStudySection />

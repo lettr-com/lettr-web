@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
+	import CopyIcon from 'phosphor-svelte/lib/CopyIcon';
 	import CreditCard from 'phosphor-svelte/lib/CreditCard';
 	import GlobeHemisphereWest from 'phosphor-svelte/lib/GlobeHemisphereWest';
 	import ShieldCheck from 'phosphor-svelte/lib/ShieldCheck';
@@ -7,6 +9,8 @@
 	import HeroTooltip, { heroHoverQuery } from '$lib/components/HeroTooltip.svelte';
 	import { buildRegisterUrl, registerUrl } from '$lib/utils/utm';
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
+	import SetupPromptForAgents from '$lib/components/SetupPromptForAgents.svelte';
+	import { setupPrompt, setupPromptPath } from '$lib/data/setupPrompt';
 	import { createOrbit, orbitBodies as bodies, poseAt, type OrbitBody } from './heroOrbit';
 
 	const maxFrameSeconds = 0.1;
@@ -19,6 +23,25 @@
 	const tooltips: HTMLDivElement[] = $state([]);
 	let activeIndex: number | null = $state(null);
 	let isTooltipBelow = false;
+	let isPromptCopied = $state(false);
+	let promptCopiedTimer: ReturnType<typeof setTimeout> | undefined;
+
+	// The button is a link to the plain-text prompt: a modified click opens it, and if the
+	// clipboard is refused the page opens instead, so the prompt is never out of reach.
+	async function copySetupPrompt(event: MouseEvent) {
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+		event.preventDefault();
+		try {
+			await navigator.clipboard.writeText(setupPrompt);
+		} catch {
+			window.location.href = setupPromptPath;
+			return;
+		}
+		isPromptCopied = true;
+		clearTimeout(promptCopiedTimer);
+		promptCopiedTimer = setTimeout(() => (isPromptCopied = false), 2000);
+		void capturePosthogEvent('setup_prompt_copied', { placement: 'home_hero' });
+	}
 
 	function trackHeroCta(label: string, href: string, variant: 'primary' | 'secondary') {
 		void capturePosthogEvent('cta_clicked', {
@@ -236,7 +259,7 @@
 		visibility: hidden;
 	}
 
-	/* All five stay in the prerendered markup so crawlers and the markdown twin can read them. */
+	/* All six stay in the prerendered markup so crawlers and the markdown twin can read them. */
 	.orbit-stage :global(.orbit-tooltip.is-active) {
 		visibility: visible;
 		animation: tooltip-enter 0.14s ease-out;
@@ -270,10 +293,15 @@
 	}
 
 	@media (min-width: 1200px) {
-		/* Capped at 760px so the globe stays 30px or more inside the page frame on tall screens. */
+		/*
+		 * Capped at 760px so the globe stays 30px or more inside the page frame on tall screens.
+		 * The next section has no top padding here, so on short windows, where the copy outgrows
+		 * the min-height, the bottom padding keeps a section's 64px under the badges.
+		 */
 		.orbit-hero {
 			--stage: clamp(560px, min(48vw, 84vh), 760px);
 			min-height: calc(var(--stage) * 0.9 + 60px);
+			padding-bottom: 64px;
 		}
 
 		/* Stays off the right edge on small laptops, and near the content on wide screens. */
@@ -313,8 +341,8 @@
 
 		<!-- 16px under the heading (the column's 24px gap less 8). -->
 		<p data-animate style="animation-delay:0.06s" class="-mt-2 max-w-[489px] type-lead text-pretty text-surface">
-			Your team builds every email in one editor.<br class="hidden sm:inline" />
-			You send transactional by API and marketing <span class="whitespace-nowrap">by campaign.</span>
+			Transactional and marketing email for whatever you're building. Send by API, SMTP or SDK, design in the editor,
+			or let your coding agent <span class="whitespace-nowrap">set it up.</span>
 			<span class="font-semibold whitespace-nowrap">One platform, one bill.</span>
 		</p>
 
@@ -325,15 +353,31 @@
 				href={registerHref}
 				onclick={() => trackHeroCta('Get started', registerHref, 'primary')}
 			>Get started</Button>
+			<!-- Both labels share one grid cell, so the button keeps its width when it says Copied. -->
 			<Button
 				variant="secondary"
 				size="lg"
-				href="https://docs.lettr.com/introduction"
-				target="_blank"
-				rel="noopener noreferrer"
-				onclick={() => trackHeroCta('See docs', 'https://docs.lettr.com/introduction', 'secondary')}
-			>See docs</Button>
+				href={setupPromptPath}
+				onclick={copySetupPrompt}
+				aria-label="Copy setup prompt for an AI coding tool"
+				title="Copy a prompt for Claude Code, Cursor or ChatGPT that sets Lettr up in your app"
+				data-markdown="skip"
+			>
+				<span class="grid">
+					<span class="col-start-1 row-start-1 inline-flex items-center justify-center gap-2 {isPromptCopied ? 'invisible' : ''}">
+						<CopyIcon aria-hidden="true" />Copy setup prompt
+					</span>
+					<span class="col-start-1 row-start-1 inline-flex items-center justify-center gap-2 {isPromptCopied ? '' : 'invisible'}" aria-hidden="true">
+						<CheckIcon weight="bold" />Copied
+					</span>
+				</span>
+			</Button>
+			<span class="sr-only" aria-live="polite">
+				{isPromptCopied ? 'Setup prompt copied' : ''}
+			</span>
 		</div>
+
+		<SetupPromptForAgents />
 
 		<ul data-animate style="animation-delay:0.18s" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
 			{#each badges as badge (badge.label)}

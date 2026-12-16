@@ -174,6 +174,12 @@ export const mcpReads: { title: string; body: string; href: string; external: bo
     external: true,
   },
   {
+    title: "Lettr for AI agents",
+    body: "How agents connect, what they can do, and the limits they work within.",
+    href: "/ai/",
+    external: false,
+  },
+  {
     title: "Analytics and logs",
     body: "The events, analytics and API logs your assistant reads from.",
     href: "/platform/analytics/",
@@ -183,12 +189,6 @@ export const mcpReads: { title: string; body: string; href: string; external: bo
     title: "Email API",
     body: "Send from your code with the REST API, SMTP and official SDKs.",
     href: "/email-api/",
-    external: false,
-  },
-  {
-    title: "Email marketing",
-    body: "The campaigns and audience your assistant can manage.",
-    href: "/email-marketing/",
     external: false,
   },
 ];

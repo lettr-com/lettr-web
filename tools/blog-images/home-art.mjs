@@ -55,6 +55,19 @@ const scenes = {
     palette: "plum",
     layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
   },
+  // Homepage principles cards (Dec 2026): API-first, agent-ready. Human-friendly reuses card-cursor.
+  "card-braces": {
+    object: "braces",
+    rotate: -6,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
+  "card-agent": {
+    object: "agent-terminal",
+    rotate: 4,
+    palette: "plum",
+    layout: { cols: 72, rows: 72, x: 0.5, y: 0.5, scale: 0.72 },
+  },
   // The pricing page's marketing card: the campaigns megaphone in green.
   "card-megaphone": {
     object: "megaphone",
@@ -215,3 +228,28 @@ for (const [id, { object, file, rotate, palette: name, layout }] of Object.entri
     .toFile(join(OUT, `${id}.png`));
   console.log(id);
 }
+
+/*
+ * The hero orbit's agent body (Dec 2026). The other five orbit sprites came from Paper; this one is
+ * dithered here to match them: 96x96 cells shown at 4px, the server and shield's ink ramp, clear ground.
+ */
+const orbitInk = {
+  ramp: ["#1f2937", "#39485f", "#d1d5db", "#f7f1f3"],
+  ground: 0,
+  object: [0.12, 1],
+};
+const orbitLayout = { cols: 96, rows: 96, x: 0.5, y: 0.5, scale: 0.97 };
+const agentPixels = dither(
+  await lightField({ object: "agent-terminal", rotate: -6 }, orbitInk, orbitLayout),
+  orbitInk,
+  orbitLayout.cols,
+  orbitLayout.rows,
+  { transparent: true },
+);
+await sharp(agentPixels, {
+  raw: { width: orbitLayout.cols, height: orbitLayout.rows, channels: 4 },
+})
+  .resize(384, 384, { kernel: "nearest" })
+  .png({ palette: true, colors: 8, compressionLevel: 9 })
+  .toFile(join(here, "../../static/home/orbit/agent.png"));
+console.log("orbit agent");

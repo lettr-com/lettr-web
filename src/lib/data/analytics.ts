@@ -65,7 +65,7 @@ export const historyTabs: SwitcherTab[] = [
 ];
 
 export const analyticsFacts: { term: string; value: string }[] = [
-  { term: "Event history", value: "Every email, kept about 10 days" },
+  { term: "Event history", value: "Every email, kept 30 days (up to 90 on Enterprise)" },
   { term: "Search by", value: "Recipient address, event type and date" },
   { term: "One email", value: "Its timeline, recipient and sender details" },
   { term: "Analytics", value: "Delivery and engagement over time, kept about 6 months" },
@@ -199,7 +199,7 @@ export const analyticsFaqs: Faq[] = [
   {
     question: "How long does Lettr keep email events?",
     answer:
-      "Event history and the details of each email are kept for about 10 days. Aggregated analytics are kept for about 6 months, and API request logs for 30 days. To keep events longer, send them to your own system with webhooks.",
+      "Event history and the details of each email are kept for 30 days, or up to 90 days on Enterprise. Aggregated analytics are kept for about 6 months, and API request logs for 30 days. To keep events longer, send them to your own system with webhooks.",
     links: [{ label: "Data retention", href: retentionDocsHref }],
   },
   {

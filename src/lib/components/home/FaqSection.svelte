@@ -5,7 +5,7 @@
 	// "What is Lettr?" that AI answers and the markdown twin can quote. Answers are in the HTML (inert
 	// while a row is closed), and the same text goes into FAQPage JSON-LD. Copy from discovery/hifi-homepage-copy.md §8,
 	// with the sandbox line dropped (growth log, 25 Nov) and two questions growth asked for: pricing and
-	// automations (not launched). No Mailchimp importer exists, so moving names API senders only.
+	// automations (not launched). The sandbox came back on 16 Dec as a staging safeguard (growth brief sandbox-testing.md). No Mailchimp importer exists, so moving names API senders only.
 	interface Faq {
 		question: string;
 		answer: string;
@@ -24,7 +24,7 @@
 		{
 			question: 'What is Lettr?',
 			answer:
-				'Email for SaaS: the emails your app sends (password resets, receipts, invites) and the campaigns your team sends, in one account. Developers connect by API, SMTP or SDK. The team edits templates in a drag-and-drop editor, with languages and synced sections. Every send and delivery event is logged.'
+				'The email layer for your app: the emails your app sends (password resets, receipts, invites) and the campaigns your team sends, in one account. Developers connect by API, SMTP or SDK, and coding agents connect over MCP. The team edits templates in a drag-and-drop editor, with languages and synced sections. Every send and delivery event is logged.'
 		},
 		{
 			question: 'How does pricing work?',
@@ -35,7 +35,22 @@
 		{
 			question: 'Do I need a developer?',
 			answer:
-				'For the first connection, yes: one API call. After that your team edits templates and sends campaigns without code changes. (SMTP works too, but editor templates need the API.)'
+				'For the first connection, someone adds one API call, or lets a coding agent do it with our setup prompt. After that your team edits templates and sends campaigns without code changes. (SMTP works too, but editor templates need the API.)'
+		},
+		{
+			question: 'Can my coding agent set up Lettr?',
+			answer:
+				'Yes. Paste our setup prompt into Claude Code, Cursor or another coding agent and it installs the package and sends a test with a sandbox key. Or connect our hosted MCP server at app.lettr.com/mcp, and the agent can add domains, build templates, send and read the logs, inside the team you connect it to.',
+			links: [
+				{ label: 'Lettr for AI agents', href: '/ai/' },
+				{ label: 'Setup prompt', href: '/setup-prompt.md' }
+			]
+		},
+		{
+			question: 'Can I test without emailing real customers?',
+			answer:
+				'Yes. Use a sandbox key in development and staging: every test email goes to you, never to a customer. Sandbox sends are free and need no domain, and production uses a live key.',
+			links: [{ label: 'Sandbox keys', href: '/platform/sandbox/' }]
 		},
 		{
 			question: 'Do you have automations?',

@@ -1,0 +1,21 @@
+{
+  "name": "lettr-videos",
+  "private": true,
+  "description": "Remotion compositions for the site's UI animations (the /builders/ agent cards). Renders to static/builders/.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "@remotion/google-fonts": "4.0.484",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.484",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}

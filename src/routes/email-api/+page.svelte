@@ -12,6 +12,7 @@
 	import { capturePosthogEvent, trackSignupClick } from '$lib/analytics/posthog';
 	import { jsonLdScript } from '$lib/utils/jsonLd';
 	import { productPageJsonLd } from '$lib/utils/pageJsonLd';
+	import SetupPromptForAgents from '$lib/components/SetupPromptForAgents.svelte';
 	import type { PageProps } from './$types';
 
 	/*
@@ -47,7 +48,7 @@
 		{ art: 'card-document', title: 'Official SDKs', body: 'Node.js, PHP and Laravel, Python, Go, Rust and Java, typed and documented.' },
 		{ art: 'card-clock', title: 'No double sends', body: 'Retry with the same Idempotency-Key within 24 hours and get the first result back.' },
 		{ art: 'card-bell', title: 'Webhooks', body: '22 event types, from delivery to bounce, posted to your endpoint as they happen.' },
-		{ art: 'card-inbox', title: 'Searchable logs', body: 'Every send and event on one timeline, kept for about 10 days.' },
+		{ art: 'card-inbox', title: 'Searchable logs', body: 'Every send and event on one timeline, kept for 30 days.' },
 		{ art: 'card-cursor', title: 'Templates your team edits', body: 'Built in a drag-and-drop editor and sent by template ID, so copy changes need no deploy.', href: '/platform/templates/' }
 	];
 
@@ -175,14 +176,19 @@
 			</li>
 		{/each}
 	</ol>
-	<a
-		href="https://docs.lettr.com/learn/api-keys/sandbox"
-		target="_blank"
-		rel="noopener noreferrer"
-		class="self-start text-sm text-surface underline decoration-border underline-offset-4 hover:decoration-surface"
-	>
-		How sandbox keys work
-	</a>
+	<!-- Growth brief 16 Dec 2026: the sandbox as a staging safeguard, not only a first step. -->
+	<div class="flex flex-col gap-6 bg-surface p-6 md:flex-row md:items-end md:justify-between md:gap-10 md:p-8">
+		<div class="flex flex-col gap-2">
+			<h3 class="type-h4 m-0 text-white">Test with a key that can’t reach customers.</h3>
+			<p class="m-0 max-w-measure text-base leading-[1.6] text-white/75">
+				A sandbox key sends every email to you, from a ready-made test domain, for free. Use it in development, staging and CI,
+				and switch to a live key for production.
+			</p>
+		</div>
+		<a href="/platform/sandbox/" class="shrink-0 self-start text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white md:self-end">
+			How sandbox keys work
+		</a>
+	</div>
 </section>
 
 <section aria-labelledby="idempotency-heading" class="section-y flex flex-col gap-10">
@@ -265,6 +271,8 @@
 		{/each}
 	</ul>
 </section>
+
+<SetupPromptForAgents />
 
 <InvoiceSection heading="How much does it cost?" />
 

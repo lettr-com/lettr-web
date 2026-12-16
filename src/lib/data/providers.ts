@@ -11,6 +11,8 @@
  * - no retention number for Lettr (billing and the events docs disagree) and no EU claim beyond
  *   the approved "Account data is stored in the EU".
  * Text may use {range} ("12 to 31%") and {max} ("31%"), filled from `prices`.
+ * The Testing row (added 16 Dec 2026) comes from growth's research in
+ * docs/growth/pages/research/test-environments-competitors.md, each line from the vendor's own docs.
  */
 import { transactionalSteps } from "./pricing";
 
@@ -80,6 +82,16 @@ function differences(provider: ProviderData): number[] {
 /** The biggest saving in the price table; 0 when Lettr is never cheaper. */
 export function maxSavings(provider: ProviderData): number {
   return Math.max(0, ...differences(provider));
+}
+
+/** The most the competitor costs over Lettr in the price table, in whole percent of Lettr's price; 0 when it is never dearer. */
+export function maxMarkup(provider: ProviderData): number {
+  const markups = provider.prices
+    .filter((row): row is PriceRow & { competitor: number } => row.competitor !== null)
+    .map((row) =>
+      Math.round(((row.competitor - lettrPrice(row.volume)) / lettrPrice(row.volume)) * 100),
+    );
+  return Math.max(0, ...markups);
 }
 
 /** The smallest saving in the price table. */
@@ -163,6 +175,7 @@ export const lettr = {
   free: "3,000 emails a month (100 a day) and 500 marketing contacts, with no end date",
   sending: "REST API and SMTP relay, with idempotency keys and scheduled sending",
   sdks: "Node.js, PHP, Python, Go, Rust and Java, plus a Laravel package",
+  testing: "A separate sandbox key: every send goes only to you, free, no domain needed",
   inbound: "Parsed to JSON on your endpoint, on Pro (1 route) and Business (10 routes)",
   campaigns: "Campaigns to lists and segments, priced per stored contact ($10 for 2,000)",
   automations: "Not yet",
@@ -176,6 +189,7 @@ function rows(competitor: {
   free: string;
   sending: string;
   sdks: string;
+  testing: string;
   inbound: string;
   campaigns: string;
   automations: string;
@@ -189,6 +203,7 @@ function rows(competitor: {
     { feature: "Free plan", lettr: lettr.free, competitor: competitor.free },
     { feature: "Sending", lettr: lettr.sending, competitor: competitor.sending },
     { feature: "Official SDKs", lettr: lettr.sdks, competitor: competitor.sdks },
+    { feature: "Testing", lettr: lettr.testing, competitor: competitor.testing },
     { feature: "Inbound email", lettr: lettr.inbound, competitor: competitor.inbound },
     { feature: "Marketing campaigns", lettr: lettr.campaigns, competitor: competitor.campaigns },
     { feature: "Automations", lettr: lettr.automations, competitor: competitor.automations },
@@ -216,11 +231,17 @@ export const providers: Record<string, ProviderData> = {
     sources: [
       { label: "resend.com/pricing", url: "https://resend.com/pricing" },
       { label: "resend.com/docs", url: "https://resend.com/docs" },
+      {
+        label: "Resend test emails",
+        url: "https://resend.com/docs/dashboard/emails/send-test-emails",
+      },
     ],
     rows: rows({
       free: "3,000 emails a month (100 a day) and 1,000 marketing contacts",
       sending: "REST API and SMTP relay",
       sdks: "Node.js, PHP, Laravel, Python, Ruby, Go, Java, Rust and .NET",
+      testing:
+        "No test key: dev and staging use a live key, with test addresses like delivered@resend.dev that count toward your quota",
       inbound: "On every plan, the free one included",
       campaigns: "Broadcasts, priced per contact ($40 for 5,000)",
       automations: "Event-triggered, with delays and branches",
@@ -233,6 +254,7 @@ export const providers: Record<string, ProviderData> = {
       "You want account data stored in the EU, not only an EU sending region.",
       "You send 500,000 emails or more a month, where the gap reaches {max}.",
       "Your campaigns go to a few thousand contacts: 5,000 cost $30 a month on Lettr.",
+      "You want staging and CI to use a separate key that can never reach a real customer.",
     ],
     pickCompetitor: [
       "You need automated sequences, like a welcome series, today.",
@@ -268,11 +290,17 @@ export const providers: Record<string, ProviderData> = {
     sources: [
       { label: "postmarkapp.com/pricing", url: "https://postmarkapp.com/pricing" },
       { label: "postmarkapp.com/eu-privacy", url: "https://postmarkapp.com/eu-privacy" },
+      {
+        label: "Postmark sandbox mode",
+        url: "https://postmarkapp.com/developer/user-guide/sandbox-mode",
+      },
     ],
     rows: rows({
       free: "100 emails a month",
       sending: "REST API and SMTP relay",
       sdks: "TypeScript, Node.js, Python, Ruby, .NET, Java and PHP",
+      testing:
+        "A test token and sandbox servers: mail is processed but never sent, and sandbox sends count toward your monthly volume",
       inbound: "On Pro and Platform plans, not on Basic",
       campaigns: "Broadcast streams sent through the API; no contact lists or campaign builder",
       automations: "None",
@@ -322,11 +350,17 @@ export const providers: Record<string, ProviderData> = {
         label: "twilio.com SendGrid Email API pricing",
         url: "https://www.twilio.com/en-us/products/email-api/pricing",
       },
+      {
+        label: "SendGrid sandbox mode",
+        url: "https://www.twilio.com/docs/sendgrid/for-developers/sending-email/sandbox-mode",
+      },
     ],
     rows: rows({
       free: "A 60-day trial at 100 emails a day, then it ends",
       sending: "REST API and SMTP relay",
       sdks: "C#, Go, Java, Node.js, PHP, Python and Ruby",
+      testing:
+        "A sandbox_mode flag in the request: the email is checked, never delivered, and creates no events",
       inbound: "Inbound Parse, on every plan",
       campaigns: "Marketing Campaigns, a separate product with its own bill (from $15)",
       automations: "In Marketing Campaigns",
@@ -372,11 +406,19 @@ export const providers: Record<string, ProviderData> = {
     verdict:
       "Both are email APIs built for developers. Lettr costs {range} less and lets your team send campaigns from the same account. Mailgun adds email validation and lets you pick a US or EU region.",
     checked: CHECKED,
-    sources: [{ label: "mailgun.com/pricing", url: "https://www.mailgun.com/pricing/" }],
+    sources: [
+      { label: "mailgun.com/pricing", url: "https://www.mailgun.com/pricing/" },
+      {
+        label: "Mailgun test mode",
+        url: "https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/test-mode",
+      },
+    ],
     rows: rows({
       free: "100 emails a day, with 1 day of logs",
       sending: "REST API and SMTP relay",
       sdks: "Go, Node.js, PHP, Java, Ruby and Python",
+      testing:
+        "A test mode flag (checked, not sent, still charged), plus a sandbox domain that delivers to up to 5 verified recipients",
       inbound: "Inbound routes on every plan (1 on the free one)",
       campaigns: "No campaign builder; a mailing lists API",
       automations: "None",
@@ -421,11 +463,19 @@ export const providers: Record<string, ProviderData> = {
     verdict:
       "Both have an email API with a drag-and-drop builder, and both store data in the EU (for Lettr, account data). Lettr costs {range} less and adds campaigns in the same account. MailerSend adds SMS, WhatsApp and blocklist monitoring.",
     checked: CHECKED,
-    sources: [{ label: "mailersend.com/pricing", url: "https://www.mailersend.com/pricing" }],
+    sources: [
+      { label: "mailersend.com/pricing", url: "https://www.mailersend.com/pricing" },
+      {
+        label: "MailerSend email testing",
+        url: "https://www.mailersend.com/help/how-to-test-email-sending-in-mailersend",
+      },
+    ],
     rows: rows({
       free: "500 emails a month",
       sending: "REST API and SMTP relay",
       sdks: "PHP, Laravel, Node.js, Go, Python, Ruby and Java",
+      testing:
+        "A sandbox account mode that delivers to 2 recipients until approval, plus black hole test addresses",
       inbound: "On every plan; inbound emails count toward your allowance",
       campaigns: "None (marketing is its sister product, MailerLite)",
       automations: "None built in",
@@ -478,11 +528,14 @@ export const providers: Record<string, ProviderData> = {
         label: "Brevo data storage",
         url: "https://help.brevo.com/hc/en-us/articles/360001005510",
       },
+      { label: "Brevo sandbox mode", url: "https://developers.brevo.com/docs/using-sandbox-mode" },
     ],
     rows: rows({
       free: "300 emails a day, transactional included, and 100,000 contacts",
       sending: "REST API and SMTP relay",
       sdks: "Node.js, PHP, Python, Rust, C#, Java, Ruby and Go",
+      testing:
+        "A sandbox header in the request: the email is checked, not sent, and no logs are created",
       inbound: "Inbound parsing webhook",
       campaigns: "Included; campaigns and transactional share one email allowance",
       automations: "Marketing automation on Standard and up",

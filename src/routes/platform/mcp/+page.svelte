@@ -8,6 +8,7 @@
 	import CopyButton from '$lib/components/mcp/CopyButton.svelte';
 	import CodeSwitcher from '$lib/components/home/CodeSwitcher.svelte';
 	import FaqSection from '$lib/components/home/FaqSection.svelte';
+	import SetupPromptForAgents from '$lib/components/SetupPromptForAgents.svelte';
 	import {
 		clients,
 		connectSteps,
@@ -282,6 +283,8 @@
 		</div>
 	</div>
 </section>
+
+<SetupPromptForAgents />
 
 <section aria-labelledby="start-heading" class="section-y">
 	<div class="flex flex-col gap-8 bg-plum p-6 md:flex-row md:items-end md:justify-between md:p-10">

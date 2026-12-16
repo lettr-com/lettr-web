@@ -1100,6 +1100,11 @@ async fn main() -> lettr::Result<()> {
     // reachable): the mascot alone for the detail page and lists, the full logo on hub cards.
     logo: "/images/icons/monkedo.png",
     wordmark: "/images/icons/monkedo-logo.png",
+    // the mascot is shaded, so dark tiles get copies with it inverted inside its outline
+    onDarkGlyph: {
+      logo: "/images/icons/monkedo-dark.png",
+      wordmark: "/images/icons/monkedo-logo-dark.png",
+    },
     type: "Automation platform",
     category: "connectors",
     builtBy: "Monkedo",

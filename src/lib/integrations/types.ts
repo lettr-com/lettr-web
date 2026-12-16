@@ -72,10 +72,15 @@ export interface Integration {
   /** Root-relative path to a one-colour SVG glyph, tinted to the tile; entries without one get a lettermark. */
   logo?: string;
   /**
-   * A wide one-colour logo (mark plus name), tinted like `logo`. Hub cards show it instead of
-   * `logo`; the detail page and the A–Z list keep the square mark.
+   * A wide one-colour logo (mark plus name), tinted like `logo`. Hub cards and the detail page show
+   * it instead of `logo`; the A–Z list keeps the square mark.
    */
   wordmark?: string;
+  /**
+   * Versions of `logo` and `wordmark` for dark tiles, for a shaded glyph that reads as a negative
+   * when tinted light (dark outlines turn light). Falls back to the light-tile file.
+   */
+  onDarkGlyph?: { logo?: string; wordmark?: string };
   /** Text drawn in place of the first-letter lettermark when the entry has no glyph (".md"). */
   lettermark?: string;
   /**

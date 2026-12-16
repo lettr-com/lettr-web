@@ -9,7 +9,11 @@ export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  lint: { options: { typeAware: true, typeCheck: true } },
+  lint: {
+    // tools/videos is a Remotion project with its own React dependencies, installed only when rendering.
+    ignorePatterns: ["tools/videos/**"],
+    options: { typeAware: true, typeCheck: true },
+  },
   plugins: [
     tailwindcss(),
     sveltekit(),

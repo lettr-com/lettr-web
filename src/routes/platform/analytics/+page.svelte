@@ -170,7 +170,7 @@
 	{@render sectionHead(
 		'events-heading',
 		'What happened to this email?',
-		'A customer says their receipt never came? Search their address and see what happened to it, step by step. Lettr keeps the last 10 days.'
+		'A customer says their receipt never came? Search their address and see what happened to it, step by step. Lettr keeps the last 30 days, up to 90 on Enterprise.'
 	)}
 	<div class="flex flex-col gap-2">
 	<div class="grid grid-cols-1 gap-2 lg:grid-cols-12">

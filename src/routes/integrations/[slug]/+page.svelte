@@ -74,8 +74,10 @@
 	<div class="mt-8 grid gap-y-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-x-16">
 		<header class="min-w-0 lg:col-start-1">
 			<!-- on phones a small tile leads the header; on desktop the large one tops the sidebar -->
-			<span class="mb-8 flex size-20 items-center justify-center {ground.tile} lg:hidden">
-				<IntegrationLogo {entry} size={40} tone={ground.logo} onDark={ground.dark} />
+			<span
+				class="mb-8 flex h-20 items-center justify-center {entry.wordmark ? 'w-fit px-6' : 'w-20'} {ground.tile} lg:hidden"
+			>
+				<IntegrationLogo {entry} size={40} tone={ground.logo} onDark={ground.dark} wide />
 			</span>
 			<h1 class="text-balance">{seo.heading}</h1>
 			<p class="mt-6 max-w-[35ch] type-lead text-balance text-muted">{entry.statement}</p>
@@ -94,7 +96,8 @@
 
 		<aside aria-label="About this integration" class="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
 			<div class="hidden aspect-[4/3] items-center justify-center lg:flex {ground.tile}">
-				<IntegrationLogo {entry} size={112} tone={ground.logo} onDark={ground.dark} />
+				<!-- a wide wordmark draws at the hub's featured-card size so it fits the 320px tile -->
+				<IntegrationLogo {entry} size={entry.wordmark ? 96 : 112} tone={ground.logo} onDark={ground.dark} wide />
 			</div>
 			<dl class="flex flex-col border border-border/50 bg-white lg:border-t-0">
 				{#each facts as fact (fact.term)}
