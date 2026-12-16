@@ -97,12 +97,12 @@
 </section>
 
 <div
-	class="-mx-6 flex justify-center bg-plum px-4 py-12 select-none sm:px-10 sm:py-16 md:py-24"
+	class="-mx-6 flex justify-center bg-plum px-6 py-20 select-none sm:py-28 md:py-36"
 	role="img"
-	aria-label="A request made with a sandbox key, addressed to olivia.hart@gmail.com with finance@hartstudio.co in cc, arrives once in the developer's own inbox from noreply@dev.uselettr.com. Both customer inboxes stay empty."
+	aria-label="An API request made with a sandbox key, addressed to olivia.hart@gmail.com, is sent to you instead."
 	data-markdown="skip"
 >
-	<div class="w-full max-w-[920px]" aria-hidden="true"><SandboxFlowPreview /></div>
+	<div class="w-full max-w-[480px]" aria-hidden="true"><SandboxFlowPreview /></div>
 </div>
 
 <section aria-labelledby="facts-heading" class="mt-16 grid grid-cols-1 gap-6 bg-white p-6 md:mt-24 md:grid-cols-12 md:gap-10 md:p-10">
