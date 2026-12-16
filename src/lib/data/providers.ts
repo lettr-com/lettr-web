@@ -251,7 +251,7 @@ export const providers: Record<string, ProviderData> = {
       ips: "$30 a month, on the Scale plan",
     }),
     pickLettr: [
-      "You want hosting and sending in the EU, not only an EU sending region.",
+      "You want the whole service hosted in the EU, not just the sending region.",
       "You send 500,000 emails or more a month, where the gap reaches {max}.",
       "Your campaigns go to a few thousand contacts: 5,000 cost $30 a month on Lettr.",
       "You want staging and CI to use a separate key that can never reach a real customer.",
