@@ -5,10 +5,11 @@
 	import CodeWall from '$lib/components/laravel/CodeWall.svelte';
 	import TeamWorkflowSection from '$lib/components/laravel/TeamWorkflowSection.svelte';
 	import RetriesSection from '$lib/components/laravel/RetriesSection.svelte';
+	import SandboxSection from '$lib/components/laravel/SandboxSection.svelte';
 	import VideoSection from '$lib/components/laravel/VideoSection.svelte';
 	import IndexSection from '$lib/components/laravel/IndexSection.svelte';
 	import LaravelFaq from '$lib/components/laravel/LaravelFaq.svelte';
-	import PricingSlider from '$lib/components/home/PricingSlider.svelte';
+	import InvoiceSection from '$lib/components/home/InvoiceSection.svelte';
 	import { absoluteUrl, jsonLdScript, organization } from '$lib/utils/jsonLd';
 	import { faqPage, featurePageJsonLd } from '$lib/utils/pageJsonLd';
 	import { laravelFaqs } from '$lib/laravel/faqs';
@@ -59,22 +60,8 @@
 <CodeWall highlighted={data.highlighted} />
 <TeamWorkflowSection />
 <RetriesSection syncSend={data.highlighted.syncSend} />
+<SandboxSection />
 <VideoSection />
 <IndexSection />
-<PricingSlider placement="laravel_pricing" transactionalQuestion="How many emails does your app send per month?" dither="edge">
-	{#snippet header()}
-		<div class="mx-auto mb-10 flex max-w-wide flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-			<h2
-				id="pricing-heading"
-				class="m-0 type-h2 text-balance text-surface"
-			>
-				Start free.
-				<em class="block type-accent text-primary">Pay per email after.</em>
-			</h2>
-			<p class="m-0 text-pretty max-w-[400px] shrink-0 type-lead text-surface">
-				Transactional email is billed per email, campaigns per contact, both from the same account.
-			</p>
-		</div>
-	{/snippet}
-</PricingSlider>
+<InvoiceSection placement="laravel_pricing" />
 <LaravelFaq highlighted={data.highlighted} />

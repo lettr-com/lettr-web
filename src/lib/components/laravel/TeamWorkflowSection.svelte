@@ -8,7 +8,7 @@
 	let terminal: HTMLElement | undefined = $state();
 
 	const mergeTags: { tag: Tag; type: string; sample: string }[] = [
-		{ tag: 'customer_name', type: 'string $customerName', sample: 'Jana' },
+		{ tag: 'customer_name', type: 'string $customerName', sample: 'Olivia' },
 		{ tag: 'order_number', type: 'string $orderNumber', sample: 'NW-20418' },
 		{ tag: 'tracking_url', type: 'string $trackingUrl', sample: 'dhl.com/NW-20418' }
 	];
