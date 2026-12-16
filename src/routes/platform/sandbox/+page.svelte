@@ -102,7 +102,7 @@
 	aria-label="An API request made with a sandbox key, addressed to olivia.hart@gmail.com, is sent to you instead."
 	data-markdown="skip"
 >
-	<div class="w-full max-w-[480px]" aria-hidden="true"><SandboxFlowPreview /></div>
+	<div class="max-w-full" aria-hidden="true"><SandboxFlowPreview /></div>
 </div>
 
 <section aria-labelledby="facts-heading" class="mt-16 grid grid-cols-1 gap-6 bg-white p-6 md:mt-24 md:grid-cols-12 md:gap-10 md:p-10">
