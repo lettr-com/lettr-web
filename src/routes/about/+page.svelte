@@ -83,9 +83,9 @@
 				'Product and marketing change templates and send campaigns themselves, without a developer ticket.'
 		},
 		{
-			title: 'Your account data is stored in the EU.',
+			title: 'Hosted in the EU, sent from the EU.',
 			description:
-				'Your team, settings, billing contacts and usage are stored in the EU on every plan, including the free one. The security page lists who else processes your data.'
+				'Lettr is hosted in the EU and sends from the EU on every plan, including the free one. The security page lists who else processes your data.'
 		}
 	];
 

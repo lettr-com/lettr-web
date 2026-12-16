@@ -202,7 +202,7 @@ export const orbitBodies: OrbitBody[] = [
     id: "shield",
     src: "/home/orbit/shield.png",
     title: "Keep your data in the EU",
-    story: "Account data stored in the EU, and GDPR compliant.",
+    story: "Hosted in the EU, sent from the EU, and GDPR compliant.",
     size: 0.16,
     a: 0.45,
     b: 0.18,

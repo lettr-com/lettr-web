@@ -31,7 +31,7 @@
 	<PointCards cards={principles} label="Lettr's principles" padded={false} />
 	<p class="m-0 text-base leading-[1.6] text-muted-light">
 		<a href="/free-email-api/" class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">Free up to 3,000 emails a month</a>, no card.
-		<a href="/security/" class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">Account data stored in the EU</a>.
+		<a href="/security/" class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">Hosted in the EU, sent from the EU</a>.
 		Built by <a href="/about/" class="text-surface underline decoration-border underline-offset-4 hover:decoration-surface">the team behind Topol and Ecomail</a>.
 	</p>
 </section>

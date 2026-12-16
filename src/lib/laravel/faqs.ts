@@ -52,6 +52,6 @@ export const laravelFaqs: LaravelFaq[] = [
   {
     question: "Where is my data stored?",
     answer:
-      "Account data, from your team and settings to billing contacts and usage, is stored in the EU. Sending runs through the subprocessors listed on lettr.com/security/, and some of them can process data in the US under the safeguards in the Terms.",
+      "Lettr is hosted in the EU and sends from the EU. The tools we use for billing, support and the AI assistant are listed separately in the Terms and on lettr.com/security/.",
   },
 ];
