@@ -30,10 +30,10 @@
 	 * anchored sections (#subprocessors, #dpa) the footer links to, built for trust and AI answers rather
 	 * than search volume. Facts and their sources: $lib/data/security.
 	 * SEO data: the title is growth's, chosen by the owner on 2 Dec 2026; the description is growth's
-	 * proposal without "SSO" (Enterprise only, not shipped in the changelog), pending the owner's OK.
+	 * EU-line version (no "SSO": Enterprise only, not shipped in the changelog), approved by the owner on 16 Dec 2026.
 	 */
 	const metaDescription =
-		'Lettr stores account data in the EU, lists its subprocessors and offers a data processing agreement. See 2FA, passkey and API key controls.';
+		'Lettr is hosted in the EU and sends from the EU, names its subprocessors and offers a data processing agreement. See 2FA, passkey and API key controls.';
 
 	let registerHref = $state(registerUrl);
 
