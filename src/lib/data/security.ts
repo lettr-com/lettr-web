@@ -2,8 +2,9 @@
  * Facts for /security/ (new page, Dec 2026). Every line is checked on 2 Dec 2026 against the Terms
  * (static/legals/terms.md: 16.11, the DPA in Annex 1, the subprocessors in Annex C), the privacy policy,
  * docs.lettr.com (settings/security, teams, api-keys/permissions, logs, email transport security) and
- * the changelog. Owner rules (2 Dec): "Account data stored in the EU" is the approved wording, no
- * "Frankfurt", no delivery provider named, no certifications. Growth (2 Dec): no "GDPR compliant" as a
+ * the changelog. EU wording (16 Dec, Martin, TPL-4623): "Hosted in the EU, sent from the EU", replacing
+ * the 2 Dec "Account data stored in the EU". It ships only once the new DPA is live (TPL-4622), which
+ * rests on dev confirming EU sending (TPL-4621). Owner rules (2 Dec): no "Frankfurt", no delivery provider named, no certifications. Growth (2 Dec): no "GDPR compliant" as a
  * bare claim, no "data never leaves the EU", no uptime figure. Retention is left out until the plan
  * figures and the docs agree. The Terms stay the binding source; this page links them.
  */
@@ -19,7 +20,7 @@ export const securityContact = "support@lettr.com";
 export const statusHref = "https://uptime.lettr.com";
 
 export const securityFacts: { term: string; value: string }[] = [
-  { term: "Account data", value: "Stored in the EU" },
+  { term: "Your data", value: "Stored, processed and sent in the EU" },
   { term: "Company", value: "TOPOL.io s.r.o., Prague" },
   { term: "Subprocessors", value: "8, listed below and in the Terms" },
   { term: "DPA", value: "Part of the Terms (Annex 1)" },
@@ -37,7 +38,7 @@ export const dataLocation = [
   },
   {
     title: "The email you send",
-    body: "Sending runs through the subprocessors listed below. Some of them can process data in the US, under the safeguards the Terms name.",
+    body: "Email is sent from the EU. Message content, recipient addresses and delivery events stay in the EU.",
   },
   {
     title: "What the API request log leaves out",
@@ -48,6 +49,8 @@ export const dataLocation = [
 /**
  * Annex C of the Terms, in its order. "Outside the EU" condenses the Terms' transfer column; the Terms
  * are the binding list, so the purposes follow its wording.
+ * TODO(TPL-4623): rebuild from the new Annex C in two groups (email data; account, billing and support
+ * data) once it exists. Until then this is the current Annex C, unchanged.
  */
 export const subprocessors = [
   {
@@ -178,7 +181,7 @@ export const securityFaqs: Faq[] = [
   {
     question: "Does Lettr keep my data in the EU?",
     answer:
-      "Lettr stores account data in the EU. Some of the companies that help run the service, such as Cloudflare and the AI providers, can process data in the US, under the EU-US Data Privacy Framework or Standard Contractual Clauses. The Terms list each one.",
+      "Yes. Lettr is hosted in the EU and email is sent from the EU. The tools we use for billing, support and the AI assistant are listed separately in the Terms.",
     links: [{ label: "Subprocessors", href: "#subprocessors" }],
   },
   {
@@ -195,7 +198,7 @@ export const securityFaqs: Faq[] = [
   {
     question: "Is there a European alternative to Resend or SendGrid?",
     answer:
-      "Lettr is run by TOPOL.io s.r.o. in Prague, from the team behind Ecomail (since 2014), and stores account data in the EU. It sends transactional email by API or SMTP and marketing campaigns from the same account.",
+      "Lettr is run by TOPOL.io s.r.o. in Prague, from the team behind Ecomail (since 2014). It is hosted in the EU, sends from the EU, and handles transactional email by API or SMTP and marketing campaigns from the same account.",
     links: [{ label: "Compare Lettr", href: "/compare/" }],
   },
   {

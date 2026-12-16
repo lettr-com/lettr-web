@@ -20,7 +20,7 @@
 			title: 'Marketing',
 			body: `${freeContacts.volume} contacts free, then from ${firstContacts.price}. Unlimited campaigns.`
 		},
-		{ art: 'card-eu', tone: 'plum' as const, title: 'Data in the EU', body: 'Account data in the EU on every plan, processed under the GDPR.', href: '/security/' }
+		{ art: 'card-eu', tone: 'plum' as const, title: 'Data in the EU', body: 'Hosted in the EU and sent from the EU on every plan, processed under the GDPR.', href: '/security/' }
 	];
 
 	// The plan the calculator's emails slider is on, highlighted in the table below.

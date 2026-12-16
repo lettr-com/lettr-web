@@ -71,10 +71,10 @@
 		return pose.isBehind ? 1 : 3 + Math.round(pose.scale * 10);
 	}
 
-	// Only what is verified (redesign, Dec 2026): delivery runs through a US partner, so "EU-hosted"
-	// became account data in the EU, CCPA went, and the free tier carries the price.
+	// Only what is verified (redesign, Dec 2026): CCPA went, the free tier carries the price, and the EU
+	// line is "Hosted in the EU, sent from the EU" (16 Dec, TPL-4621 and TPL-4622).
 	const badges = [
-		{ label: 'Account data stored in the EU', icon: GlobeHemisphereWest },
+		{ label: 'Hosted in the EU, sent from the EU', icon: GlobeHemisphereWest },
 		{ label: 'GDPR compliant', icon: ShieldCheck },
 		{ label: 'Free up to 3,000 emails a month, no card. Then from $15.', icon: CreditCard }
 	];

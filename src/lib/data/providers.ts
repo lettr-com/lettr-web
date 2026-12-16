@@ -9,7 +9,7 @@
  * - each page says where the other tool is the better pick, and what Lettr doesn't have
  *   (automations, CRM, SMS) in plain words;
  * - no retention number for Lettr (billing and the events docs disagree) and no EU claim beyond
- *   the approved "Account data is stored in the EU".
+ *   the approved "Hosted in the EU, sent from the EU" (16 Dec, replacing "Account data is stored in the EU").
  * Text may use {range} ("12 to 31%") and {max} ("31%"), filled from `prices`.
  * The Testing row (added 16 Dec 2026) comes from growth's research in
  * docs/growth/pages/research/test-environments-competitors.md, each line from the vendor's own docs.
@@ -141,7 +141,7 @@ export function providerFaqs(provider: ProviderData): ProviderFaq[] {
   const data: ProviderFaq = {
     question: "Where is my data stored with Lettr?",
     answer:
-      "Account data is stored in the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms, and accounts can use two-factor sign-in.",
+      "Lettr is hosted in the EU and sends from the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms, and accounts can use two-factor sign-in.",
     links: [{ label: "Security and GDPR", href: "/security/" }],
   };
   return [pricing, ...provider.faqs, switching, data];
@@ -181,7 +181,7 @@ export const lettr = {
   automations: "Not yet",
   editor: "Drag-and-drop for templates and campaigns, with comments for the team",
   webhooks: "22 event types",
-  data: "Account data stored in the EU",
+  data: "Hosted in the EU, sent from the EU",
   ips: "Add-on on the Business plan",
 };
 
@@ -224,9 +224,9 @@ export const providers: Record<string, ProviderData> = {
     slug: "resend",
     logo: "/images/compare/resend.svg",
     tagline:
-      "Two developer APIs with campaigns. Lettr costs less and stores account data in the EU.",
+      "Two developer APIs with campaigns. Lettr costs less and keeps hosting and sending in the EU.",
     verdict:
-      "Both are email APIs for developers, with a visual editor and marketing campaigns. Lettr costs {range} less for transactional email and stores account data in the EU. Resend has automations and more SDKs today.",
+      "Both are email APIs for developers, with a visual editor and marketing campaigns. Lettr costs {range} less for transactional email and keeps hosting and sending in the EU. Resend has automations and more SDKs today.",
     checked: CHECKED,
     sources: [
       { label: "resend.com/pricing", url: "https://resend.com/pricing" },
@@ -251,7 +251,7 @@ export const providers: Record<string, ProviderData> = {
       ips: "$30 a month, on the Scale plan",
     }),
     pickLettr: [
-      "You want account data stored in the EU, not only an EU sending region.",
+      "You want hosting and sending in the EU, not only an EU sending region.",
       "You send 500,000 emails or more a month, where the gap reaches {max}.",
       "Your campaigns go to a few thousand contacts: 5,000 cost $30 a month on Lettr.",
       "You want staging and CI to use a separate key that can never reach a real customer.",
@@ -285,7 +285,7 @@ export const providers: Record<string, ProviderData> = {
     logo: "/images/compare/postmark.svg",
     tagline: "Transactional sending plus campaigns, for less.",
     verdict:
-      "Both send transactional email over API and SMTP. Lettr costs {range} less, adds campaigns and a drag-and-drop editor your team can use, and stores account data in the EU. Postmark keeps a longer message history and has a long track record.",
+      "Both send transactional email over API and SMTP. Lettr costs {range} less, adds campaigns and a drag-and-drop editor your team can use, and keeps hosting and sending in the EU. Postmark keeps a longer message history and has a long track record.",
     checked: CHECKED,
     sources: [
       { label: "postmarkapp.com/pricing", url: "https://postmarkapp.com/pricing" },
@@ -312,7 +312,7 @@ export const providers: Record<string, ProviderData> = {
     pickLettr: [
       "Price matters: 100,000 emails cost $30 a month on Lettr.",
       "Your team wants to send campaigns from the same account, in a drag-and-drop editor.",
-      "You want account data stored in the EU.",
+      "You want hosting and sending in the EU.",
     ],
     pickCompetitor: [
       "You want 45 days of message history, or up to 365 with an add-on.",
@@ -343,7 +343,7 @@ export const providers: Record<string, ProviderData> = {
     logo: "/images/compare/sendgrid.svg",
     tagline: "App email and campaigns on one account, with a free plan that stays free.",
     verdict:
-      "Lettr is the simpler alternative to SendGrid: app email and campaigns on one account and one invoice, a free plan that doesn't end, and account data in the EU. It costs {range} less. SendGrid has automations in its separate marketing product and an email validation API.",
+      "Lettr is the simpler alternative to SendGrid: app email and campaigns on one account and one invoice, a free plan that doesn't end, and hosting and sending in the EU. It costs {range} less. SendGrid has automations in its separate marketing product and an email validation API.",
     checked: CHECKED,
     sources: [
       {
@@ -461,7 +461,7 @@ export const providers: Record<string, ProviderData> = {
     logo: "/images/compare/mailersend.svg",
     tagline: "Email API and campaigns in one account, for less.",
     verdict:
-      "Both have an email API with a drag-and-drop builder, and both store data in the EU (for Lettr, account data). Lettr costs {range} less and adds campaigns in the same account. MailerSend adds SMS, WhatsApp and blocklist monitoring.",
+      "Both have an email API with a drag-and-drop builder, and both keep data in the EU. Lettr costs {range} less and adds campaigns in the same account. MailerSend adds SMS, WhatsApp and blocklist monitoring.",
     checked: CHECKED,
     sources: [
       { label: "mailersend.com/pricing", url: "https://www.mailersend.com/pricing" },

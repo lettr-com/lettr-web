@@ -124,7 +124,7 @@ export const smtpFacts: { term: string; value: string; code?: boolean }[] = [
   { term: "Per message", value: "Up to 50 recipients and 50 MB" },
   { term: "Tracking", value: "Opens and clicks on, per-message headers to turn off" },
   { term: "Free tier", value: "3,000 emails a month, no card" },
-  { term: "Data", value: "Account data stored in the EU" },
+  { term: "Data", value: "Hosted in the EU, sent from the EU" },
 ];
 
 /** How a message travels through the relay. */
@@ -310,7 +310,7 @@ export const smtpFaqs: {
   {
     question: "Where is my data stored?",
     answer:
-      "Account data is stored in the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms.",
+      "Lettr is hosted in the EU and sends from the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms.",
     links: [{ label: "Security and GDPR", href: "/security/" }],
   },
 ];

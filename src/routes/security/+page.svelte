@@ -67,7 +67,7 @@
 			<span class="type-accent text-primary">and who processes it.</span>
 		</h1>
 		<p class="-mt-2 max-w-[600px] type-lead text-surface">
-			Lettr stores account data in the EU, names the companies that process it, and makes a data processing agreement
+			Lettr is hosted in the EU and sends from the EU, names the companies that process your data, and makes a data processing agreement
 			part of its Terms.
 		</p>
 		<!-- Start free first (growth, 2 Dec): most visitors arrive mid-evaluation from /compare/ and /pricing/. -->
@@ -91,7 +91,7 @@
 			height="72"
 			class="absolute inset-0 m-auto size-48 -translate-y-6 [image-rendering:pixelated] lg:size-60"
 		/>
-		<p class="type-h5 relative m-0 text-white">Account data stored in the EU.</p>
+		<p class="type-h5 relative m-0 text-white">Hosted in the EU, sent from the EU.</p>
 	</div>
 	<section aria-labelledby="facts-heading" class="flex flex-col gap-6 bg-white p-6 md:col-span-7 md:p-8">
 		<h2 id="facts-heading" class="type-h3 m-0 text-surface">At a glance.</h2>
@@ -112,7 +112,7 @@
 <section aria-labelledby="where-heading" class="section-y flex flex-col gap-10">
 	<div class="flex flex-col gap-3 md:gap-4">
 		<h2 id="where-heading" class="type-h2 m-0 text-surface">Where is my data stored?</h2>
-		<p class="type-lead m-0 max-w-measure text-muted-light">Account data is stored in the EU. Here is what that covers, and what it doesn’t.</p>
+		<p class="type-lead m-0 max-w-measure text-muted-light">Lettr is hosted in the EU and sends from the EU. Here is what that covers, and what it doesn’t.</p>
 	</div>
 	<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-3">
 		{#each dataLocation as item (item.title)}

@@ -99,7 +99,7 @@ export const apiFacts: { term: string; value: string; code?: boolean }[] = [
   { term: "Webhooks", value: "22 event types, retried for about 35 hours" },
   { term: "Logs", value: "Kept for 30 days (up to 90 on Enterprise)" },
   { term: "Free tier", value: "3,000 emails a month, no card" },
-  { term: "Data", value: "Account data stored in the EU" },
+  { term: "Data", value: "Hosted in the EU, sent from the EU" },
 ];
 
 /** The 22 webhook event types, by category, as named in the docs. */
@@ -296,7 +296,7 @@ export const emailApiFaqs: {
   {
     question: "Where is my data stored?",
     answer:
-      "Account data is stored in the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms.",
+      "Lettr is hosted in the EU and sends from the EU. Lettr processes personal data under the GDPR, with a data processing agreement in the Terms.",
     links: [{ label: "Security and GDPR", href: "/security/" }],
   },
   {
